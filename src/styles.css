@@ -5570,6 +5570,7 @@ html::-webkit-scrollbar {
 .case-details__sources { margin: 12px 0 0; }
 .case-eng-pair + .case-eng-block { margin-top: clamp(40px, 5vw, 72px); }
 .case-arch--compact .case-arch__scroll { max-width: 880px; }
+.case-arch--centered .case-arch__scroll { max-width: 1040px; margin-inline: auto; }
 .case-solution-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; list-style: none; }
 .case-solution-points li { min-width: 0; padding-top: 16px; border-top: 1px solid #aaa; }
 .case-solution-points span { display: block; margin-bottom: 8px; color: #555; font-size: 12px; font-weight: var(--font-bold); }

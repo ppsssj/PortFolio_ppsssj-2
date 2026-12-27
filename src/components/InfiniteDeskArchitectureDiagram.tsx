@@ -40,7 +40,7 @@ export function InfiniteDeskArchitectureDiagram() {
   const osTrunk = COL.host + NODE_W.host + 36;
   const mainC = COL.main + NODE_W.main / 2;
   return (
-    <figure className="case-arch case-arch--compact">
+    <figure className="case-arch case-arch--centered">
       <div className="arch-diagram arch-diagram--wide case-arch__scroll" role="img" aria-label="InfiniteDesk 구조: 렌더러, 메인 프로세스, 창 제어와 DWM 미리보기 PowerShell 호스트, Windows의 다른 앱 창, 로컬 저장소의 연결">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" style={{ minWidth: 760 }}>
           <defs>
