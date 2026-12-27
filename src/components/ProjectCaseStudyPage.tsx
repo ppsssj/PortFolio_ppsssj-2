@@ -199,7 +199,17 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
 
       if (slug === "cogic") {
         const grid = hero.querySelector<HTMLElement>(".project-case-hero__grid");
-        if (grid) hero.style.setProperty("--cogic-hero-content-height", `${grid.offsetHeight}px`);
+        if (grid) {
+          const gridHeight = grid.offsetHeight;
+          hero.style.setProperty("--cogic-hero-content-height", `${gridHeight}px`);
+          const menu = document.querySelector<HTMLElement>(".menu-float");
+          const menuWrapper = menu?.querySelector<HTMLElement>(".menu-float__wrapper");
+          const menuBottom = menu ? Number.parseFloat(getComputedStyle(menu).bottom) || 0 : 0;
+          const bottomReserve = (menuWrapper?.offsetHeight ?? 55) + menuBottom + 16;
+          const heroTop = hero.getBoundingClientRect().top + window.scrollY;
+          const topPadding = clamp((window.innerHeight - heroTop - bottomReserve - gridHeight) / 2, 36, 180);
+          hero.style.setProperty("--cogic-hero-top-padding", `${topPadding.toFixed(2)}px`);
+        }
       }
 
       const positionParent = mediaWrap.offsetParent as HTMLElement | null;

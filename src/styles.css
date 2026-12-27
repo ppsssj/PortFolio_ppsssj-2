@@ -5450,7 +5450,7 @@ html::-webkit-scrollbar {
 @media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
   .project-case-page--cogic .project-case-hero {
     min-height: 0;
-    padding-block: clamp(36px, 3.5vw, 64px) calc(clamp(90px, 7vw, 130px) + var(--hero-stack-extra));
+    padding-block: var(--cogic-hero-top-padding, clamp(36px, 3.5vw, 64px)) calc(clamp(90px, 7vw, 130px) + var(--hero-stack-extra));
   }
   .project-case-page--cogic .project-case-hero > .inner {
     min-height: var(--cogic-hero-content-height, 0px);
@@ -5557,9 +5557,35 @@ html::-webkit-scrollbar {
 }
 
 @media (min-width: 1025px) {
+  .project-case-page--cogic .project-case-hero > .inner {
+    inline-size: min(calc(100% - var(--layout-pad) * 2), 1640px);
+  }
   .project-case-page--cogic .project-case-hero__grid {
     min-height: var(--cogic-hero-content-height, 0px);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(36px, 4vw, 72px);
     align-items: center;
+  }
+  .project-case-page--cogic .project-case-hero__copy > p:not(.project-case-kicker) {
+    max-width: 35ch;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .project-case-page--cogic .project-case-hero__media .figure-rollover__file {
+    padding: calc((10px - (var(--hero-media-progress) * 2px)) * (1 - var(--hero-surface-blend)));
+  }
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .project-case-page--cogic .project-case-hero__stack-jump {
+    top: calc(var(--cogic-hero-top-padding, 64px) + var(--cogic-hero-content-height, 0px) + 10px);
+    right: max(calc((100% - 1640px) / 2), var(--layout-pad));
+    left: auto;
+    transform: none;
+  }
+  .project-case-page--cogic .project-case-hero__stack-jump:hover,
+  .project-case-page--cogic .project-case-hero__stack-jump:focus-visible {
+    transform: translateY(2px);
   }
 }
 
