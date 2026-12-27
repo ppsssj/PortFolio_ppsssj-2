@@ -5435,3 +5435,51 @@ html::-webkit-scrollbar {
   .project-case-page--cogic #approach .project-case-approach { grid-template-columns: 1fr; }
   .cogic-cache-summary p { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* Cogic review: retain the hero transition, then return to the shared light surface. */
+@media (min-width: 1025px) {
+  .project-case-page--cogic .project-case-hero {
+    background: linear-gradient(to bottom, var(--bg-primary) 0 43%, #1a1a1a 68% 86%, var(--bg-primary) 100%);
+  }
+  .project-case-page--cogic .project-case-hero::after {
+    background: linear-gradient(to bottom, rgba(26, 26, 26, 0), #1a1a1a 30% 68%, rgba(26, 26, 26, 0));
+  }
+}
+.project-case-page--cogic .project-case-section--dark,
+.project-case-page--cogic .project-screen-flow-camera,
+.project-case-page--cogic .project-marketplace-downloads,
+.project-case-page--cogic .project-case-finale,
+.project-case-page--cogic:has(.project-marketplace-downloads) #footer {
+  background: var(--bg-primary);
+  color: var(--color-primary);
+}
+.project-case-page--cogic .project-case-section--dark .project-case-section__heading p { color: #555; }
+.project-case-page--cogic .project-case-section--dark .project-case-section__heading .cogic-section-description { color: #4a4a4a; }
+.project-case-page--cogic .cogic-overview > div,
+.project-case-page--cogic .cogic-results__list li,
+.project-case-page--cogic .cogic-cache-summary p { border-color: #aaa; }
+.project-case-page--cogic .cogic-overview dt { color: #555; }
+.project-case-page--cogic .cogic-overview dd,
+.project-case-page--cogic .cogic-results__list strong,
+.project-case-page--cogic .cogic-cache-summary strong { color: #1a1a1a; }
+.project-case-page--cogic .cogic-results__list span,
+.project-case-page--cogic .cogic-results__note,
+.project-case-page--cogic .cogic-cache-summary p,
+.project-case-page--cogic .cogic-performance-source { color: #444; }
+.project-case-page--cogic .cogic-performance-source a { color: #1a1a1a; }
+.project-case-page--cogic .project-case-stats__item {
+  background: transparent;
+  border-color: #aaa;
+  color: #1a1a1a;
+}
+.project-case-page--cogic .project-case-stats__item strong,
+.project-case-page--cogic .project-case-stats__note { color: #1a1a1a; }
+.project-case-page--cogic .project-case-stats__item span,
+.project-case-page--cogic .project-case-stats__detail { color: #444; }
+.project-case-page--cogic .project-marketplace-downloads { padding-block: clamp(48px, 5.5vw, 88px); }
+.project-case-page--cogic .project-marketplace-downloads__header { margin-bottom: clamp(28px, 4vw, 52px); }
+.project-case-page--cogic .project-marketplace-downloads__header p,
+.project-case-page--cogic .project-marketplace-downloads__header a,
+.project-case-page--cogic .project-download-chart__metric > span,
+.project-case-page--cogic .project-download-chart__metric p,
+.project-case-page--cogic .project-download-chart__dates { color: #555; }

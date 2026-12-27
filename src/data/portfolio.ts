@@ -461,14 +461,12 @@ const highlightCardsSource: HighlightCard[] = [
     typeLabel: "Developer Tool / VS Code",
     description:
       "TypeScript/JavaScript 코드베이스의 구조, 호출 관계, 데이터 흐름, 프레임워크 의미 정보를 VS Code 안에서 인터랙티브 그래프로 탐색할 수 있도록 만든 코드 시각화 확장입니다.",
-    image: "/assets/Cogic/Cogic-NodeClick.gif",
-    previewImage: "/assets/Cogic/Cogic-NodeClick-poster.png",
+    image: "/assets/Cogic/graph-explorer-p25.png",
+    previewImage: "/assets/Cogic/graph-explorer-p25.png",
     detailImages: [
-      "/assets/Cogic/Cogic-NodeClick.gif",
-      "/assets/Cogic/Cogic_ScaffoldLab.gif",
-      "/assets/Cogic/Cogic-DebugMode.gif",
-      "/assets/Cogic/Cogic-NodeClick-poster.png",
-      "/assets/Cogic/Cogic-TraceMode.gif",
+      "/assets/Cogic/graph-explorer-p25.png",
+      "/assets/Cogic/architecture-health-p25.png",
+      "/assets/Cogic/export-inspector-p25.png",
     ],
     caseStudyPdf: {
       href: "/data/docs/cogic/cogic-case-study.pdf",

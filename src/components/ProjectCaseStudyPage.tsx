@@ -140,7 +140,8 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
     hero?.style.setProperty("--hero-result-progress", "0");
     hero?.style.setProperty("--hero-surface-blend", "0");
     hero?.style.setProperty("--hero-carousel-opacity", "0");
-    hero?.style.setProperty("--hero-stack-extra", `${Math.max(0, heroStackCount - 1) * 1200}px`);
+    const stackDistancePerCard = slug === "cogic" ? 1350 : 1200;
+    hero?.style.setProperty("--hero-stack-extra", `${Math.max(0, heroStackCount - 1) * stackDistancePerCard}px`);
     mediaWrap?.style.removeProperty("inline-size");
 
     return () => {
