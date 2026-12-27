@@ -1,4 +1,6 @@
 import { CogicEngineering } from "./CogicEngineering";
+import { GraphMindEngineering } from "./GraphMindEngineering";
+import { GraphMindExperience } from "./GraphMindExperience";
 import { PeepholeEngineering } from "./PeepholeEngineering";
 import { PeepholeExperience } from "./PeepholeExperience";
 import { ProjectVideo } from "./ProjectVideo";
@@ -90,8 +92,8 @@ function getProjectLinkLabel(label: string) {
 export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
   const slug = getProjectSlug(card);
   const caseStudy = projectCaseStudies[slug];
-  // Cogic과 Peephole은 같은 개편 레이아웃(Hero 스택, 밝은 본문, 플로팅 내비게이션)을 사용한다.
-  const isRenewal = slug === "cogic" || slug === "peephole";
+  // 개편된 프로젝트는 같은 레이아웃(Hero 스택, 밝은 본문, 플로팅 내비게이션)을 사용한다.
+  const isRenewal = slug === "cogic" || slug === "peephole" || slug === "graphmind";
   const renewal = caseStudy?.renewal;
   const caseStudyPdf = card.caseStudyPdf;
   const galleryImages = useMemo(() => card.detailImages ?? [card.image], [card.detailImages, card.image]);
@@ -435,6 +437,17 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                 <p>{card.detail.solution}</p>
               </article>
             </div>
+            {renewal?.solutionPoints ? (
+              <ol className="case-solution-points" aria-label="핵심 기능">
+                {renewal.solutionPoints.map((point, index) => (
+                  <li key={point.title}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <h4>{point.title}</h4>
+                    <p>{point.body}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
           </div>
         </section>
   );
@@ -581,6 +594,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
 
         {slug === "cogic" ? <CogicEngineering diagram={caseStudy.architecture?.diagram} /> : null}
         {slug === "peephole" ? <PeepholeEngineering /> : null}
+        {slug === "graphmind" ? <GraphMindEngineering /> : null}
 
         {caseStudy.architecture && !isRenewal ? (
           <section className="project-case-section" id="architecture">
@@ -799,6 +813,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           </section>
         ) : null}
         {slug === "peephole" ? <PeepholeExperience /> : null}
+        {slug === "graphmind" ? <GraphMindExperience /> : null}
         {caseStudy.uxFlow && !isRenewal ? (
           <section className="project-case-section" id="uxflow">
             <div className="inner">

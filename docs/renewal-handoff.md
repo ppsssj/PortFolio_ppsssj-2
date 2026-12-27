@@ -101,3 +101,10 @@
 - 콘텐츠: Engineering(Architecture / Security / Infrastructure & Reliability)과 간소화한 Release & Verification Status를 `PeepholeEngineering.tsx`에, 구조도를 `PeepholeArchitectureDiagram.tsx`에 둔다. 구현·스토어·운영 상태는 2026-10-18 저장소 기록 기준이며 이후 상태는 확인하지 않았다. 풀스택 시연 자료가 생기면 `PeepholeExperience.tsx`에 추가한다.
 - 다음: GraphMind → InfiniteDesk 순으로 같은 방식(`renewal` 데이터 + 전용 Engineering 컴포넌트)을 적용한다. Peephole 케이스 스터디 PDF는 최신 내용과 다를 수 있다. main 병합·운영 배포는 하지 않았다.
 - 2차 수정으로 Engineering을 문제·해결·결과 중심으로 정돈하고 구조도를 기본 펼침으로 바꿨다. 사용자 검토 대기 중이며 Case Study PDF 최신화와 풀스택 시연 영상은 보류 상태다. 다음은 GraphMind. main 병합·운영 배포는 하지 않았다.
+
+## Claude 인수인계 — GraphMind 상세 개편 (2026-12-28)
+
+- GraphMind가 Cogic·Peephole과 같은 개편 레이아웃을 사용한다(`isRenewal`). 콘텐츠는 `projectCaseStudies.graphmind.renewal`(개요·Key Results·핵심 기능 3개·자료 링크)과 `GraphMindEngineering.tsx`(Interactive Visualization / AI Integration / Full-stack Architecture), `GraphMindArchitectureDiagram.tsx`, `GraphMindExperience.tsx`에 있다. Summary/Details는 `EngineeringParts.tsx`를 Peephole과 공유한다.
+- 근거는 `GraphMind-monorepo` main `fb2e7ea`, README와 소스, Release v0.1.0이다. 기간은 2025.08 - 2026.03으로 고쳤다. AI는 수식을 직접 바꾸지 않고 허용 목록 12개의 분석 동작만 실행하며, 백엔드 저장은 메모리 기반이다. 이 한계를 페이지에 명시했다.
+- 시연 영상 3개는 Release v0.1.0 데모에서 잘라낸 것으로 2026-03 이후 UI와의 일치는 확인하지 못했다. 커밋 작성자 계정(`ppsssjj`/`ppsssj`) 확인, 사용하지 않는 큰 GIF 정리, Case Study PDF 갱신은 사용자 확인이나 후순위다. 검증 기록은 `docs/review/graphmind-renewal/verification.md`.
+- 다음은 InfiniteDesk. InfiniteDesk 및 다른 프로젝트, main 병합, 운영 배포는 하지 않았다.

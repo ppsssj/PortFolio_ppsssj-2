@@ -175,6 +175,7 @@ export type CaseStudyRenewal = {
   role: string;
   keyResults: { value: string; label: string }[];
   resultsNote: string;
+  solutionPoints?: { title: string; body: string }[];
   resources?: LinkItem[];
 };
 
@@ -560,12 +561,11 @@ const highlightCardsSource: HighlightCard[] = [
     category: "WEB APPLICATION / Interactive Visualization",
     typeLabel: "Web App / 2D·3D",
     description:
-      "수식과 구조화된 데이터를 2D/3D 그래프로 시각화하고, Studio에서 편집한 결과를 Vault에 저장해 다시 이어서 작업할 수 있도록 만든 인터랙티브 수학 워크스페이스입니다.",
+      "수식과 그래프를 양방향으로 연결하는 2D·3D 수학 워크스페이스입니다. 그래프를 직접 조작하고 자연어로 분석한 결과를 Vault에 저장해 이어서 작업합니다.",
     image: "/assets/GraphMind/GraphMind.png",
     detailImages: [
       "/assets/GraphMind/GraphMind.png",
       "/assets/GraphMind/GraphMind_graph.png",
-      "/assets/GraphMind/GraphMind_surface3d.png",
       "/assets/GraphMind/GraphMind_vault.png",
     ],
     caseStudyPdf: {
@@ -574,29 +574,34 @@ const highlightCardsSource: HighlightCard[] = [
     },
     href: "#typography",
     detail: {
-      role: "Interactive visualization, frontend architecture, graph state management, Spring Boot integration",
+      role: "프런트엔드 아키텍처 · 2D·3D 그래프 인터랙션 · AI 명령 연동 · Spring Boot API",
       stack: [
         "React",
         "Three.js",
         "React Three Fiber",
         "Math.js",
         "KaTeX",
+        "Node.js",
+        "Java 17",
         "Spring Boot",
-        "Java",
       ],
-      period: "2025.08 - 2025.12",
+      period: "2025.08 - 2026.03",
       overview:
-        "수식과 구조화된 데이터를 2D/3D 그래프로 시각화하고, Studio에서 편집한 결과를 Vault에 저장해 다시 이어서 작업할 수 있도록 만든 인터랙티브 수학 워크스페이스입니다.",
+        "GraphMind는 수식과 그래프를 서로 연결해 다루는 2D·3D 수학 워크스페이스입니다. 수식으로 그래프를 만들고, 점과 노드를 직접 움직여 수식에 반영하며, 자연어 요청으로 그래프를 분석하고 결과를 Vault에 저장해 이어서 작업합니다.",
       problem:
-        "기존 수학 도구는 수식을 입력해 정적인 그래프를 확인하는 데 머무르거나, 저장된 그래프를 다시 편집 가능한 작업 흐름으로 연결하기 어렵습니다. 사용자는 그래프를 실험하고 저장하고 다시 불러오는 과정을 하나의 워크스페이스 안에서 이어가야 하지만, 수식 입력과 결과 관리가 분리되면 탐색의 연속성이 약해집니다.",
+        "기존 수학 도구는 수식을 입력하면 정적인 그래프를 보여 주거나, 만들어진 그래프를 보기만 하는 데 머무르는 경우가 많습니다. 그래프에서 발견한 변화를 수식에 되돌리거나, 극값·근·단면 같은 질문을 던지고 그 결과를 저장해 다음 작업으로 이어가기는 어렵습니다.",
       solution:
-        "Intro, Vault, Studio, AI Panel 흐름을 하나의 제품 구조로 묶고, 2D 함수 그래프, 3D 매개변수 곡선, 3D 곡면, 3차원 배열 데이터를 편집 가능한 수학 리소스로 관리하도록 구성했습니다. Studio에서 만든 결과를 Vault에 저장하고 다시 편집할 수 있게 하며, AI Panel을 통해 그래프 설명과 질문, 명령형 조작 가능성을 함께 실험했습니다.",
+        "수식과 그래프를 서로 갱신하는 하나의 상태로 묶었습니다. 수식을 바꾸면 그래프가 다시 그려지고, 그래프의 점이나 노드를 끌면 그 위치를 지나는 수식으로 갱신됩니다. AI Panel은 현재 그래프를 문맥으로 요청을 받아 허용된 분석 동작만 실행하고, 결과는 Vault에 저장해 다시 열 수 있습니다.",
       highlights: [
-        "2D/3D 수학 객체 시각화 및 편집",
-        "Vault 기반 그래프 리소스 저장·재사용",
-        "AI Panel을 통한 그래프 설명·질문·명령 UX 실험",
+        "수식 입력으로 2D 함수, 3D 곡선·곡면, 3차원 배열을 시각화하고 편집",
+        "점·노드를 직접 조작하고 수식에 반영하며 Undo/Redo 지원",
+        "자연어 요청을 허용 목록의 분석 동작으로 변환하는 AI Panel",
+        "Java·Spring Boot 기반 인증, Vault, Studio, History API",
       ],
-      links: [{ label: "GitHub", href: "https://github.com/ppsssj/GraphMind-monorepo" }],
+      links: [
+        { label: "GitHub", href: "https://github.com/ppsssj/GraphMind-monorepo" },
+        { label: "Release v0.1.0", href: "https://github.com/ppsssj/GraphMind-monorepo/releases/tag/v0.1.0" },
+      ],
     },
   },
   {
@@ -1354,161 +1359,52 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
     ],
   },
   graphmind: {
+    renewal: {
+      problemDescription: "수식을 그래프로 보여 주는 데서 끝나지 않고, 수학적 표현과 시각적 조작이 서로를 갱신하는 작업 공간을 만들고자 했습니다.",
+      role: "프런트엔드 아키텍처 · 그래프 인터랙션 · AI 명령 연동 · Spring Boot API 설계 및 구현",
+      keyResults: [
+        { value: "v0.1.0", label: "GitHub Release와 데모 영상 · 2026.01.14" },
+        { value: "2D · 3D", label: "함수 그래프, 3D 곡선·곡면, 3차원 배열을 하나의 Studio에서 편집" },
+        { value: "Spring Boot", label: "Java 17 기반 인증, Vault, Studio, History REST API" },
+      ],
+      resultsNote: "MVP 단계의 프로토타입입니다. 백엔드 저장은 메모리 기반이며 성능과 사용자 효과는 측정하지 않았습니다.",
+      solutionPoints: [
+        { title: "수식과 그래프의 연동", body: "수식을 입력하면 2D 함수, 3D 곡선·곡면이 그려지고, 수식이나 범위를 바꾸면 그래프가 다시 계산됩니다." },
+        { title: "그래프 직접 조작", body: "점과 노드를 끌어 모양을 바꾸면 그 위치를 지나는 수식으로 갱신됩니다. 한 번의 조작은 하나의 Undo 단위입니다." },
+        { title: "AI 그래프 조작", body: "'최대값 표시해줘'처럼 말하면 현재 그래프에 마커·단면·등고선으로 표시합니다. AI는 허용된 동작을 고르고 계산은 앱이 수행합니다." },
+      ],
+      resources: [
+        { label: "프로젝트 README", href: "https://github.com/ppsssj/GraphMind-monorepo/blob/fb2e7eabd2959165c92baf9b97f30400671edfa3/README.md" },
+        { label: "AI 명령 처리 소스", href: "https://github.com/ppsssj/GraphMind-monorepo/blob/fb2e7eabd2959165c92baf9b97f30400671edfa3/frontend/src/components/ai/AIPanel.jsx" },
+        { label: "Vault API 통합 테스트", href: "https://github.com/ppsssj/GraphMind-monorepo/blob/fb2e7eabd2959165c92baf9b97f30400671edfa3/backend/src/test/java/com/graphmind/backend/api/VaultFlowIntegrationTest.java" },
+        { label: "백엔드 README", href: "https://github.com/ppsssj/GraphMind-monorepo/blob/fb2e7eabd2959165c92baf9b97f30400671edfa3/backend/README.md" },
+      ],
+    },
     metrics: [
-      { label: "Views", value: "2D/3D", note: "Function, surface, and data visualization" },
-      { label: "Workspace", value: "Vault", note: "Saved graph resources for reuse" },
-      { label: "Integration", value: "AI Panel", note: "Question, explanation, and command experiments" },
+      { label: "Release", value: "v0.1.0", note: "GitHub Release 2026.01.14" },
+      { label: "Views", value: "2D/3D", note: "Function, curve, surface, array" },
+      { label: "Backend", value: "Spring Boot", note: "Auth, Vault, Studio, History APIs" },
     ],
-    outcome: [
-      "Built an interactive math workspace where graph creation, storage, and editing live in one flow.",
-      "Combined 2D and 3D visualization with a product structure that supports repeated exploration.",
-      "Prototyped AI-assisted explanation and command flows around graph objects.",
-    ],
-    approach: [
-      {
-        title: "Visualization Surface",
-        body: "The frontend separates graph types and rendering needs while keeping the user flow centered on Studio and Vault.",
-        points: ["2D function graph", "3D parametric curve", "3D surface", "Array data view"],
-      },
-      {
-        title: "Reusable Work",
-        body: "Vault turns generated graphs into reusable resources, which makes the product closer to a workspace than a one-off graph renderer.",
-      },
-    ],
+    outcome: [],
+    approach: [],
+    learnings: [],
+    nextSteps: [],
     finale: {
       flow: {
         eyebrow: "Workflow",
-        title: "수식으로 만든 그래프를 저장하고 다시 편집합니다",
+        title: "수식에서 저장까지",
         steps: [
-          { label: "수식 또는 데이터 입력", detail: "시각화하려는 함수, 매개변수 또는 배열 데이터를 입력합니다." },
-          { label: "그래프 생성", detail: "입력 내용에 맞는 2D 그래프나 3D 곡선·곡면을 화면에 그립니다." },
-          { label: "그래프 조절", detail: "Studio에서 범위와 시점, 표현 방식을 바꾸며 결과를 살펴봅니다." },
-          { label: "Vault에 저장", detail: "만든 그래프를 나중에도 사용할 수 있도록 작업 목록에 저장합니다." },
-          { label: "다시 열어 편집", detail: "저장한 그래프를 다시 수정하거나 AI Panel에 그래프에 관한 설명을 요청합니다." },
+          { label: "Input", detail: "수식 또는 데이터를 입력합니다." },
+          { label: "Visualize", detail: "2D·3D 그래프로 그립니다." },
+          { label: "Edit", detail: "점과 노드를 직접 조작합니다." },
+          { label: "Save", detail: "Vault에 저장하고 다시 엽니다." },
         ],
       },
       decisions: {
         eyebrow: "Product Design",
-        title: "그래프 작업을 언제든 이어갈 수 있게 했습니다",
-        points: [
-          "2D와 3D처럼 그래프 종류가 달라도 같은 작업 순서로 만들고 편집할 수 있게 했습니다.",
-          "3D 그래프를 처음 열었을 때 형태를 파악하기 쉽도록 기본 시점과 조작 방식을 정했습니다.",
-          "AI Panel은 일반적인 대화보다 현재 선택한 그래프를 설명하고 수정하는 데 집중합니다.",
-          "그래프를 저장하고 다시 편집할 수 있게 해 반복해서 사용하는 작업 공간으로 만들었습니다.",
-        ],
+        title: "수식과 그래프를 하나의 상태로 묶었습니다.",
+        points: ["수식 ↔ 그래프 연동", "직접 조작과 Undo/Redo", "허용 목록 기반 AI 조작"],
       },
-    },
-    learnings: [
-      "3D interfaces need strong defaults because users can get lost quickly.",
-      "Saving and reopening work changes a visualization demo into a usable product.",
-      "AI features are clearest when attached to a concrete object on screen.",
-    ],
-    nextSteps: [
-      "Measure render performance by graph type.",
-      "Add demo scenarios with saved Vault examples.",
-      "Document AI Panel command coverage.",
-    ],
-    architecture: {
-      eyebrow: "System Design",
-      title: "React Client와 Spring Boot API를 하나의 그래프 워크스페이스로 연결했습니다",
-      flowDiagram: {
-        user: { label: "User" },
-        client: {
-          title: "React Client",
-          panels: [
-            { label: "Studio", note: "그래프 생성 · 편집 · 2D·3D 시각화" },
-            { label: "Vault", note: "나의 그래프 관리 · 공개·비공개 설정" },
-            { label: "AI Panel", note: "자연어 요청 · AI 분석 결과 확인" },
-          ],
-        },
-        spine: [
-          { label: "Studio State", note: "앱 상태 · 그래프 데이터 · Undo/Redo · Marker 분석 결과" },
-          { label: "Math & Render Engine", note: "수식 파싱(Math.js) · 좌표 샘플링 · 2D·3D 렌더링" },
-          { label: "Spring Boot API", note: "Auth · Vault CRUD · History 관리" },
-          { label: "MVP Storage", note: "저장된 그래프 · 변경 히스토리 · AI 요청 기록" },
-        ],
-        aiBranch: {
-          context: "Context",
-          nodes: [
-            { label: "AI Proxy / LLM", note: "그래프 문맥 전달 · LLM 응답 처리 · 구조화 명령 변환" },
-            { label: "Structured Command", note: "허용 명령 필터링 · Allowlist 검증 · 파라미터 검증" },
-          ],
-        },
-      },
-      items: [
-        {
-          title: "React Client",
-          body: "Studio·Vault·AI Panel 세 화면이 하나의 클라이언트에서 상태를 공유합니다. Studio에서 만든 그래프를 Vault에서 관리하고, AI Panel에서 같은 그래프에 대해 질문하고 명령할 수 있습니다.",
-          table: {
-            columns: ["Panel", "Role"],
-            rows: [
-              ["Studio", "그래프 생성 · 편집 · 2D·3D 시각화"],
-              ["Vault", "나의 그래프 관리 · 공개·비공개 설정"],
-              ["AI Panel", "자연어 요청 · AI 분석 결과 확인"],
-            ],
-          },
-        },
-        {
-          title: "Math & Render Engine",
-          body: "수식을 파싱해 좌표를 샘플링하고, Three.js로 2D·3D 그래프를 렌더링하며 사용자의 직접 조작까지 처리하는 핵심 엔진입니다.",
-          points: ["수식 파싱 (Math.js)", "좌표 샘플링", "2D·3D 렌더링", "그래프 직접 조작"],
-        },
-        {
-          title: "Spring Boot API",
-          body: "React Client가 만든 그래프와 작업 이력을 영속화하는 백엔드입니다. 사용자별 리소스를 인증 기반으로 저장하고 조회합니다.",
-          table: {
-            columns: ["Endpoint", "Role"],
-            rows: [
-              ["Auth", "로그인 · 사용자 관리"],
-              ["Vault CRUD", "그래프 리소스 관리"],
-              ["History", "작업 이력 관리"],
-            ],
-          },
-        },
-      ],
-    },
-    process: {
-      eyebrow: "Core Pipelines",
-      title: "수식이 그래프가 되고, AI 명령이 상태에 반영되기까지",
-      flows: [
-        {
-          title: "1. 수식 기반 2D·3D 그래프 렌더링",
-          steps: ["수식 입력", "Math.js 파싱", "좌표 샘플링", "Float32Array", "BufferGeometry", "Three.js 렌더링"],
-          caption:
-            "수식을 파싱하고 정의역을 일정 간격으로 샘플링해 좌표 데이터를 생성한 뒤, BufferGeometry로 변환해 2D·3D 그래프로 렌더링했습니다.",
-        },
-        {
-          title: "2. 그래프 직접 조작 및 Undo/Redo",
-          steps: ["포인트 선택", "Drag 시작", "Snapshot 저장", "좌표 변경", "그래프 재계산", "History 갱신"],
-          caption: "한 번의 Drag 동작을 하나의 Undo 단위로 관리했습니다. Drag 시작 시 상태를 저장하고, 종료 시 변경 결과를 History에 기록합니다.",
-        },
-        {
-          title: "3. AI 명령 처리 흐름",
-          steps: ["자연어 요청", "그래프 문맥", "LLM 요청", "JSON 파싱", "Allowlist", "결과 반영"],
-          caption: "그래프 문맥을 LLM에 전달하고, 응답을 JSON 명령으로 변환한 뒤 검증된 결과만 그래프 상태에 반영했습니다.",
-        },
-      ],
-      tables: [
-        {
-          title: "지원 명령 · Allowlist",
-          columns: ["명령", "기능"],
-          rows: [
-            ["mark_max", "극대점 표시"],
-            ["mark_roots", "근 표시"],
-            ["slice_x", "X축 단면"],
-            ["contour_z", "Z값 등고선"],
-          ],
-        },
-      ],
-    },
-    uxFlow: {
-      eyebrow: "Result",
-      title: "검증된 명령만 그래프 상태에 반영합니다",
-      items: [
-        { tag: "Context", title: "Context 구성", body: "현재 그래프 정보를 포함해 LLM에 전달할 문맥을 구성합니다." },
-        { tag: "Validate", title: "명령 검증", body: "JSON 명령을 Allowlist 기준으로 파라미터까지 검증합니다." },
-        { tag: "Apply", title: "상태 반영", body: "검증된 결과만 그래프 상태(Marker · 단면 · 등고선)에 적용합니다." },
-      ],
     },
   },
   prismdesign: {

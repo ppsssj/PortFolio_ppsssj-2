@@ -1,35 +1,7 @@
-import type { ReactNode } from "react";
+import { EngineeringDetails as Details, EngineeringSummary as Summary } from "./EngineeringParts";
 import { PeepholeArchitectureDiagram } from "./PeepholeArchitectureDiagram";
 
 const repo = "https://github.com/The-peephole/peephole/blob/092d9398f7f007dd3807e47bea2709b564485277/docs/";
-
-type Source = { label: string; href: string };
-
-function Summary({ problem, solution, result }: { problem: string; solution: string; result: string }) {
-  return (
-    <dl className="case-prs">
-      <div><dt>문제</dt><dd>{problem}</dd></div>
-      <div><dt>해결</dt><dd>{solution}</dd></div>
-      <div><dt>결과</dt><dd>{result}</dd></div>
-    </dl>
-  );
-}
-
-function Details({ summary, children, sources }: { summary: string; children: ReactNode; sources: Source[] }) {
-  return (
-    <details className="case-details">
-      <summary>{summary} <span aria-hidden="true">+</span></summary>
-      <div className="case-details__body">
-        {children}
-        <p className="case-details__sources">
-          {sources.map((source) => (
-            <a className="case-engineering__source" href={source.href} target="_blank" rel="noreferrer" key={source.href}>{source.label} ↗</a>
-          ))}
-        </p>
-      </div>
-    </details>
-  );
-}
 
 const status: [string, string][] = [
   ["GitHub Release", "v0.3.0 게시 (2026-10-18)"],
