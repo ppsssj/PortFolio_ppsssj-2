@@ -95,7 +95,7 @@ function getProjectLinkLabel(label: string) {
   return label;
 }
 
-const shortMenuLabels: Record<string, string> = { "Chrome Web Store": "Web Store", "Academic Paper": "Paper" };
+const shortMenuLabels: Record<string, string> = { "Chrome Web Store": "Web Store", "Academic Paper": "Paper", "Release v0.1.0": "Release", "Release v0.3.0": "Release" };
 
 export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
   const slug = getProjectSlug(card);
