@@ -104,8 +104,9 @@ export function ProjectScreenFlowCamera({ card, images }: ProjectScreenFlowCamer
     return Math.max(1760, lastLayout.y + lastHeight + 320, 1760 + Math.max(0, rowCount - 1) * 860);
   }, [imageRatios, screenImages]);
   const sectionHeight = useMemo(() => {
+    if (card.title === "Cogic") return Math.max(1800, 1100 + screenImages.length * 350);
     return Math.max(2600, boardHeight + 120, 1900 + screenImages.length * 440);
-  }, [boardHeight, screenImages.length]);
+  }, [boardHeight, card.title, screenImages.length]);
   const keyframes = useMemo<CameraKeyframe[]>(() => {
     const overviewFrame = { x: 2310, y: 900, baseScale: 0.34 };
     const exitFrame = { x: 2310, y: Math.max(900, boardHeight - 220), baseScale: 0.34 };

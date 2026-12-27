@@ -1,4 +1,5 @@
 import { CogicVideo } from "./CogicVideo";
+import { CogicEngineering } from "./CogicEngineering";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 
 import { getProjectSlug, projectCaseStudies, siteMeta, type HighlightCard } from "../data/portfolio";
@@ -10,7 +11,6 @@ import { PipelineArchitectureDiagram } from "./PipelineArchitectureDiagram";
 import { SystemFlowDiagram } from "./SystemFlowDiagram";
 import { FloatingMenu } from "./FloatingMenu";
 import { FooterSection } from "./FooterSection";
-import { MarqueeBar } from "./MarqueeBar";
 import { MarketplaceDownloadChart } from "./MarketplaceDownloadChart";
 import { ProjectHeroImageStack } from "./ProjectHeroImageStack";
 import { ProjectScreenFlowCamera } from "./ProjectScreenFlowCamera";
@@ -103,7 +103,13 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
   const marketplaceExtensionId = marketplaceLink
     ? new URL(marketplaceLink.href).searchParams.get("itemName")
     : null;
-  const caseNavigationItems = [
+  const caseNavigationItems = slug === "cogic" ? [
+    { label: "Home", href: "/" },
+    { label: "Problem", href: "#approach", scrollOffset: 96 },
+    { label: "Engineering", href: "#engineering", scrollOffset: 96 },
+    { label: "Features", href: "#cogic-film", scrollOffset: 96 },
+    { label: "Resources", href: "#downloads", scrollOffset: 96 },
+  ] : [
     { label: "Home", href: "/" },
     { label: "Overview", href: "#overview", scrollOffset: 96 },
     ...(slug === "cogic"
@@ -140,7 +146,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
     hero?.style.setProperty("--hero-result-progress", "0");
     hero?.style.setProperty("--hero-surface-blend", "0");
     hero?.style.setProperty("--hero-carousel-opacity", "0");
-    const stackDistancePerCard = slug === "cogic" ? 1350 : 1200;
+    const stackDistancePerCard = slug === "cogic" ? 900 : 1200;
     hero?.style.setProperty("--hero-stack-extra", `${Math.max(0, heroStackCount - 1) * stackDistancePerCard}px`);
     mediaWrap?.style.removeProperty("inline-size");
 
@@ -188,6 +194,11 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
 
       if (!media) {
         return;
+      }
+
+      if (slug === "cogic") {
+        const grid = hero.querySelector<HTMLElement>(".project-case-hero__grid");
+        if (grid) hero.style.setProperty("--cogic-hero-content-height", `${grid.offsetHeight}px`);
       }
 
       const positionParent = mediaWrap.offsetParent as HTMLElement | null;
@@ -349,7 +360,9 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
 
     const startY = window.scrollY;
     const distance = targetY - startY;
-    const duration = Math.min(6200, Math.max(3400, Math.abs(distance) * 0.95));
+    const duration = slug === "cogic"
+      ? Math.min(3000, Math.max(1800, Math.abs(distance) * 1.1))
+      : Math.min(6200, Math.max(3400, Math.abs(distance) * 0.95));
     const startTime = window.performance.now();
     const easeOutSine = (value: number) => Math.sin((value * Math.PI) / 2);
 
@@ -407,7 +420,6 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
   return (
     <div className={`page-shell project-case-page project-case-page--${slug}`}>
       <AnimatedFavicon />
-      <MarqueeBar />
       <SiteHeader items={caseNavigationItems} />
       <main className="wrapper project-case" id="content">
         <section className="project-case-hero" id="overview" ref={heroRef}>
@@ -488,7 +500,6 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                 <div className="project-case-section__heading">
                   <p>Overview</p>
                   <h2>프로젝트 개요</h2>
-                  <p className="cogic-section-description">코드 분석부터 그래프 탐색까지 VS Code 안에서 연결한 개발 도구입니다.</p>
                 </div>
                 <dl className="cogic-overview">
                   <div><dt>Period</dt><dd>{card.detail.period}</dd></div>
@@ -496,13 +507,13 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                   <div><dt>Stack</dt><dd>{card.detail.stack.join(" · ")}</dd></div>
                 </dl>
                 <div className="cogic-results">
-                  <div className="project-case-section__heading"><p>Key Results</p><h2>주요 성과</h2></div>
+                  <p className="cogic-results__label">Key Results</p>
                   <ul className="cogic-results__list">
                     <li><strong>v0.3.0</strong><span>VS Code Marketplace 안정화 릴리스 · 2026.12</span></li>
                     <li><strong>−71.1%</strong><span>활성 편집 조건의 analyzer 중앙값 · 캐시 재측정</span></li>
                     <li><strong>우수상</strong><span>2026 SCHU AI·SW Festival 연계 학과 우수작품 시상</span></li>
                   </ul>
-                  <p className="cogic-results__note">성능 수치는 특정 실험 환경에서의 분석 시간이며, 화면 응답 시간은 아닙니다. 측정 조건과 한계는 아래 Engineering에서 설명합니다.</p>
+                  <p className="cogic-results__note">성능 수치는 특정 실험 환경의 분석 시간입니다. 측정 조건은 아래에서 설명합니다.</p>
                 </div>
               </>
             ) : <>
@@ -557,7 +568,9 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
         ) : null}
         {slug !== "cogic" ? approachSection : null}
 
-        {caseStudy.architecture ? (
+        {slug === "cogic" ? <CogicEngineering diagram={caseStudy.architecture?.diagram} /> : null}
+
+        {caseStudy.architecture && slug !== "cogic" ? (
           <section className="project-case-section" id="architecture">
             <div className="inner">
               <div className="project-case-section__heading">
@@ -622,7 +635,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           </section>
         ) : null}
 
-        {caseStudy.performance ? (
+        {caseStudy.performance && slug !== "cogic" ? (
           <section className="project-case-section project-case-section--dark" id="performance">
             <div className="inner">
               <div className="project-case-section__heading">
@@ -850,6 +863,10 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                     <span aria-hidden="true">↓</span>
                   </a>
                 ) : null}
+                {slug === "cogic" ? <a href="https://github.com/ppsssj/Cogic/tree/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments" target="_blank" rel="noreferrer">연구 및 실험 자료 <span aria-hidden="true">↗</span></a> : null}
+                {slug === "cogic" ? <a href="https://github.com/ppsssj/Cogic/blob/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments/exp02-results.md" target="_blank" rel="noreferrer">캐시 성능 실험 <span aria-hidden="true">↗</span></a> : null}
+                {slug === "cogic" ? <a href="https://github.com/ppsssj/Cogic/blob/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments/p14-accuracy/README.md" target="_blank" rel="noreferrer">정확도 감사 <span aria-hidden="true">↗</span></a> : null}
+                {slug === "cogic" ? <a href="https://github.com/ppsssj/Cogic/blob/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments/p13-tool-comparison/results-real-world.md" target="_blank" rel="noreferrer">도구 비교 결과 <span aria-hidden="true">↗</span></a> : null}
               </nav>
               </>
             ) : null}
@@ -864,6 +881,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
         githubHref={githubLink?.href ?? siteMeta.visitHref}
         secondaryAction={secondaryActionLink}
         showMail={false}
+        autoHideOnScroll={slug === "cogic"}
       />
       <FooterSection />
     </div>

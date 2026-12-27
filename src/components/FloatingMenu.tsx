@@ -9,6 +9,7 @@ type FloatingMenuProps = {
   githubHref?: string;
   secondaryAction?: LinkItem;
   showMail?: boolean;
+  autoHideOnScroll?: boolean;
 };
 
 function HomeIcon() {
@@ -33,11 +34,27 @@ export function FloatingMenu({
   githubHref = siteMeta.visitHref,
   secondaryAction,
   showMail = true,
+  autoHideOnScroll = false,
 }: FloatingMenuProps) {
   const homeItem = useMemo(() => items.find((item) => item.label.toLowerCase() === "home"), [items]);
   const menuItems = useMemo(() => items.filter((item) => item.label.toLowerCase() !== "home"), [items]);
   const firstAnchorHref = menuItems.find((item) => item.href.startsWith("#"))?.href ?? menuItems[0]?.href ?? "";
   const [activeHref, setActiveHref] = useState(firstAnchorHref);
+  const [isScrollHidden, setIsScrollHidden] = useState(false);
+
+  useEffect(() => {
+    if (!autoHideOnScroll) return;
+    let previousY = window.scrollY;
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - previousY;
+      if (currentY < 160 || delta < -3) setIsScrollHidden(false);
+      else if (delta > 3) setIsScrollHidden(true);
+      previousY = currentY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [autoHideOnScroll]);
 
   useEffect(() => {
     const anchorItems = menuItems.filter((item) => item.href.startsWith("#"));
@@ -69,7 +86,7 @@ export function FloatingMenu({
   }, [firstAnchorHref, menuItems]);
 
   return (
-    <div className="menu-float menu-float--portfolio is-visible">
+    <div className={`menu-float menu-float--portfolio is-visible${autoHideOnScroll ? " menu-float--autohide" : ""}${isScrollHidden ? " is-scroll-hidden" : ""}`}>
       <div className="inner">
         <div className="menu-float__inner">
           <div className="menu-float__wrapper">
