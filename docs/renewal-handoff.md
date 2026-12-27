@@ -162,3 +162,15 @@
 - PrismDesign 팀원 역할 표기 동의, Traffic Noise 대회의 팀 구성과 개인 역할.
 - 운영 상태: Peephole의 Chrome Web Store 현재 공개 버전과 운영 서버 상태(2026-10-18 기록 기준), Git Reflow 확장의 스토어 게시 여부.
 - 미디어 일치: 모든 미디어가 각 저장소 README·릴리스 시점 자료이며 최신 UI와의 일치는 미확인(Cogic 0.3.0, GraphMind 2026-03 이후, InfiniteDesk v0.2.0 이후 등).
+
+## 배포 기록 (2026-12-28)
+
+사용자의 최종 승인 후 배포했다.
+
+- **병합**: `feat/portfolio-renewal`을 `main`에 fast-forward로 병합(`6329396` → `46b1584`, 34개 커밋)하고 `origin/main`에 push했다. 병합 전 `origin/main`은 브랜치보다 앞선 커밋이 없었다. 병합 직전 타입 검사와 `npm run build`를 다시 통과했다.
+- **배포 방식**: 기존 방식 그대로 Vercel Git 연동이다(`main` push → production 자동 배포, 프로젝트 `ppsssj`, 프레임워크 vite). 별도 수동 배포는 하지 않았다.
+- **배포 결과**: 배포 `dpl_5MC63jdcHvySmr8uhoeTdGkgkVop`, 커밋 `46b15840674d2c3e3069c51da32c8f1679f94d4a`, 상태 READY, `ppsssj.is-a.dev`·`ppsssj.vercel.app`에 alias 연결(aliasError 없음). 운영 사이트가 새 번들(`index-Bsav4t_E.js`, 로컬 빌드와 동일 해시)을 서빙한다.
+- **직전 운영 배포(롤백 후보)**: `dpl_9ZdgB7cv6wVGWmr2pWkfhZTo8SDv`(커밋 `6329396`, 2026-10-12). 문제가 생기면 Vercel에서 이 배포로 롤백할 수 있다.
+- **운영 검증(https://ppsssj.is-a.dev, 실제 Edge)**: 메인 + 상세 8개를 1440px·390px로 방문해 18조합 모두 가로 넘침 0, 페이지·콘솔 오류 0, 깨진 이미지·영상 0, 4xx 응답 0. `/api/marketplace-stats` 200(운영 서버리스 함수, 확장 3개, updatedAt 2026-12-27T16:50Z)이며 메인·Cogic·Git Effects 페이지에서 정상 호출됐다. 카드·상세 영상 포함 미디어 17개 200. PDF 9개 모두 200 · `application/pdf` · 파일 크기 일치. 링크 72개(외부 62, 내부 10)를 확인했고 응답하지 않은 3건은 Marketplace 항목 페이지가 파이썬 요청을 404로 거부한 것이며 curl로 재확인하면 모두 200이다.
+- **확인하지 못한 것**: 변경한 `api/marketplace-stats.js`의 부분 실패·캐시 헤더 동작은 운영에서 의도적으로 실패시켜 보지 않았다(정상 응답만 확인). 실제 모바일 기기와 Firefox/Safari는 확인하지 못했다.
+- **후속(승인된 보류 항목)**: `npm audit` 취약점 4건(강제 업데이트는 하지 않음), Case Study PDF 최신화, 신규 영상 촬영, 미사용 자산 정리. 사실 확인 목록은 위 "최종 확인 목록" 참고.
