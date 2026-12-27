@@ -94,3 +94,10 @@
 - **미디어 상태:** 저장소 README가 사용하는 P25 데모·화면(2026-12-10)과 P23 Semantic Zoom·Graph Debugger 시연(2026-12-09)을 다시 확인했다. 기존 영상과 이미지보다 최신이면서 0.3.0을 직접 촬영했다고 확인되는 자료는 찾지 못했다. 0.3.0 화면과의 완전 일치는 여전히 미확인이며 필요하면 사용자에게 해당 버전 원본 자료를 요청한다. 원본 PDF 내용 역시 공개 연구 기록 전체와 일일이 검증했다는 뜻은 아니다.
 - **이번 단계 검증:** 데스크톱 1440×900과 모바일 390×844에서 Engineering 렌더링 및 가로 넘침을 확인했다(`docs/review/cogic-final-engineering-1440.png`, `cogic-final-engineering-390.png`). TypeScript 검사와 빌드 통과. 원본 PDF의 대상 페이지 8장과 PDF 링크 8개를 확인했다. Marketplace 차트는 이번 변경에서 수정하지 않았다.
 - **다음 작업:** 사용자가 검토할 때 피드백을 반영한다. 정확한 0.3.0 미디어, 공식 상장 발급기관 및 상장 이미지는 확인 후 반영한다. 다른 프로젝트의 콘텐츠와 미디어 검증 및 실제 변경 서버리스 Marketplace API 검증은 이전 미완료 항목을 참고한다. `main` 병합 및 운영 배포는 하지 않는다.
+
+## Claude 인수인계 — Peephole 상세 개편 (2026-12-28, 미커밋)
+
+- Peephole이 Cogic 개편 레이아웃을 사용한다. 공통 레이아웃 판단은 `ProjectCaseStudyPage.tsx`의 `isRenewal`, 프로젝트별 개요·Key Results·자료 링크는 `projectCaseStudies[slug].renewal`에 있다. Cogic 전용 클래스 이름은 `case-*`로 일반화했다(상세는 `docs/review/peephole-renewal/verification.md`).
+- 콘텐츠: Engineering(Architecture / Security / Infrastructure & Reliability)과 간소화한 Release & Verification Status를 `PeepholeEngineering.tsx`에, 구조도를 `PeepholeArchitectureDiagram.tsx`에 둔다. 구현·스토어·운영 상태는 2026-10-18 저장소 기록 기준이며 이후 상태는 확인하지 않았다. 풀스택 시연 자료가 생기면 `PeepholeExperience.tsx`에 추가한다.
+- 다음: GraphMind → InfiniteDesk 순으로 같은 방식(`renewal` 데이터 + 전용 Engineering 컴포넌트)을 적용한다. Peephole 케이스 스터디 PDF는 최신 내용과 다를 수 있다. main 병합·운영 배포는 하지 않았다.
+- 2차 수정으로 Engineering을 문제·해결·결과 중심으로 정돈하고 구조도를 기본 펼침으로 바꿨다. 사용자 검토 대기 중이며 Case Study PDF 최신화와 풀스택 시연 영상은 보류 상태다. 다음은 GraphMind. main 병합·운영 배포는 하지 않았다.
