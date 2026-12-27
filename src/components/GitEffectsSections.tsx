@@ -5,12 +5,11 @@ export function GitEffectsIdea() {
         <div className="project-case-section__heading">
           <p>Idea</p>
           <h2>개발 일상에 더하는 작은 즐거움</h2>
-          <p className="case-section-description">효율을 높이려는 도구가 아니라, 잠깐 웃고 가는 도구입니다.</p>
+          <p className="case-section-description">반복되는 개발 일상 속, 잠깐 미소 지을 수 있는 순간을 만들고 싶었습니다.</p>
         </div>
         <div className="case-idea">
           <p>개발하다 보면 git commit, push, pull을 자주 반복합니다. 명령이 끝나고 남는 건 터미널의 글자뿐입니다.</p>
-          <p>그 순간에 작고 귀여운 캐릭터가 나타나 인사해 주면 어떨까요? Git Effects는 이 가벼운 상상에서 시작했습니다.</p>
-          <p>개발 속도를 높이거나 문제를 해결하는 도구는 아닙니다. 익숙한 VS Code 안에서 잠깐 숨을 돌리고 미소 지을 수 있는, 작은 힐링 포인트를 목표로 했습니다.</p>
+          <p>그 순간에 작고 귀여운 캐릭터가 나타나 인사해 주면 어떨까요? Git Effects는 익숙한 VS Code 안에서 숨을 돌리며 미소 지을 수 있는 작은 즐거움을 담아 시작한 프로젝트입니다.</p>
         </div>
         <ol className="case-solution-points" aria-label="Git Effects의 매력">
           <li>
