@@ -4040,6 +4040,10 @@ html::-webkit-scrollbar {
   line-height: 100%;
 }
 
+.github-activity-heading .c-heading-score__note {
+  align-self: flex-start;
+}
+
 .github-activity {
   container-type: inline-size;
   --activity-label-width: clamp(16px, 2.2vw, 30px);
