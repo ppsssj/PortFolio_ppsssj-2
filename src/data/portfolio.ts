@@ -436,7 +436,7 @@ const highlightCardsSource: HighlightCard[] = [
     typeLabel: "Web App / Chrome",
     description:
       "GitHub의 Home, 저장소 README, 프로필 화면을 원하는 색과 구조로 꾸미는 템플릿을 웹에서 만들고, Chrome 확장으로 실제 GitHub 화면에 적용하는 도구입니다.",
-    image: "/assets/git-reflow/gitreflow_home.png",
+    image: "/assets/git-reflow/github_home.jpg",
     detailImages: [
       "/assets/git-reflow/github_home.jpg",
       "/assets/git-reflow/gitreflow_templates_edit.png",
@@ -1257,7 +1257,7 @@ export const stackTabs: ProfileTableTab[] = [
         focus: "API",
         stack: "Node.js, Express",
         level: "Applied",
-        note: "PrismDesign의 Express 연동과 Peephole 풀스택 프리뷰 실행 지원",
+        note: "Peephole Preview API, Git Reflow API, GraphMind AI 프록시 구현",
       },
       {
         name: "Java / Spring Boot",

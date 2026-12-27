@@ -5692,3 +5692,16 @@ html::-webkit-scrollbar {
   }
   .project-case-page--renewal .menu-float__item { min-height: 44px; height: 44px; }
 }
+
+/* Stack table on phones: stack the values under the name instead of squeezing four columns */
+@media (max-width: 768px) {
+  .stack-panel-face .stack-table-header { display: none; }
+  .stack-panel-face .records-list__data .grid-score { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; margin-top: 8px; }
+  .stack-panel-face .records-list__data .grid-score__item { text-align: left; }
+  .stack-panel-face .records-list__data .grid-score__item--wide { grid-column: 1 / -1; font-weight: var(--font-regular, 400); word-break: keep-all; }
+  .stack-panel-face .records-list__data .grid-score__item::before { display: block; margin-bottom: 2px; color: #a7a7a7; font-size: 11px; }
+  .stack-panel-face .records-list__data .grid-score__item:nth-child(1)::before { content: "Focus"; }
+  .stack-panel-face .records-list__data .grid-score__item:nth-child(2)::before { content: "Stack"; }
+  .stack-panel-face .records-list__data .grid-score__item:nth-child(3)::before { content: "Level"; }
+  .stack-panel-face .records-list__data .grid-score__item:nth-child(4)::before { content: "Note"; }
+}
