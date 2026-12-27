@@ -15,6 +15,7 @@ import {
 } from "../data/portfolio";
 import type { HighlightCard } from "../data/portfolio";
 import { ProjectPreviewImage } from "./ProjectPreviewImage";
+import { CogicVideo } from "./CogicVideo";
 import { resetWindowScrollToTop } from "../utils/scrollReset";
 
 const emphasisTerms = [
@@ -461,7 +462,7 @@ export function ElementsSection() {
                           onClick={() => openProjectPage(card)}
                           aria-label={`Open ${card.title} project detail`}
                         >
-                          <ProjectPreviewImage card={card} loading="lazy" />
+                          {card.title === "Cogic" ? <CogicVideo preview /> : <ProjectPreviewImage card={card} loading="lazy" />}
                         </button>
                         <div className="figure-rollover__hover">
                           <div className="figure-rollover__left">

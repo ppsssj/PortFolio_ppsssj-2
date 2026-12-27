@@ -279,7 +279,7 @@ export const navigationItems: LinkItem[] = [
   { label: "About", href: "#creator" },
   { label: "Projects", href: "#highlights" },
   { label: "Marketplace", href: "#market" },
-  { label: "Stack", href: "#details", scrollOffset: 96 },
+  { label: "Stack", href: "#score", scrollOffset: 96 },
   { label: "Records", href: "#records" },
   { label: "Belief", href: "#typography" },
 ];
@@ -1942,6 +1942,15 @@ export const stackTabs: ProfileTableTab[] = [
         stack: "TypeScript",
         level: "Core",
         note: "Typed contracts, data models, and maintainable application code",
+      },
+      {
+        name: "Java / Spring Boot",
+        role: "GraphMind backend APIs",
+        source: "Backend",
+        focus: "API",
+        stack: "Java, Spring Boot",
+        level: "Applied",
+        note: "GraphMind? ??, Vault, Studio ? ?? API ??",
       },
       {
         name: "Node.js / Express",

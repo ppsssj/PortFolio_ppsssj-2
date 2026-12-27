@@ -1,3 +1,4 @@
+import { CogicVideo } from "./CogicVideo";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 
 import { getProjectSlug, projectCaseStudies, siteMeta, type HighlightCard } from "../data/portfolio";
@@ -487,6 +488,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           </div>
         </section>
 
+        {card.title === "Cogic" ? <section className="project-case-section"><div className="inner"><CogicVideo /></div></section> : null}
         <section className="project-case-section" id="approach">
           <div className="inner">
             <div className="project-case-section__heading">
