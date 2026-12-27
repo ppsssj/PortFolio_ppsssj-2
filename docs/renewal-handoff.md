@@ -1,0 +1,68 @@
+# 포트폴리오 개편 인수인계
+
+기록일: 2026-12-27
+
+## 현재 상태와 작업 원칙
+
+- 작업 브랜치: `feat/portfolio-renewal`. 이 문서를 작성하기 직전 HEAD는 `176ac5a`이며 작업 트리는 깨끗했다. 로컬에 저장된 `origin/main`(`6329396`)보다 14개 커밋 앞서 있었다. 원격을 새로 fetch하지 않았으므로 원격의 현재 상태를 뜻하지 않는다. 브랜치에 upstream은 설정돼 있지 않다.
+- Cogic 상세 페이지는 **사용자 디자인 검토를 기다리는 시안**이다. 승인 전에는 이 상세 디자인을 다른 프로젝트에 일괄 적용하지 않는다.
+- `main` 병합과 운영 배포는 수행하지 않았다. 다음 세션에서도 사용자 검토와 지시 없이 진행하지 않는다.
+- 로컬 검토 서버가 이 문서 작성 시 `http://127.0.0.1:5180/`에서 응답했다. 프로세스가 다음 세션까지 유지된다는 보장은 없다. 필요하면 저장소 루트에서 `node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5180 --strictPort`로 시작한다. Cogic은 `/projects/cogic`이다.
+
+## 완료된 작업
+
+### 메인과 공통 UI
+
+- Hero → Projects → Marketplace Stats → Stack → Records → Product Belief → GitHub Contributions → Contact 순으로 정리했다. Technologies & Tools는 렌더링에서 제외했다.
+- 주요 프로젝트 Peephole·Cogic·GraphMind·InfiniteDesk는 2열, 기타 네 프로젝트는 4열로 배치했다. 기타 카드는 기존 검은 프레임과 호버 연출을 유지하며 작은 카드에 맞게 크기와 여백을 조정했다. `from` 문구를 제거했다.
+- 내비게이션과 푸터 링크, Stack의 Java / Spring Boot 순서 및 활용 설명을 조정했다. Stack에서 gVisor 행을 제거했지만 Peephole 상세의 관련 설명은 남겼다.
+- 상세 페이지에서 Marquee를 제거하고 메인에는 유지했다. 공통 플로팅 메뉴 높이를 데스크톱 기준 72px에서 55px로 줄였다. Cogic의 메뉴는 아래로 스크롤할 때 숨고 위로 스크롤하거나 키보드 포커스를 받으면 다시 나타난다. Cogic 모바일 메뉴는 최소 44px 터치 영역을 적용했다.
+- Records에 사용자가 제공한 `우수상`, `2026 SCHU AI·SW Festival 연계 학과 우수작품 시상`, `2026.11`을 추가했다. 사용자 요청으로 항목 끝의 `Cogic` 표기는 제거했다. 상장 발급기관과 이미지는 입력하지 않았다.
+- GitHub Contributions에 기존 기여 API의 연도별 합계를 표시했다. 이는 **커밋 수가 아닌 전체 기여 수**다. 조회 실패 시 가상 잔디 그래프나 0 대신 조회 불가 상태를 표시한다.
+
+### Marketplace
+
+- 표시 순서는 Cogic → Git Effects → Readme Maker다. 서버 함수는 세 Publisher Reports 요청을 `Promise.all`로 병렬 실행한다.
+- 메인 통계와 상세 차트는 브라우저 내 진행 중인 요청 및 5분 메모리 캐시를 공유하고, 마지막 정상 응답을 `localStorage`에 보관한다. 갱신 실패 시 저장된 데이터가 있으면 오래된 데이터임을 표시한다. 첫 요청 전에 저장된 데이터가 없으면 오류 상태를 표시한다.
+- 서버리스 함수 자체에는 영구적인 마지막 정상 데이터 저장소가 없다. CDN의 `s-maxage`/`stale-while-revalidate`와 브라우저 캐시는 별개이므로, 다른 브라우저나 새 서버 인스턴스까지 정상 데이터가 공유된다고 가정하지 않는다.
+- 로컬 Vite는 `/api/marketplace-stats`를 운영 사이트로 프록시한다. 따라서 로컬 화면의 실제 통계 확인은 **변경한 로컬 서버리스 함수를 실행한 검증이 아니다**.
+
+### Cogic 상세 시안
+
+- 문제·해결, 간결한 개요 및 성과, Accuracy / Performance / Readability, 제품 경험, 다운로드와 자료 순으로 정리했다. 다른 프로젝트는 기존 상세 구조를 유지한다.
+- Hero 이미지 스택, 흰색→검은색 전환, 스크롤 화면 카메라, 영상, 다운로드 차트 및 키보드 조작을 유지했다. 밝은 본문 배경과 콘텐츠 기준 Hero 높이를 Cogic에만 적용했다. 구조도는 키보드로 펼쳐 볼 수 있다.
+- Graph Explorer, Architecture Health, Export Inspector 화면 3개를 사용한다. 공식 소개 영상은 상세 페이지에 별도 배치하며, 화면 밖에서는 일시 정지한다. 화면은 현재 README에 연결된 P25 미디어에서 가져왔으나 **촬영 기록은 0.2.0 릴리스 후보 시점**이다. 0.3.0 UI와 완전히 일치하는지는 확인하지 못했다.
+- 최신 공개 소스 `8e45a0d85d8947cc3cd20becb81a5851fa716218`의 릴리스와 연구 기록을 대조해 과거 Trace / Scaffold Lab 설명을 현재 Graph Debugger 등으로 수정했다. EXP-02의 71.1%는 특정 환경의 analyzer 측정이며 UI 응답 시간이 아니다. 독립적인 사람 정답 검토와 사용자 연구는 완료되지 않은 것으로 표시했다.
+- Peephole은 공개 소스 `092d9398f7f007dd3807e47bea2709b564485277`를 근거로 제한된 풀스택 Canary와 이후 롤백을 명시했다. GraphMind의 Java / Spring Boot API도 공개 백엔드 README 및 컨트롤러를 확인해 Stack에 반영했다. 이것이 전체 프로젝트 콘텐츠 감사 완료를 뜻하지는 않는다.
+
+## 변경 파일
+
+아래 목록은 문서 작성 전 `origin/main...176ac5a` 기준이다. 상세 파일 목록은 `git diff --name-status origin/main...HEAD`로 확인할 수 있다.
+
+- 서버/API: `api/marketplace-stats.js`.
+- 페이지와 데이터: `src/components/PortfolioPage.tsx`, `ElementsSection.tsx`, `ProjectCaseStudyPage.tsx`, `ProjectScreenFlowCamera.tsx`, `RecordsSection.tsx`, `src/data/portfolio.ts`, `src/styles.css`.
+- 공통 및 통계: `src/components/FloatingMenu.tsx`, `GitHubActivity.tsx`, `GitHubContributionsSection.tsx`, `MarketplaceStatsSection.tsx`, `MarketplaceDownloadChart.tsx`, `src/utils/marketplaceStats.ts`, `vite.config.js`.
+- Cogic: 신규 `src/components/CogicEngineering.tsx`, `CogicVideo.tsx`; `public/assets/Cogic/cogic-film.mp4`, `graph-explorer-p25.png`, `architecture-health-p25.png`, `export-inspector-p25.png`. 기존 오래된 미디어 파일은 저장소에 남아 있으나 현재 Cogic 상세 전시 목록에는 사용하지 않는다.
+- 검증 자료: `docs/renewal-verification.md`, `docs/review/before/`, `docs/review/after/`, `docs/review/cogic-phase1/`, `docs/review/cogic-light/`, `docs/review/cogic-compact/`. 각 폴더의 캡처는 해당 단계의 결과이며 항상 최종 화면은 아니다. 이 인수인계 문서는 `docs/renewal-handoff.md`다.
+
+## 검증 결과
+
+- 2026-12-27 최종 재실행: `npx tsc --noEmit` 통과, `npm run build` 통과, `git diff --check` 통과. `package.json`에 lint 또는 test 스크립트가 없어 해당 스크립트를 실행했다고 주장할 수 없다.
+- Edge / Playwright에서 메인 8개 카드, 메인 Marquee 유지와 Cogic 상세 Marquee 제거를 확인했다. Cogic은 1920×855 및 모바일 390×844에서 가로 넘침이 없었고, 구조도 키보드 펼치기를 확인했다. 이전 단계에서 1920×1080, 1440×900, 850px 및 390px 화면도 점검했다.
+- Hero 스택 완료, 갤러리 카메라 이동, 영상 재생 및 화면 밖 일시 정지, 차트 방향키, 메뉴 숨김·복귀를 확인했다. 이는 기능 점검이며 실제 프레임률이나 장시간 성능 보장은 아니다.
+- 1920×855의 이전 커밋과 최종 Cogic 비교: 페이지 15,182→9,878px, Hero 섹션 4,453→2,534px, Hero 스택 종료 스크롤 3,815→1,793px, 갤러리 섹션 3,220→2,150px, 갤러리 스크롤 구간 2,365→1,295px. 구체적 측정과 한계는 `docs/review/cogic-compact/verification.md`를 참고한다.
+- 이전 Marketplace 검증에서 운영 API 응답 1회가 약 1.10초였고, 120ms 지연의 모의 외부 요청 3개는 병렬 처리 시 약 129ms였다. 서로 다른 조건이므로 운영 전후 성능 비교가 아니다. 저장 데이터가 있는 상태에서 503 응답을 모의해 복구 표시를 확인했다.
+- `npm audit --json`은 취약점 4건(critical 1, high 3)을 보고했다. 직접 의존성 `vite`가 critical로 보고됐으며 `nanoid`, `postcss`, `source-map-js`가 high로 보고됐다. 이번 작업에서 업데이트하거나 실제 영향 범위를 조사하지 않았다.
+
+## 미완료 및 다음 세션
+
+1. 사용자가 Cogic 시안을 직접 검토한 뒤 피드백을 반영한다. 승인 전 다른 상세 페이지에 디자인을 전파하지 않는다.
+2. 정확한 0.3.0 화면 일치가 필요하면 사용자에게 해당 버전의 이미지·영상 자료를 요청한다. 기존 Cogic Case Study PDF는 재생성하지 않아 최신 페이지와 다를 수 있다.
+3. 디자인 방향이 확정되면 Peephole → GraphMind → InfiniteDesk → 기타 순으로 각 저장소의 최신 README, 릴리스 및 미디어를 다시 확인하고 프로젝트별 화면을 최대 4개로 선별한다. 다른 일곱 프로젝트에 대한 전체 미디어 감사와 4개 제한은 아직 적용하지 않았다.
+4. 경력·활동·자격·논문 및 나머지 프로젝트의 출처와 링크를 종합 점검한다. Cogic 수상 상장 발급 후 공식 발급기관과 이미지를 확인한다.
+5. 변경한 서버리스 Marketplace 함수를 적절한 로컬 또는 검토 환경에서 실제 구성과 실패 조건으로 검증하고, 향후 사용자 승인하에 검토 배포가 가능해지면 운영과 비교 가능한 성능을 측정한다. 브라우저 저장 데이터에 의존하는 현재 복구 범위도 재검토한다.
+6. 전체 상세 페이지의 모바일 화면, 키보드 접근성, 브라우저 간 동작과 스크롤 프레임률을 더 확인한다. npm audit 항목의 영향과 안전한 의존성 업데이트를 조사한다. 필요한 lint / test 체계가 없으므로 도입 여부와 범위를 검토한다.
+
+## 환경 메모
+
+직전 세션에서 비교용 임시 체크아웃을 정리하는 과정에서 연결된 `node_modules`가 손상돼 `npm ci`로 잠금 파일 기준 복구했다. 그 뒤 타입 검사와 빌드는 통과했고 로컬 서버를 같은 포트로 다시 시작했다. `C:\Users\tt\AppData\Local\Temp\portfolio-cogic-before`의 남은 임시 파일 정리 명령은 자동 승인 검토에서 정책상 차단돼 남겨 두었다. 이 폴더에 남아 있는 junction이나 연결 대상의 삭제를 추측해서 시도하지 말 것.
