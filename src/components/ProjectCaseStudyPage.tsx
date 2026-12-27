@@ -1,10 +1,14 @@
 import { CogicEngineering } from "./CogicEngineering";
 import { GraphMindEngineering } from "./GraphMindEngineering";
+import { GitEffectsDemo, GitEffectsIdea } from "./GitEffectsSections";
+import { GitReflowEngineering, GitReflowExperience } from "./GitReflowSections";
 import { InfiniteDeskEngineering } from "./InfiniteDeskEngineering";
 import { InfiniteDeskExperience } from "./InfiniteDeskExperience";
 import { GraphMindExperience } from "./GraphMindExperience";
 import { PeepholeEngineering } from "./PeepholeEngineering";
 import { PeepholeExperience } from "./PeepholeExperience";
+import { PrismDesignEngineering, PrismDesignExperience } from "./PrismDesignSections";
+import { TrafficNoiseImplementation } from "./TrafficNoiseSections";
 import { ProjectVideo } from "./ProjectVideo";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 
@@ -91,11 +95,13 @@ function getProjectLinkLabel(label: string) {
   return label;
 }
 
+const shortMenuLabels: Record<string, string> = { "Chrome Web Store": "Web Store", "Academic Paper": "Paper" };
+
 export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
   const slug = getProjectSlug(card);
   const caseStudy = projectCaseStudies[slug];
   // 개편된 프로젝트는 같은 레이아웃(Hero 스택, 밝은 본문, 플로팅 내비게이션)을 사용한다.
-  const isRenewal = slug === "cogic" || slug === "peephole" || slug === "graphmind" || slug === "infinitedesk";
+  const isRenewal = Boolean(caseStudy?.renewal);
   const renewal = caseStudy?.renewal;
   const caseStudyPdf = card.caseStudyPdf;
   const galleryImages = useMemo(() => card.detailImages ?? [card.image], [card.detailImages, card.image]);
@@ -114,9 +120,9 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
     : null;
   const caseNavigationItems = isRenewal ? [
     { label: "Home", href: "/" },
-    { label: "Problem", href: "#approach", scrollOffset: 96 },
-    { label: "Engineering", href: "#engineering", scrollOffset: 96 },
-    { label: "Features", href: "#experience", scrollOffset: 96 },
+    { label: renewal?.nav?.problem ?? "Problem", href: "#approach", scrollOffset: 96 },
+    ...(renewal?.nav?.engineering === false ? [] : [{ label: "Engineering", href: "#engineering", scrollOffset: 96 }]),
+    { label: renewal?.nav?.features ?? "Features", href: "#experience", scrollOffset: 96 },
     { label: "Resources", href: marketplaceLink ? "#downloads" : "#structure", scrollOffset: 96 },
   ] : [
     { label: "Home", href: "/" },
@@ -464,7 +470,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
             <div className="project-case-hero__grid">
               <div className="project-case-hero__copy">
                 <p className="project-case-kicker">{card.category}</p>
-                <h1>{card.title}</h1>
+                <h1 className={renewal?.compactTitle ? "is-compact-title" : undefined}>{card.title}</h1>
                 <p>{card.description}</p>
                 <div className="project-case-hero__actions">
                   {githubLink ? (
@@ -528,7 +534,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           ) : null}
         </section>
 
-        {isRenewal ? approachSection : null}
+        {slug === "git-effects" ? <GitEffectsIdea /> : isRenewal ? approachSection : null}
 
         <section className="project-case-section project-case-section--dark" id="result">
           <div className="inner">
@@ -598,6 +604,8 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
         {slug === "peephole" ? <PeepholeEngineering /> : null}
         {slug === "graphmind" ? <GraphMindEngineering /> : null}
         {slug === "infinitedesk" ? <InfiniteDeskEngineering /> : null}
+        {slug === "prismdesign" ? <PrismDesignEngineering /> : null}
+        {slug === "git-reflow" ? <GitReflowEngineering /> : null}
 
         {caseStudy.architecture && !isRenewal ? (
           <section className="project-case-section" id="architecture">
@@ -818,6 +826,10 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
         {slug === "peephole" ? <PeepholeExperience /> : null}
         {slug === "graphmind" ? <GraphMindExperience /> : null}
         {slug === "infinitedesk" ? <InfiniteDeskExperience /> : null}
+        {slug === "prismdesign" ? <PrismDesignExperience /> : null}
+        {slug === "git-reflow" ? <GitReflowExperience /> : null}
+        {slug === "git-effects" ? <GitEffectsDemo /> : null}
+        {slug === "traffic-noise-prediction-system" ? <TrafficNoiseImplementation /> : null}
         {caseStudy.uxFlow && !isRenewal ? (
           <section className="project-case-section" id="uxflow">
             <div className="inner">
@@ -850,7 +862,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
 
         {!isRenewal ? <ProjectScreenFlowCamera card={card} images={galleryImages} /> : null}
 
-        {slug === "cogic" && marketplaceLink && marketplaceExtensionId ? (
+        {isRenewal && marketplaceLink && marketplaceExtensionId ? (
           <MarketplaceDownloadChart extensionId={marketplaceExtensionId} marketplaceHref={marketplaceLink.href} />
         ) : null}
         <section className="project-case-section project-case-finale" id="structure">
@@ -916,7 +928,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
       <FloatingMenu
         items={caseNavigationItems}
         githubHref={githubLink?.href ?? siteMeta.visitHref}
-        secondaryAction={isRenewal && chromeWebStoreLink && secondaryActionLink === chromeWebStoreLink ? { ...chromeWebStoreLink, label: "Web Store" } : secondaryActionLink}
+        secondaryAction={isRenewal && secondaryActionLink && shortMenuLabels[secondaryActionLink.label] ? { ...secondaryActionLink, label: shortMenuLabels[secondaryActionLink.label] } : secondaryActionLink}
         showMail={false}
         autoHideOnScroll={isRenewal}
       />

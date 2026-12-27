@@ -176,6 +176,8 @@ export type CaseStudyRenewal = {
   keyResults: { value: string; label: string }[];
   resultsNote: string;
   solutionPoints?: { title: string; body: string }[];
+  nav?: { problem?: string; engineering?: boolean; features?: string };
+  compactTitle?: boolean;
   resources?: LinkItem[];
 };
 
@@ -433,18 +435,12 @@ const highlightCardsSource: HighlightCard[] = [
     category: "WEB APPLICATION / Browser Extension",
     typeLabel: "Web App / Chrome",
     description:
-      "웹 앱에서 GitHub Home 레이아웃 템플릿을 만들고, Chrome Extension 개인화 플로우를 통해 실제 GitHub 페이지에 적용하는 프로젝트입니다.",
+      "GitHub의 Home, 저장소 README, 프로필 화면을 원하는 색과 구조로 꾸미는 템플릿을 웹에서 만들고, Chrome 확장으로 실제 GitHub 화면에 적용하는 도구입니다.",
     image: "/assets/git-reflow/gitreflow_home.png",
     detailImages: [
-      "/assets/git-reflow/gitreflow_home.png",
-      "/assets/git-reflow/gitreflow_network_list.png",
-      "/assets/git-reflow/gitreflow_network_play.png",
-      "/assets/git-reflow/gitreflow_templates_edit.png",
-      "/assets/git-reflow/gitreflow_templates_list.png",
-      "/assets/git-reflow/extension.png",
       "/assets/git-reflow/github_home.jpg",
-      "/assets/git-reflow/github_profile.png",
-      "/assets/git-reflow/github_repo.jpg",
+      "/assets/git-reflow/gitreflow_templates_edit.png",
+      "/assets/git-reflow/gitreflow_network_list.png",
     ],
     caseStudyPdf: {
       href: "/data/docs/git-reflow/git-reflow-case-study.pdf",
@@ -452,19 +448,19 @@ const highlightCardsSource: HighlightCard[] = [
     },
     href: "#contact",
     detail: {
-      role: "템플릿 에디터, 공유 TypeScript 계약, Node.js API, Chrome Extension 통합",
-      stack: ["React 18", "TypeScript", "Vite", "Node.js", "Google Identity Services", "Chrome Extension MV3"],
-      period: "2026.06",
+      role: "개인 프로젝트 · 템플릿 에디터 · 공유 템플릿 스키마 · Node.js API · Chrome 확장 적용 로직",
+      stack: ["React 18", "TypeScript", "Vite", "Node.js", "SQLite", "Chrome Extension MV3", "Google Identity Services"],
+      period: "2026.04 - 2026.06",
       overview:
-        "Git Reflow는 사용자가 웹 앱에서 GitHub Home 레이아웃 템플릿을 만들고, 가장 최근에 저장한 템플릿을 Chrome Extension을 통해 실제 GitHub Home 페이지에 적용할 수 있게 합니다.",
+        "Git Reflow는 GitHub의 Home, 저장소 README, 프로필 화면을 템플릿으로 꾸미고, 저장한 템플릿을 Chrome 확장이 실제 GitHub 화면에 적용하는 UI 커스터마이징 도구입니다.",
       problem:
-        "개발자마다 중요하게 보는 정보의 우선순위가 다르지만, GitHub Home은 모든 사용자에게 동일한 기본 피드와 컬럼 구조를 보여줍니다. 이 화면을 안전하게 재배치하려면 템플릿을 편집하는 도구와 저장된 레이아웃을 실제 GitHub에 적용하는 흐름이 함께 필요했습니다.",
+        "GitHub의 화면은 모든 사용자에게 같은 구조로 보이지만, 개발자마다 먼저 보고 싶은 정보와 선호하는 색은 다릅니다. 화면을 내 취향대로 바꾸려면 화면을 안전하게 편집하는 도구와 그 결과를 실제 GitHub에 적용하는 방법이 함께 필요했습니다.",
       solution:
-        "웹 앱은 기본 GitHub Home 템플릿을 제공하고, 사용자는 이를 복제해 편집, 저장, Grid/List 뷰 탐색까지 할 수 있습니다. 에디터에서는 좌측, 중앙, 우측 컬럼 너비와 레이아웃 변형, 블록 표시 여부를 조정하며, Chrome Extension은 최신 템플릿을 읽어 GitHub DOM에 적용합니다.",
+        "웹 앱에서 화면별로 블록을 숨기거나 옮기고 색과 간격을 조정해 템플릿을 만듭니다. 저장한 템플릿은 Chrome 확장이 불러와 GitHub 화면의 DOM에 적용하며, 공개한 템플릿은 다른 사용자가 둘러보고 가져올 수 있습니다.",
       highlights: [
-        "GitHub Home 레이아웃 개인화를 위한 웹 앱 템플릿 에디터",
-        "저장된 템플릿을 적용하는 Chrome Extension Manifest V3 콘텐츠 스크립트",
-        "템플릿 데이터를 위한 공유 TypeScript 계약과 런타임 검증",
+        "Home, 저장소 README, 프로필 세 화면을 지원하는 템플릿 에디터",
+        "저장한 템플릿을 실제 GitHub 화면에 적용하는 Chrome 확장(Manifest V3)",
+        "템플릿을 공개하고 좋아요·가져오기를 할 수 있는 Template Network",
       ],
       links: [{ label: "GitHub", href: "https://github.com/ppsssj/git-reflow" }],
     },
@@ -522,36 +518,28 @@ const highlightCardsSource: HighlightCard[] = [
     category: "DEVELOPER TOOL / VS Code Extension",
     typeLabel: "Developer Tool / VS Code",
     description:
-      "VS Code에서 Git push, pull, commit 결과를 텍스트 로그 대신 slide-in Webview 이펙트와 캐릭터 피드백으로 보여주는 개발자 경험 확장입니다.",
+      "git push·pull·commit을 할 때마다 작은 3D 캐릭터가 나타나 인사하는, 개발 일상에 소소한 재미를 더하는 VS Code 확장입니다.",
     image: "/assets/GitEffects/git_effect.gif",
     previewImage: "/assets/GitEffects/git_effects-poster.png",
     detailImages: [
       "/assets/GitEffects/git_effect.gif",
       "/assets/GitEffects/git_effect2.gif",
-      "/assets/GitEffects/Git_Effect_CharacterSelect.png",
     ],
     href: "#creator",
     detail: {
-      role: "Developer experience design, VS Code extension development, motion UI, Webview interaction",
-      stack: [
-        "TypeScript",
-        "VS Code Extension API",
-        "Git CLI",
-        "Webview",
-        "Motion UI",
-        "CSS",
-      ],
-      period: "2025.01",
+      role: "개인 프로젝트 · 기획 · VS Code 확장 개발 · 3D 캐릭터 연출",
+      stack: ["TypeScript", "VS Code Extension API", "Webview", "3D OBJ 모델", "Git CLI"],
+      period: "2026.02 - 2026.06",
       overview:
-        "VS Code에서 Git push, pull, commit 결과를 텍스트 로그 대신 slide-in Webview 이펙트와 캐릭터 피드백으로 보여주는 개발자 경험 확장입니다.",
+        "Git을 쓰는 반복되는 하루에 작고 귀여운 시각 효과를 더하는 VS Code 확장입니다. push, pull, commit을 하면 캐릭터가 나타나 잠깐 웃게 해 줍니다.",
       problem:
-        "Git 작업 결과는 대부분 터미널 로그나 Source Control 상태 변화로만 확인되기 때문에 성공·실패 여부를 빠르게 인지하기 어렵습니다. 특히 push, pull, commit처럼 반복적으로 수행하는 작업일수록 결과 피드백이 건조하면 실패 맥락을 다시 텍스트로 추적해야 하고, 작업 리듬도 끊기기 쉽습니다.",
+        "반복되는 개발 일상 속에서 Git 작업은 대부분 터미널 글자로만 끝납니다.",
       solution:
-        "확장 커맨드가 Git CLI 실행 결과를 직접 받아 성공·실패 payload를 만들고, Webview 패널에서 slide-in 이펙트와 상태별 메시지로 보여주도록 구성했습니다. repo state change 기반 Auto Detect와 debounce를 적용해 터미널에서 발생한 성공 이벤트도 추정 감지할 수 있게 했고, 캐릭터 선택을 통해 반복 작업에 가벼운 보상감을 더했습니다.",
+        "그 순간에 작은 캐릭터를 불러와 가볍게 즐길 수 있는 경험을 더했습니다.",
       highlights: [
-        "Git 결과를 시각 피드백으로 전환",
-        "accurate mode 기반 성공·실패 명확화",
-        "캐릭터 선택, 자동 감지, debounce 기반 UX 개선",
+        "push·pull·commit마다 나타나는 작은 3D 캐릭터",
+        "캐릭터와 행동 애니메이션을 직접 고르는 Character Picker",
+        "VS Code Marketplace에 공개",
       ],
       links: [
         { label: "Marketplace", href: "https://marketplace.visualstudio.com/items?itemName=ppsssj.git-effects" },
@@ -616,13 +604,9 @@ const highlightCardsSource: HighlightCard[] = [
     image: "/assets/PrismDesign/PrismDesign.gif",
     previewImage: "/assets/PrismDesign/PrismDesign-poster.png",
     detailImages: [
-      "/assets/PrismDesign/PrismDesign.gif",
-      "/assets/PrismDesign/PrisimDesign_main.png",
-      "/assets/PrismDesign/PrismDesign_main1.png",
-      "/assets/PrismDesign/PrismDesign_list.png",
       "/assets/PrismDesign/PrismDesign_assets1.png",
-      "/assets/PrismDesign/PrismDesign_assets2.png",
-      "/assets/PrismDesign/PrismDesign_handtracking.gif",
+      "/assets/PrismDesign/PrisimDesign_main.png",
+      "/assets/PrismDesign/PrismDesign_list.png",
     ],
     caseStudyPdf: {
       href: "/data/docs/PrismDesign/prismdesign-case-study.pdf",
@@ -630,19 +614,19 @@ const highlightCardsSource: HighlightCard[] = [
     },
     href: "#details",
     detail: {
-      role: "Node editor architecture, runtime/evaluator design, ReactFlow·Canvas interaction, Express integration",
-      stack: ["React", "Vite", "ReactFlow", "Canvas 2D", "Express", "MediaPipe"],
-      period: "2026.02",
+      role: "2인 팀 · 기획 · UI/UX 설계 · 프런트엔드 노드 에디터와 프리뷰 화면·인터랙션",
+      stack: ["React", "TypeScript", "Vite", "ReactFlow", "Canvas 2D", "MediaPipe Hands", "Express", "Supabase PostgreSQL"],
+      period: "2026.03 - 2026.08",
       overview:
-        "TOP, CHOP, SOP 오퍼레이터 노드를 연결해 실시간 미디어 파이프라인과 비주얼 결과를 구성할 수 있는 브라우저 기반 노드 비주얼 프로그래밍 스튜디오입니다.",
+        "PrismDesign은 TouchDesigner에서 영감을 받아 TOP(2D 텍스처), CHOP(채널 데이터), SOP(3D 지오메트리) 오퍼레이터를 노드 그래프로 연결하고 실시간 비주얼을 만드는 브라우저 기반 스튜디오입니다.",
       problem:
-        "시각 표현을 만들 때 색상, 오디오, 웹캠, 시간, 지오메트리 같은 요소가 서로 분리되어 있으면 실시간으로 조합하고 실험하기 어렵습니다. 결과를 만들기 위해 코드와 미디어 입력, 프리뷰 화면을 계속 오가야 하면 창작 흐름이 끊기고, 각 요소가 결과에 미치는 영향도 직관적으로 파악하기 어렵습니다.",
+        "오디오, 웹캠, 마우스, 시간 같은 입력으로 시각 효과를 만들 때 값이 어디서 어디로 흐르는지 보이지 않으면 실험이 느려집니다. 데이터의 흐름을 그래프로 드러내고, 설치 없이 브라우저에서 바로 실행해 볼 수 있는 도구를 만들고자 했습니다.",
       solution:
-        "ReactFlow 기반 그래프 에디터에서 TOP/CHOP/SOP 노드를 연결하고, Runtime/Evaluator가 데이터 흐름을 평가하며, Canvas 2D 프리뷰 렌더러가 노드별 미니 프리뷰와 최종 출력을 실시간으로 보여주도록 설계했습니다. MediaPipe Hands CHOP을 통해 웹캠 제스처를 데이터 노드로 다루며, 입력과 비주얼 출력이 같은 그래프 안에서 연결되는 경험을 실험했습니다.",
+        "ReactFlow 기반 에디터에서 오퍼레이터를 연결하면 노드마다 미니 프리뷰와 최종 출력이 실시간으로 갱신됩니다. CHOP 채널이 TOP·SOP 노드의 파라미터를 움직이고, 웹캠 손 추적(Hands CHOP)을 입력으로 쓸 수 있습니다.",
       highlights: [
-        "TOP/CHOP/SOP 기반 오퍼레이터 모델 설계",
-        "Canvas 2D 기반 실시간 노드 프리뷰",
-        "MediaPipe Hands CHOP을 활용한 제스처 인터랙션",
+        "TOP·CHOP·SOP 오퍼레이터 모델과 노드 그래프 에디터",
+        "노드별 미니 프리뷰와 최종 출력을 보여 주는 Canvas 2D 실시간 렌더링",
+        "MediaPipe Hands CHOP을 활용한 손 제스처 입력",
       ],
       links: [
         { label: "GitHub", href: "https://github.com/ppsssj/PrismDesign" },
@@ -655,14 +639,12 @@ const highlightCardsSource: HighlightCard[] = [
     category: "WEB APPLICATION / Data Visualization",
     typeLabel: "Web App / Data",
     description:
-      "도시 교통 소음 메타데이터를 기반으로 자동차, 이륜자동차, 열차별 소음 수준을 예측하고, 지도 UI에서 24시간 소음 프로파일과 주요 영향 요인을 시각화하는 예측 시스템입니다.",
+      "도시 교통 소음 메타데이터로 자동차, 이륜자동차, 열차별 소음 수준을 예측하고, 지도에서 24시간 소음 프로파일과 주요 영향 요인을 보여 주는 예측 시스템입니다.",
     image:
       "/assets/TrafficNoisePredictionSystem/Traffic Noise Prediction System.png",
     detailImages: [
       "/assets/TrafficNoisePredictionSystem/Traffic Noise Prediction System.png",
-      "/assets/TrafficNoisePredictionSystem/Traffic-Noise-Prediction-System1.png",
       "/assets/TrafficNoisePredictionSystem/Traffic-Noise-Prediction-System2.png",
-      "/assets/TrafficNoisePredictionSystem/Traffic-Noise-Prediction-System3.png",
       "/assets/TrafficNoisePredictionSystem/Traffic-Noise-Prediction-System4.png",
     ],
     caseStudyPdf: {
@@ -671,26 +653,19 @@ const highlightCardsSource: HighlightCard[] = [
     },
     href: "#score",
     detail: {
-      role: "React dashboard, map/chart visualization, Flask API integration, prediction result interpretation",
-      stack: [
-        "React",
-        "Flask",
-        "Python",
-        "CatBoost",
-        "Data Visualization",
-        "Map UI",
-      ],
-      period: "2025.11",
+      role: "모델 학습 · Flask 예측 API · React 지도 UI 구현 · 논문 제1저자",
+      stack: ["Python", "CatBoost", "Flask", "React", "Leaflet", "Recharts"],
+      period: "2025.11 - 2026.02",
       overview:
-        "도시 교통 소음 메타데이터를 기반으로 자동차, 이륜자동차, 열차별 소음 수준을 예측하고, 지도 UI에서 24시간 소음 프로파일과 주요 영향 요인을 시각화하는 예측 시스템입니다.",
+        "실제 도시 환경에서 수집된 교통 소음 JSON 메타데이터로 교통수단별 CatBoost 회귀 모델을 학습하고, 지도 UI에서 위치와 환경값을 입력하면 24시간 예측과 영향 요인을 보여 주는 시스템입니다.",
       problem:
-        "교통 소음 예측 결과가 단일 수치로만 제공되면 사용자는 시간대별 변화, 교통수단별 차이, 주요 원인 요인을 함께 이해하기 어렵습니다. 소음은 시간, 위치, 도로 환경, 교통수단의 영향을 함께 받기 때문에 예측값만 보여주는 화면으로는 실제 의사결정에 필요한 맥락이 부족합니다.",
+        "교통 소음은 시간, 위치, 도시 환경, 날씨, 교통수단이 함께 작용합니다. 예측 결과가 숫자 하나로만 나오면 언제 소음이 커지고 무엇이 영향을 주는지 이해하기 어렵습니다.",
       solution:
-        "CatBoost 회귀 모델을 Flask API로 서빙하고, React 기반 지도 UI에서 좌표와 환경값을 입력하면 0~23시 기준 예측값과 Feature Importance를 즉시 갱신해 보여주도록 구성했습니다. 자동차, 이륜자동차, 열차별 모델 결과를 구분하고 24시간 프로파일로 펼쳐 보여주어 사용자가 언제, 어떤 요인이 소음 수준에 영향을 주는지 읽을 수 있게 했습니다.",
+        "자동차, 이륜자동차, 열차마다 CatBoost 모델을 따로 학습해 교통수단별 차이를 반영하고, 특성 중요도로 영향 요인을 함께 보여 줍니다. Flask API로 서빙하고 React 지도에서 0~23시 예측 곡선을 즉시 갱신합니다.",
       highlights: [
-        "교통수단별 CatBoost 회귀 모델 설계",
-        "24시간 소음 프로파일 자동 생성",
-        "지도 기반 입력과 원인 기여도 시각화",
+        "교통수단별 CatBoost 회귀 모델 3개",
+        "지도 위치에서 24시간 소음 프로파일 생성",
+        "교통수단별 Top-15 특성 중요도로 영향 요인 해석",
       ],
       awards: [
         "2025 한국 데이터 사이언스 학회 - 최우수 논문상",
@@ -831,151 +806,34 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
     },
   },
   "git-reflow": {
-    metrics: [
-      { label: "프로젝트 유형", value: "Web + Extension", note: "GitHub Home 개인화 프로젝트" },
-      { label: "핵심 결과물", value: "레이아웃 템플릿", note: "저장된 템플릿을 GitHub DOM에 적용" },
-      { label: "포커스", value: "UI 우선순위", note: "GitHub Home 정보 배치 커스터마이징" },
-    ],
-    outcome: [
-      "GitHub Home 레이아웃 템플릿을 복제, 편집, 저장, 탐색할 수 있는 웹 앱을 구축했습니다.",
-      "저장된 템플릿 흐름을 Chrome Extension 콘텐츠 스크립트와 연결해 GitHub에서 레이아웃 변경이 적용되도록 구현했습니다.",
-      "프론트엔드, 백엔드, 확장이 같은 계약을 기준으로 템플릿 데이터를 다룰 수 있도록 공유 타입과 런타임 검증을 분리했습니다.",
-    ],
-    approach: [
-      {
-        title: "템플릿 중심 흐름",
-        body: "Git Reflow는 기본 GitHub Home 템플릿에서 시작합니다. 사용자는 템플릿을 복제한 뒤 컬럼 너비, 레이아웃 변형, 블록 표시 여부를 조정하고 자신만의 레이아웃으로 저장할 수 있습니다.",
-        points: ["기본 템플릿 복제", "컬럼 너비 편집", "Grid/List 템플릿 탐색", "카드 프리뷰"],
-      },
-      {
-        title: "확장 적용 흐름",
-        body: "Chrome Extension은 가장 최근에 저장된 템플릿을 읽고, Manifest V3 콘텐츠 스크립트와 Chrome Storage를 사용해 실제 GitHub Home 페이지에 적용합니다.",
-      },
-    ],
+    renewal: {
+      problemDescription: "내 취향대로 GitHub 화면을 꾸미는 일을, 만들고 적용하고 공유하는 하나의 흐름으로 풀고자 했습니다.",
+      role: "템플릿 에디터 · 공유 템플릿 스키마 · Node.js API · Chrome 확장 적용 로직 (개인 프로젝트)",
+      keyResults: [
+        { value: "3 screens", label: "GitHub Home, 저장소 README, 프로필 화면에 템플릿 적용" },
+        { value: "Template Network", label: "템플릿 공개, 탐색, 좋아요, 가져오기" },
+        { value: "MV3", label: "Chrome 확장 Manifest V3 · 로컬에서 불러와 사용 (스토어 게시 여부는 확인되지 않음)" },
+      ],
+      resultsNote: "개인 프로젝트이며 저장소 기여자는 1명입니다. 사용자 수나 성능 수치는 측정하지 않았습니다.",
+      solutionPoints: [
+        { title: "만들기", body: "화면별로 블록을 숨기거나 옮기고, 블록의 색·배경·간격을 조정해 템플릿을 만듭니다." },
+        { title: "적용하기", body: "저장한 최신 템플릿을 Chrome 확장이 불러와 실제 GitHub 화면에 적용합니다." },
+        { title: "공유하기", body: "템플릿을 공개하면 다른 사용자가 둘러보고 미리 본 뒤 가져올 수 있습니다." },
+      ],
+      resources: [
+        { label: "프로젝트 README", href: "https://github.com/ppsssj/git-reflow/blob/d0f0a5cac7ac34571daae881d956b744cc94c031/README.md" },
+        { label: "백엔드 README", href: "https://github.com/ppsssj/git-reflow/blob/d0f0a5cac7ac34571daae881d956b744cc94c031/web/BE/README.md" },
+        { label: "공유 템플릿 스키마", href: "https://github.com/ppsssj/git-reflow/blob/d0f0a5cac7ac34571daae881d956b744cc94c031/packages/shared/src/templateSchema.js" },
+      ],
+    },
+    metrics: [{ label: "Screens", value: "3", note: "Home, Repository README, Profile" }],
+    outcome: [],
+    approach: [],
+    learnings: [],
+    nextSteps: [],
     finale: {
-      flow: {
-        eyebrow: "Application flow",
-        title: "웹에서 만든 레이아웃이 GitHub에 적용되기까지",
-        steps: [
-          { label: "기본 레이아웃 선택", detail: "제공되는 GitHub Home 레이아웃을 선택해 편집을 시작합니다." },
-          { label: "원하는 방식으로 편집", detail: "컬럼 너비와 배치 방식을 바꾸고, 필요한 블록만 화면에 남깁니다." },
-          { label: "설정 저장", detail: "완성한 레이아웃을 언제든 다시 사용할 수 있도록 저장합니다." },
-          { label: "확장 프로그램에서 불러오기", detail: "Chrome Extension이 가장 최근에 저장한 레이아웃을 불러옵니다." },
-          { label: "GitHub에 적용", detail: "불러온 설정에 맞춰 실제 GitHub Home 화면의 배치를 변경합니다." },
-        ],
-      },
-      decisions: {
-        eyebrow: "Structural design",
-        title: "웹 앱과 확장 프로그램의 역할을 나눴습니다",
-        points: [
-          "웹 앱에서는 레이아웃을 만들고 편집하는 작업에만 집중할 수 있게 했습니다.",
-          "확장 프로그램은 저장한 레이아웃을 불러와 GitHub에 적용하는 역할만 담당합니다.",
-          "웹 앱과 확장 프로그램이 같은 형식의 설정 데이터를 사용해 서로 다른 값이 전달되는 문제를 줄였습니다.",
-          "화면이 깨질 수 있는 설정은 미리 제한하고, 저장된 값도 적용 전에 한 번 더 확인합니다.",
-        ],
-      },
-    },
-    learnings: [
-      "개인화 도구는 사용자가 정보 우선순위를 바꾸더라도 페이지가 깨지지 않도록 안전한 레이아웃 제약이 필요합니다.",
-      "FE, BE, Extension 사이에 공유 계약을 두면 템플릿 데이터의 불일치를 줄일 수 있습니다.",
-      "Chrome Extension UX는 웹 앱이 작성 경험을 맡고 확장은 상태 적용에 집중할 때 가장 명확해집니다.",
-    ],
-    nextSteps: [
-      "첫 레이아웃 플로우가 안정화된 뒤 GitHub Home 외의 화면으로 적용 대상을 확장합니다.",
-      "템플릿 버전 관리와 마이그레이션 처리를 강화합니다.",
-      "GitHub Home의 전후 예시를 통해 확장 동작을 문서화합니다.",
-    ],
-    architecture: {
-      eyebrow: "System Design",
-      title: "웹에서 편집한 Template JSON을 저장하고, Extension이 실제 GitHub 화면에 적용합니다",
-      gridDiagram: {
-        topRow: [
-          { title: "React Web Editor", subtitle: "Template Library · Editor · Network" },
-          { title: "Node.js API", subtitle: "Google ID Token 검증 · Template CRUD · Publish · Like · View · Import", note: "Bearer Session · Rate Limit" },
-          { title: "SQLite", subtitle: "Templates · Versions", note: "Sessions · Usage" },
-        ],
-        bottomRow: [
-          { title: "Chrome Extension", subtitle: "Manifest V3 · Content Script", note: "DOM Mapping · CSS Override" },
-          { title: "Shared Contract", subtitle: "Types · Validator · Normalize", note: "FE · BE · Extension 공통" },
-          { title: "GitHub DOM", subtitle: "Home · Repository · Profile", note: "Screen별 Selector Registry" },
-        ],
-      },
-      items: [
-        {
-          title: "Node.js API",
-          body: "React Web Editor와 Chrome Extension 사이에서 인증과 템플릿 데이터를 중계합니다. 저장 시점마다 Shared Schema로 검증·정규화합니다.",
-          table: {
-            columns: ["Module", "Role"],
-            rows: [
-              ["Auth", "Google ID Token 검증 · Bearer Session"],
-              ["Template API", "CRUD · Publish · Like · View · Import"],
-              ["Rate Limit", "Read/Mutation 요청 제한"],
-            ],
-          },
-        },
-        {
-          title: "SQLite",
-          body: "템플릿과 버전, 세션·사용 기록을 저장합니다. Legacy JSON을 마이그레이션해 하나의 스키마로 관리합니다.",
-          points: ["Templates · Versions", "Sessions · Usage", "Legacy JSON Migration"],
-        },
-        {
-          title: "Chrome Extension",
-          body: "가장 최근 템플릿을 조회해 GitHub DOM에 적용합니다. 단일 selector 대신 Screen별 Selector Registry를 사용해 DOM 변경에 대응합니다.",
-          points: ["Manifest V3 Content Script 주입", "Selector Registry 기반 DOM Mapping", "MutationObserver로 동적 화면 재적용"],
-        },
-      ],
-    },
-    process: {
-      eyebrow: "Core Pipelines",
-      title: "템플릿 편집이 저장을 거쳐 실제 GitHub 화면 적용으로 이어지기까지",
-      flows: [
-        {
-          title: "1. Template Library와 편집 흐름",
-          steps: ["Google 로그인", "Library 진입", "기본 템플릿 복제", "Editor 수정", "Save Draft"],
-          caption: "기본 템플릿은 직접 수정하지 않고 복제본으로 시작해 원본 상태를 보호했습니다.",
-        },
-        {
-          title: "2. 저장부터 실제 적용까지",
-          steps: ["Google 로그인", "템플릿 편집", "저장 요청", "검증 · 정규화", "SQLite 저장", "Extension 조회", "GitHub 적용"],
-          caption: "저장 성공만 확인하지 않고, 동일 계약으로 Extension 적용 가능 여부까지 보장합니다.",
-        },
-        {
-          title: "3. Chrome Extension 실행 흐름",
-          steps: ["document_idle", "페이지 감지", "템플릿 조회", "Payload 검증", "DOM 매핑", "스타일 적용"],
-          caption: "Manifest V3 Content Script가 GitHub 페이지에 직접 주입되어 실행됩니다.",
-        },
-      ],
-      tables: [
-        {
-          title: "Template Contract 구조",
-          columns: ["Layer", "필드"],
-          rows: [
-            ["Screen", "github-home · repository-readme · profile-overview"],
-            ["Region", "topbar · left/right sidebar · main-feed"],
-            ["Block", "type · visible · props · screenId"],
-            ["Layout", "left · main · right · resizeEnabled"],
-          ],
-        },
-        {
-          title: "보안 · 운영 처리",
-          columns: ["항목", "설명"],
-          rows: [
-            ["ID Token 검증", "Google Identity 기반 사용자 식별"],
-            ["Session 저장", "SHA-256으로 저장"],
-            ["CORS", "Allowlist 기반 제한"],
-            ["Rate Limit", "Read/Mutation 분리 적용"],
-          ],
-        },
-      ],
-    },
-    uxFlow: {
-      eyebrow: "Result",
-      title: "원본을 직접 건드리지 않고 복제본으로 안전하게 다뤘습니다",
-      items: [
-        { tag: "Template", title: "기본 템플릿 복제", body: "기본 템플릿은 직접 수정하지 않고 복제본으로 시작해 원본 상태를 보호합니다." },
-        { tag: "Import", title: "Import 복제 저장", body: "Import는 원본을 덮어쓰지 않고 사용자 Library에 복제본으로 저장합니다." },
-        { tag: "Registry", title: "Selector Registry 격리", body: "외부 서비스 DOM에 직접 의존하는 위험을 Selector Registry로 격리했습니다." },
-      ],
+      flow: { eyebrow: "Flow", title: "", steps: [] },
+      decisions: { eyebrow: "Decisions", title: "", points: [] },
     },
   },
   cogic: {
@@ -1213,60 +1071,31 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
     },
   },
   "git-effects": {
-    metrics: [
-      { label: "Published", value: "Marketplace", note: "Git feedback extension for VS Code" },
-      { label: "Events", value: "Push/Pull/Commit", note: "Git operations converted into visual feedback" },
-      { label: "UX Pattern", value: "Webview", note: "Slide-in feedback with selectable characters" },
-    ],
-    outcome: [
-      "Turned dry Git terminal results into immediate visual feedback inside the editor.",
-      "Designed success/failure states and character feedback to make repeated Git actions easier to notice.",
-      "Added auto-detection and debounce logic to avoid noisy feedback.",
-    ],
-    approach: [
-      {
-        title: "Command Feedback",
-        body: "Git command results are interpreted as structured success/failure payloads, then rendered through a lightweight slide-in Webview.",
-      },
-      {
-        title: "Experience Layer",
-        body: "The project focuses on developer emotion and rhythm: frequent Git actions become more visible without requiring users to read logs every time.",
-        points: ["Character selection", "Accurate mode", "Debounced auto detect"],
-      },
-    ],
-    finale: {
-      flow: {
-        eyebrow: "How it works",
-        title: "Git 명령 결과가 캐릭터 피드백으로 표시되기까지",
-        steps: [
-          { label: "Git 명령 실행", detail: "사용자가 push, pull, commit 같은 Git 작업을 실행합니다." },
-          { label: "작업 감지", detail: "확장 프로그램이 명령 실행이나 저장소의 상태 변화를 확인합니다." },
-          { label: "성공 여부 확인", detail: "Git 실행 결과를 읽고 작업이 성공했는지 실패했는지 구분합니다." },
-          { label: "반복 알림 제거", detail: "짧은 시간에 같은 이벤트가 여러 번 감지되면 하나의 알림만 남깁니다." },
-          { label: "결과 표시", detail: "작업 결과에 맞는 메시지와 캐릭터 효과를 화면에 보여줍니다." },
-        ],
-      },
-      decisions: {
-        eyebrow: "Feedback design",
-        title: "재미는 더하고 작업 방해는 줄였습니다",
-        points: [
-          "push, pull, commit처럼 결과 확인이 필요한 작업에만 피드백을 표시합니다.",
-          "애니메이션을 보여주기 전에 Git 명령의 성공과 실패를 정확히 구분하도록 했습니다.",
-          "피드백 화면은 에디터를 오래 가리지 않고 잠시 나타났다가 자동으로 사라집니다.",
-          "사용자가 원하는 캐릭터와 Git 작업 감지 방식을 선택할 수 있게 했습니다.",
-        ],
-      },
+    renewal: {
+      problemDescription: "",
+      role: "기획 · VS Code 확장 개발 · 3D 캐릭터 연출 (개인 프로젝트)",
+      keyResults: [
+        { value: "Marketplace", label: "VS Code Marketplace에 공개 · v0.0.1(2026.02.23) → v0.0.9(2026.06.16)" },
+        { value: "10 characters", label: "원하는 캐릭터를 골라 쓰는 Character Picker" },
+        { value: "4 actions", label: "Push · Pull · Commit · Error마다 다른 애니메이션 지정" },
+      ],
+      resultsNote: "가볍게 즐기려고 만든 사이드 프로젝트입니다. 사용자 수나 성능 수치는 이 페이지에서 다루지 않습니다.",
+      nav: { problem: "Idea", engineering: false, features: "Demo" },
+      resources: [
+        { label: "Marketplace에서 설치", href: "https://marketplace.visualstudio.com/items?itemName=ppsssj.git-effects" },
+        { label: "프로젝트 README", href: "https://github.com/ppsssj/Git-Effects/blob/45cad92689bd503b264a72a11a2abbeb011a709d/README.md" },
+        { label: "릴리스 기록", href: "https://github.com/ppsssj/Git-Effects/blob/45cad92689bd503b264a72a11a2abbeb011a709d/CHANGELOG.md" },
+      ],
     },
-    learnings: [
-      "Small DX tools still need precise state handling to avoid becoming distracting.",
-      "Visual delight works best when the underlying command result is reliable.",
-      "Editor extensions need careful constraints because screen space is limited.",
-    ],
-    nextSteps: [
-      "Add Marketplace download data.",
-      "Show command-state examples for success and failure.",
-      "Add settings documentation for feedback intensity.",
-    ],
+    metrics: [{ label: "Marketplace", value: "v0.0.9", note: "VS Code Marketplace 공개" }],
+    outcome: [],
+    approach: [],
+    learnings: [],
+    nextSteps: [],
+    finale: {
+      flow: { eyebrow: "Flow", title: "", steps: [] },
+      decisions: { eyebrow: "Decisions", title: "", points: [] },
+    },
   },
   graphmind: {
     renewal: {
@@ -1318,327 +1147,69 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
     },
   },
   prismdesign: {
-    metrics: [
-      { label: "Editor Model", value: "Nodes", note: "TOP/CHOP/SOP visual programming structure" },
-      { label: "Runtime", value: "Evaluator", note: "Real-time node graph execution" },
-      { label: "Input", value: "MediaPipe", note: "Hand tracking as a creative data source" },
-    ],
-    outcome: [
-      "Created a browser-based visual programming studio for real-time media and visual composition.",
-      "Connected node graph editing, runtime evaluation, and Canvas preview into one workflow.",
-      "Proved that frontend architecture can support creative-tool style interfaces, not only document pages.",
-    ],
-    approach: [
-      {
-        title: "Node System",
-        body: "PrismDesign models creative operations as connected nodes. TOP, CHOP, and SOP categories help separate visual, channel, and geometry-like responsibilities.",
-        points: ["ReactFlow editor", "Node previews", "Runtime evaluation"],
-      },
-      {
-        title: "Live Preview",
-        body: "Canvas output gives immediate feedback, while MediaPipe input makes body interaction part of the graph rather than a separate feature.",
-      },
-    ],
+    renewal: {
+      compactTitle: true,
+      problemDescription: "데이터가 흐르는 모습을 그래프로 드러내고, 브라우저에서 바로 실험할 수 있는 시각 프로그래밍 도구를 만들고자 했습니다.",
+      role: "기획 · UI/UX 설계 · 프런트엔드(노드 에디터, 프리뷰 화면, 인터랙션) · 2인 팀",
+      keyResults: [
+        { value: "Live Demo", label: "Vercel에 배포한 데모 사이트 공개" },
+        { value: "28 operators", label: "TOP 10 · Composite 5 · CHOP 8 · SOP 5 (README 구현 목록 기준, 미구현 2종 제외)" },
+        { value: "13 channels", label: "MediaPipe Hands CHOP의 손 추적 출력 채널(핀치, 손가락 수 등)" },
+      ],
+      resultsNote: "백엔드(Express·인증·저장)는 팀원이 담당했고 이 페이지는 프런트엔드 중심입니다. FPS 등 성능 수치는 측정하지 않았습니다.",
+      solutionPoints: [
+        { title: "오퍼레이터 그래프", body: "TOP·CHOP·SOP 오퍼레이터를 노드로 연결하고 Inspector에서 파라미터를 조정합니다." },
+        { title: "실시간 미리보기", body: "노드마다 미니 프리뷰가 그려지고 최종 출력이 바로 갱신됩니다." },
+        { title: "입력으로 움직이는 비주얼", body: "오디오, 마우스, 손 추적 값이 CHOP 채널로 들어와 노드의 파라미터를 움직입니다." },
+      ],
+      resources: [
+        { label: "프로젝트 README", href: "https://github.com/ppsssj/PrismDesign/blob/f07ff9e1c192cd3aa4dba600086f6a249f3fd27d/README.md" },
+        { label: "배포 가이드", href: "https://github.com/ppsssj/PrismDesign/blob/f07ff9e1c192cd3aa4dba600086f6a249f3fd27d/DEPLOYMENT.md" },
+        { label: "프리뷰 런타임 소스", href: "https://github.com/ppsssj/PrismDesign/blob/f07ff9e1c192cd3aa4dba600086f6a249f3fd27d/frontend/src/studio/runtime/usePreviewRuntime.ts" },
+        { label: "Hands CHOP 소스", href: "https://github.com/ppsssj/PrismDesign/blob/f07ff9e1c192cd3aa4dba600086f6a249f3fd27d/frontend/src/studio/runtime/opsChop/handsChop.ts" },
+      ],
+    },
+    metrics: [{ label: "Operators", value: "28", note: "TOP, Composite, CHOP, SOP" }],
+    outcome: [],
+    approach: [],
+    learnings: [],
+    nextSteps: [],
     finale: {
-      flow: {
-        eyebrow: "Execution structure",
-        title: "노드를 연결해 실시간 결과를 확인하기까지",
-        steps: [
-          { label: "입력 추가", detail: "이미지, 시간, 웹캠, 손 움직임처럼 사용할 데이터를 노드로 추가합니다." },
-          { label: "노드 연결", detail: "각 노드를 선으로 연결해 데이터가 이동할 순서를 정합니다." },
-          { label: "연결 순서대로 계산", detail: "실행 엔진이 앞 노드의 결과를 다음 노드에 전달하며 값을 계산합니다." },
-          { label: "화면에 그리기", detail: "계산된 결과를 Canvas 2D를 이용해 시각 이미지로 변환합니다." },
-          { label: "결과 바로 확인", detail: "노드 안의 작은 화면과 최종 화면에서 변화를 실시간으로 확인합니다." },
-        ],
-      },
-      decisions: {
-        eyebrow: "Interaction Design",
-        title: "연결한 결과를 바로 이해할 수 있게 했습니다",
-        points: [
-          "각 노드에 작은 미리보기 화면을 넣어 어느 단계에서 결과가 달라졌는지 바로 확인할 수 있습니다.",
-          "노드를 연결하거나 값을 바꾸면 최종 결과도 즉시 바뀌도록 만들었습니다.",
-          "손 움직임도 다른 이미지나 숫자 데이터처럼 자유롭게 연결할 수 있는 입력으로 만들었습니다.",
-          "노드 종류를 무작정 늘리기보다 연결 방향과 실행 순서를 쉽게 이해할 수 있도록 구성했습니다.",
-        ],
-      },
-    },
-    learnings: [
-      "Visual programming tools need predictable data flow more than many node types.",
-      "Tiny previews inside nodes help users understand changes without losing the full canvas.",
-      "Creative tools benefit from direct manipulation and fast feedback loops.",
-    ],
-    nextSteps: [
-      "Add sample patches as portfolio artifacts.",
-      "Record performance data for large node graphs.",
-      "Document the runtime data model.",
-    ],
-    architecture: {
-      eyebrow: "System Design",
-      title: "편집 상태와 실행 런타임을 분리하고, 연결 정보를 실제 데이터 흐름으로 변환했습니다",
-      clientBackendDiagram: {
-        client: {
-          title: "React Client",
-          groups: [
-            { label: "Studio State", chips: ["Nodes / Edges", "Operator Params", "Selection", "Viewer State"] },
-            { label: "Runtime / Evaluator", chips: ["Input Map", "Registry 조회", "TOP 평가", "CHOP 평가", "SOP 평가", "Frame Cache"] },
-          ],
-          note: "Canvas 2D Preview / Final Viewer",
-        },
-        backend: {
-          title: "Backend (Express)",
-          chips: ["JWT 인증", "Graph CRUD API", "User Graph Directory"],
-        },
-        storage: {
-          title: "JSON Graph Storage",
-          note: "/graphs/{userId}/graph_001.json",
-          chips: ["Nodes / Edges", "사용자별 폴더 구조"],
-        },
-        protocol: {
-          forward: "POST · PUT · DELETE /api/graphs",
-          backward: "그래프 목록 · 상세 응답",
-        },
-      },
-      items: [
-        {
-          title: "React Client",
-          body: "Studio State가 편집 중인 노드·연결·선택 상태를 들고 있고, Runtime/Evaluator가 이를 매 프레임 평가해 Canvas 2D Preview와 최종 Viewer로 내보냅니다.",
-          table: {
-            columns: ["State", "Role"],
-            rows: [
-              ["Studio State", "Nodes/Edges · Operator Params · Selection · Viewer State"],
-              ["Runtime / Evaluator", "Input Map → Registry → TOP·CHOP·SOP 평가 → Frame Cache"],
-              ["Canvas 2D", "노드별 Preview · Final Viewer"],
-            ],
-          },
-        },
-        {
-          title: "Backend (Express)",
-          body: "React Client와는 Graph CRUD API로만 통신합니다. JWT로 사용자를 식별하고, 사용자별 디렉터리에 그래프를 JSON으로 저장·조회합니다.",
-          table: {
-            columns: ["Module", "Role"],
-            rows: [
-              ["JWT 인증", "Bearer Token 검증 · 사용자 식별"],
-              ["Graph CRUD API", "생성 · 조회 · 저장 · 이름 변경 · 삭제"],
-              ["User Graph Directory", "사용자별 폴더 구조"],
-            ],
-          },
-        },
-      ],
-    },
-    process: {
-      eyebrow: "Core Pipelines",
-      title: "노드 연결이 실제 데이터 흐름과 실행 결과로 이어지기까지",
-      flows: [
-        {
-          title: "1. ReactFlow 기반 노드 편집기",
-          steps: ["Operator 선택", "노드 생성", "위치 배치", "Handle 연결", "Parameter 수정", "편집 상태 갱신"],
-          caption: "노드 생성·연결·선택·삭제와 Inspector 연동이 가능한 편집기를 구현했습니다.",
-        },
-        {
-          title: "2. 실시간 Runtime 평가",
-          steps: ["requestAnimationFrame", "Input Map 생성", "Operator 종류 확인", "Registry 탐색", "연결 노드 평가", "Frame Cache", "Preview 출력"],
-          caption: "프레임마다 연결 관계를 평가하고, 노드별 미리보기와 최종 Viewer를 갱신했습니다.",
-        },
-        {
-          title: "3. 손동작 데이터 처리 흐름",
-          steps: ["웹캠 입력", "HandLandmarker", "제스처 계산", "CHOP 채널 변환", "Operator 연결", "실시간 비주얼 변화"],
-          caption:
-            "웹캠에서 추출한 손 랜드마크를 거리·높이·각도 값으로 계산한 뒤, 0~1 범위의 CHOP 채널로 변환해 여러 Operator 파라미터에 연결했습니다.",
-        },
-        {
-          title: "4. 사용자별 프로젝트 저장 흐름",
-          steps: ["Studio State", "Thumbnail", "Authorization", "Express API", "JSON 저장"],
-          caption:
-            "Nodes·Edges·Params를 직렬화하고 Viewer 결과로 썸네일을 생성한 뒤, Bearer Token을 포함해 /api/graphs로 저장을 요청하고 사용자별 폴더에 JSON으로 저장합니다.",
-        },
-      ],
-      tables: [
-        {
-          title: "API 주요 엔드포인트",
-          columns: ["Endpoint", "설명"],
-          rows: [
-            ["GET /api/graphs", "그래프 목록 조회"],
-            ["GET /api/graphs/:id", "특정 그래프 조회"],
-            ["POST /api/graphs", "새 그래프 저장"],
-            ["PUT /api/graphs/:id", "그래프 수정"],
-            ["DELETE /api/graphs/:id", "그래프 삭제"],
-          ],
-        },
-        {
-          title: "제스처 채널 매핑",
-          columns: ["손동작", "제어 대상"],
-          rows: [
-            ["엄지 · 검지 Pinch (ch0)", "Noise Amplitude"],
-            ["검지 높이 (ch1)", "Noise Frequency"],
-            ["손목 기울기 (ch2)", "Animation Speed"],
-          ],
-        },
-      ],
-    },
-    uxFlow: {
-      eyebrow: "Result",
-      title: "손동작을 UI 이벤트가 아닌 데이터로 다뤘습니다",
-      items: [
-        { tag: "Input", title: "입력 추상화", body: "웹캠 로직을 Hands CHOP으로 분리했습니다." },
-        { tag: "Channel", title: "데이터 채널화", body: "손동작을 0~1 범위의 채널 값으로 변환했습니다." },
-        { tag: "Reuse", title: "재사용 가능한 연결", body: "TOP·SOP 파라미터에 반복해서 연결할 수 있습니다." },
-      ],
+      flow: { eyebrow: "Flow", title: "", steps: [] },
+      decisions: { eyebrow: "Decisions", title: "", points: [] },
     },
   },
   "traffic-noise-prediction-system": {
-    metrics: [
-      { label: "Model", value: "CatBoost", note: "Traffic-noise prediction by vehicle type" },
-      { label: "API", value: "Flask", note: "Prediction results served to the dashboard" },
-      { label: "Result View", value: "24h", note: "Hourly noise profile and feature importance" },
-    ],
-    outcome: [
-      "Built a dashboard that turns prediction output into map, chart, and explanation views.",
-      "Separated vehicle-type prediction results and made feature contribution easier to inspect.",
-      "Presented model results in a decision-support interface rather than a raw numeric output.",
-    ],
-    approach: [
-      {
-        title: "Prediction to Interface",
-        body: "The frontend receives prediction values from Flask and translates them into a 24-hour profile that users can scan quickly.",
-        points: ["Map-based input", "Hourly profile", "Feature importance display"],
-      },
-      {
-        title: "Explainable Result",
-        body: "The dashboard emphasizes why the result changed, not only what the predicted value is.",
-      },
-    ],
+    renewal: {
+      compactTitle: true,
+      nav: { engineering: false, features: "Implementation" },
+      problemDescription: "예측 숫자 하나가 아니라, 언제 얼마나 시끄럽고 무엇이 영향을 주는지 보여 주는 시스템을 만들고자 했습니다.",
+      role: "모델 학습 · Flask 예측 API · React 지도 UI 구현 (저장소 기여자 1명) · 논문 제1저자",
+      keyResults: [
+        { value: "최우수 논문상", label: "2025 한국데이터사이언스학회 동계 종합학술대회 · 2025.12" },
+        { value: "장려상", label: "2025 BLEP 데이터 활용 경진대회 · 2025.11" },
+        { value: "3 models", label: "자동차·이륜자동차·열차별 CatBoost 회귀 모델과 Top-15 요인 분석" },
+      ],
+      resultsNote: "논문은 공동 저자 1명(송유정, 순천향대 컴퓨터소프트웨어공학과)과 함께 썼습니다. 대회의 팀 구성과 개인 역할, 수상의 공식 명칭은 확인되지 않았고, 예측 성능 수치는 싣지 않았습니다.",
+      solutionPoints: [
+        { title: "교통수단별 모델", body: "자동차, 이륜자동차, 열차를 나누어 CatBoost 모델을 학습해 교통수단마다 다른 소음 특성을 반영합니다." },
+        { title: "24시간 예측", body: "지도에서 고른 지점의 0~23시 예측값을 한 번에 계산해 곡선으로 보여 줍니다." },
+        { title: "영향 요인 해석", body: "특성 중요도로 거리, 시간, 위치, 도시 환경 가운데 무엇이 예측에 크게 작용했는지 보여 줍니다." },
+      ],
+      resources: [
+        { label: "프로젝트 README", href: "https://github.com/ppsssj/Traffic-Noise-Prediction-System/blob/e7930812a89fadf2a1c6e3f64055f472d289522c/readme.md" },
+        { label: "학회 논문집 공지", href: "https://www.manuscriptlink.com/society/kds/conference/kads2025_winter/notice/article/1290" },
+        { label: "예측 API 소스", href: "https://github.com/ppsssj/Traffic-Noise-Prediction-System/blob/e7930812a89fadf2a1c6e3f64055f472d289522c/AI-Backend/app.py" },
+      ],
+    },
+    metrics: [{ label: "Models", value: "3", note: "Car, Motorcycle, Train" }],
+    outcome: [],
+    approach: [],
+    learnings: [],
+    nextSteps: [],
     finale: {
-      flow: {
-        eyebrow: "Prediction process",
-        title: "입력한 위치가 시간대별 소음 예측으로 바뀌기까지",
-        steps: [
-          { label: "위치와 환경 입력", detail: "지도에서 예측할 위치를 선택하고 도로와 주변 환경 정보를 입력합니다." },
-          { label: "예측 요청", detail: "입력한 정보를 Flask API를 통해 소음 예측 모델에 전달합니다." },
-          { label: "교통수단별 계산", detail: "자동차, 이륜자동차, 열차 모델이 각각의 예상 소음 수준을 계산합니다." },
-          { label: "24시간 변화 표시", detail: "계산된 값을 0시부터 23시까지의 시간대별 그래프로 보여줍니다." },
-          { label: "주요 원인 표시", detail: "도로와 환경 조건 중 어떤 항목이 결과에 큰 영향을 주었는지 함께 보여줍니다." },
-        ],
-      },
-      decisions: {
-        eyebrow: "Information Design",
-        title: "예측값만 보여주지 않고 의미까지 설명했습니다",
-        points: [
-          "지도에서는 어느 위치의 소음을 예측하고 있는지 확인할 수 있습니다.",
-          "24시간 그래프에서는 소음이 어느 시간대에 높아지는지 비교할 수 있습니다.",
-          "주요 영향 요인에서는 예측 결과가 달라진 이유를 확인할 수 있습니다.",
-          "자동차, 이륜자동차, 열차의 결과를 나눠 교통수단별 차이를 쉽게 비교할 수 있게 했습니다.",
-        ],
-      },
-    },
-    learnings: [
-      "Data products need explanation layers to be useful to non-model users.",
-      "Maps and charts should answer different questions instead of duplicating the same value.",
-      "A dashboard is stronger when it guides interpretation, not only displays results.",
-    ],
-    nextSteps: [
-      "Add model accuracy and validation metrics.",
-      "Show example input/output scenarios.",
-      "Document the data source and preprocessing pipeline.",
-    ],
-    architecture: {
-      eyebrow: "System Design",
-      title: "Frontend와 모델 서버를 분리하고, JSON 기반 계약으로 연결했습니다",
-      pipelineDiagram: {
-        input: {
-          title: "도시 환경 데이터",
-          note: "위치 · 시간 · 거리 · 날씨 · 교통수단",
-          meta: "JSON Metadata",
-        },
-        model: {
-          title: "AI Model Layer",
-          subtitle: "전처리 · 입력 스키마 고정 · CatBoost 추론",
-          chips: ["자동차", "이륜자동차", "열차"],
-        },
-        backend: {
-          title: "Flask Backend API",
-          subtitle: "입력 검증 → 모델 선택 → 추론 → JSON 응답",
-          note: "서울 지역 좌표 범위 Validation",
-        },
-        frontend: {
-          title: "React Frontend",
-          chips: ["지도 기반 위치 입력", "24시간 예측 그래프", "영향 요인 시각화"],
-        },
-        protocol: {
-          forward: "예측 요청",
-          backward: "REST API 응답",
-        },
-      },
-      items: [
-        {
-          title: "AI Model Layer",
-          body: "원본 메타데이터를 전처리하고 입력 스키마를 고정한 뒤, 교통수단별로 독립된 CatBoost 모델이 추론합니다.",
-          points: ["전처리 · 입력 스키마 고정", "CatBoost 추론 (교통수단별 모델)", "자동차 · 이륜자동차 · 열차 모델 분리"],
-        },
-        {
-          title: "Flask Backend API",
-          body: "React Frontend와는 REST API로만 통신합니다. 서울 지역 좌표 범위를 검증한 뒤 모델을 선택해 추론하고 JSON으로 응답합니다.",
-          points: ["입력 검증 → 모델 선택 → 추론 → JSON 응답", "서울 지역 좌표 범위 Validation"],
-        },
-        {
-          title: "React Frontend",
-          body: "예측 요청을 보내고 응답을 지도, 24시간 그래프, 영향 요인 화면으로 나눠 보여줍니다.",
-          points: ["지도 기반 위치 입력", "24시간 예측 그래프", "영향 요인 시각화"],
-        },
-      ],
-    },
-    process: {
-      eyebrow: "Core Pipelines",
-      title: "위치 데이터가 예측값과 해석 가능한 결과로 이어지기까지",
-      flows: [
-        {
-          title: "1. 모델 입력과 예측 파이프라인",
-          steps: ["원본 JSON", "전처리", "스키마 고정", "범주형 정의", "CatBoost 추론", "예측 결과"],
-          caption:
-            "원본 메타데이터를 전처리하고 feature_list.json · cat_cols.json으로 입력 스키마를 고정한 뒤, 교통수단별 CatBoost 모델로 추론해 dB와 Feature Importance를 얻습니다.",
-        },
-        {
-          title: "2. 프론트엔드 상태 관리",
-          steps: ["Idle", "Loading", "Success", "Invalid", "Error"],
-          caption:
-            "초기 위치 선택 대기 상태에서 예측 요청을 보내고, 서울 범위 검증과 API 응답 결과에 따라 Success · Invalid · Error 중 하나로 전환됩니다.",
-        },
-        {
-          title: "3. 예측 결과 해석 구조",
-          steps: ["모델 예측값", "Feature Importance", "영향 요인 재분류", "사용자 화면 반영"],
-          caption: "시간대별 dB 예측값과 변수 중요도를 거리 · 시간 · 도시 환경 · 날씨로 재분류해 주요 원인을 화면에 표시합니다.",
-        },
-      ],
-      tables: [
-        {
-          title: "API 응답 구조",
-          columns: ["필드", "설명"],
-          rows: [
-            ["predictions", "시간대별 예측 dB 배열"],
-            ["vehicleType", "자동차 · 이륜자동차 · 열차"],
-            ["featureImportance", "주요 영향 요인 목록"],
-            ["location", "latitude · longitude"],
-          ],
-        },
-        {
-          title: "24시간 소음 프로파일 요약",
-          columns: ["지표", "값"],
-          rows: [
-            ["최대 예측값", "72.4 dB · 18시"],
-            ["최저 예측값", "49.8 dB · 03시"],
-            ["예측 포인트", "교통수단별 24개"],
-          ],
-        },
-      ],
-    },
-    uxFlow: {
-      eyebrow: "Result",
-      title: "영향 요인을 네 가지 기준으로 재분류했습니다",
-      items: [
-        { tag: "Distance", title: "거리", body: "소음원과 측정 지점 간 거리입니다." },
-        { tag: "Time", title: "시간", body: "시간대별 교통 패턴을 반영합니다." },
-        { tag: "Urban", title: "도시 환경", body: "도로 · 건물 · 공간 특성입니다." },
-        { tag: "Weather", title: "날씨", body: "기상 조건과 환경 변수입니다." },
-      ],
+      flow: { eyebrow: "Flow", title: "", steps: [] },
+      decisions: { eyebrow: "Decisions", title: "", points: [] },
     },
   },
 };
