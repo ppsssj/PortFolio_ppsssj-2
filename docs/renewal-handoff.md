@@ -116,3 +116,12 @@
 - 근거는 `InfiniteDesk` main `f4de01a`, 릴리스 v0.1.0 ~ v0.3.0, 직접 재실행한 typecheck와 Vitest 81개다. 기존 포트폴리오의 Windows 10 호환 문구는 삭제했고, 가상 디스플레이 입력은 "두 번째 물리 모니터로 대신한 시험" 범위의 개발자용 실험으로 정정했다.
 - 확인 필요: 미디어(2026-08 공개 MP4와 스크린샷)가 v0.2.0 이후 UI와 일치하는지, 클린 PC 설치 검증 기록, Quick Launch·Mirror Control 시연 자료. 검증 기록은 `docs/review/infinitedesk-renewal/verification.md`.
 - 남은 프로젝트: 기타 프로젝트(PrismDesign, Traffic Noise, Git Reflow, Git Effects)와 메인 페이지 잔여 작업. 기타 프로젝트 수정, main 병합, 운영 배포는 하지 않았다.
+
+## Claude 인수인계 — 기타 프로젝트 4개와 메인 페이지 점검 (2026-12-28)
+
+- InfiniteDesk 구조도를 본문 안에서 가운데 정렬하고 최대 폭을 880에서 1,040px로 키웠다(커밋 `c6b94f5`). 다른 구조도는 변경하지 않았다.
+- PrismDesign, Traffic Noise, Git Reflow, Git Effects가 개편 레이아웃을 사용한다(`isRenewal`은 이제 `caseStudy.renewal` 유무로 결정한다). 프로젝트별 콘텐츠는 `renewal` 데이터와 `PrismDesignSections.tsx`, `TrafficNoiseSections.tsx`, `GitReflowSections.tsx`, `GitEffectsSections.tsx`에 있다. `renewal.nav`로 내비게이션 문구와 Engineering 유무, `compactTitle`로 긴 제목의 Hero 글자 크기를 조정한다. Git Effects는 Problem & Solution 없이 Idea + Demo 구성이고 Marketplace 다운로드 차트를 유지한다.
+- 사실 확인에서 고친 것: PrismDesign의 담당 역할과 기간(백엔드는 팀원 담당, README 팀 역할 기준), Git Effects 기간, Git Reflow 기간과 지원 화면, Traffic Noise 논문 공저 관계와 성능 수치 미기재. 자세한 대조표는 `docs/review/other-projects/verification.md`.
+- 메인 페이지는 구조와 항목을 다시 구현하지 않고 모바일 Stack 표, Stack Note의 부정확한 서술, Git Reflow 카드 이미지만 고쳤다. 점검 기록은 `docs/review/main-final/verification.md`.
+- 사용자 확인 필요: 수상 공식 명칭(BLEP 정식 명칭, 한국데이터사이언스학회 수상명, SCHU 우수상 발급기관·상장), Records 경력·자격 정보의 최신성, 대회·논문 외 팀 프로젝트(PrismDesign) 팀원 표기 동의, GraphMind 작성자 계정 동일인 여부.
+- 보류: Case Study PDF 교체(8개 프로젝트 모두 이전 내용 가능), 신규 영상 촬영, 미사용 미디어(대용량 GIF 등) 정리, 상세 페이지 컴포넌트에 남은 구 레이아웃 코드(`!isRenewal` 분기) 제거. main 병합과 운영 배포는 하지 않았다.
