@@ -72,3 +72,9 @@
 - 인수인계 문서 커밋 `c4e066c` 이후 Cogic Hero의 텍스트와 미디어 중심을 데스크톱에서 맞추고, 모바일 세로 배치를 유지했다. 기존 스크롤 계산이 크기 변경에도 다시 측정되도록 관련 높이를 갱신했다.
 - Engineering에 P14-B Hono 사례 수정, EXP-02 성능, 4단계 Semantic Zoom을 핵심 성과로 표시하고 각 측정 범위·한계 및 원문 링크를 구분했다. 신규 섹션은 추가하지 않았다. Cogic 외 프로젝트에는 적용하지 않았다.
 - 변경 전후 화면과 근거, 기능 검증은 `docs/review/cogic-engineering/verification.md`를 참고한다. 디자인은 여전히 사용자 검토 대상이며, 0.3.0 미디어와 기존 PDF의 확인 필요성은 위 미완료 목록과 같다.
+
+## 후속 작업 — Cogic Product Experience
+
+- Cogic의 중복 Screen Flow를 제거하고 소개 영상과 Semantic Zoom, Graph Debugger 실제 시연을 기능 설명과 통합했다. Hero 스택의 스크롤 거리를 줄이고 View stack 위치를 미디어 하단 기준으로 측정한다. 다른 프로젝트와 Engineering, Marketplace 차트는 변경하지 않았다.
+- 전후 스크린샷, 페이지 길이, 영상 원본과 버전 확인 한계, 동작 검증은 `docs/review/cogic-product-experience/verification.md`에 기록했다. 현재 시연은 저장소의 2026-12-09 재촬영 자료이며 0.3.0 화면과 완전히 일치하는지는 확인되지 않았다. 정확한 0.3.0 영상이 필요하면 사용자에게 요청한다.
+- 사용자 디자인 검토를 기다린다. 다른 프로젝트에 일괄 적용하거나 main에 병합하거나 운영 배포하지 않는다.

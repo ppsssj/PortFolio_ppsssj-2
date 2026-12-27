@@ -146,7 +146,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
     hero?.style.setProperty("--hero-result-progress", "0");
     hero?.style.setProperty("--hero-surface-blend", "0");
     hero?.style.setProperty("--hero-carousel-opacity", "0");
-    const stackDistancePerCard = slug === "cogic" ? 900 : 1200;
+    const stackDistancePerCard = slug === "cogic" ? 700 : 1200;
     hero?.style.setProperty("--hero-stack-extra", `${Math.max(0, heroStackCount - 1) * stackDistancePerCard}px`);
     mediaWrap?.style.removeProperty("inline-size");
 
@@ -217,6 +217,9 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
       const positionParentDocumentTop = positionParentRect ? positionParentRect.top + window.scrollY : 0;
       const positionParentLeft = positionParentRect?.left ?? 0;
       const mediaRect = media.getBoundingClientRect();
+      if (slug === "cogic") {
+        hero.style.setProperty("--cogic-stack-jump-top", `${(mediaRect.bottom + window.scrollY - (hero.getBoundingClientRect().top + window.scrollY) + 10).toFixed(2)}px`);
+      }
       const wrapRect = mediaWrap.getBoundingClientRect();
       const resultSection = document.getElementById(slug === "cogic" ? "approach" : "result");
       const resultDocumentTop = resultSection
@@ -337,14 +340,17 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
       updateHeroMediaProgress();
     };
     const mediaImage = mediaWrap.querySelector("img");
+    let active = true;
 
     measureLayout();
     updateHeroMediaProgress();
+    if (slug === "cogic") void document.fonts.ready.then(() => { if (active) handleResize(); });
     mediaImage?.addEventListener("load", handleResize);
     window.addEventListener("scroll", updateHeroMediaProgress, { passive: true });
     window.addEventListener("resize", handleResize);
 
     return () => {
+      active = false;
       if (animationFrame) {
         window.cancelAnimationFrame(animationFrame);
       }
@@ -784,12 +790,16 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
             <div className="inner">
               <div className="project-case-section__heading"><p>Product Experience</p><h2 id="cogic-film-title">탐색 경험</h2><p className="cogic-section-description">소스 코드의 관계를 그래프로 살펴보고 원본으로 이동합니다.</p></div>
               <CogicVideo />
-              <div className="project-case-approach project-case-research">
-                <article className="project-case-approach__item"><h3>Semantic Zoom</h3><p>WebGL에서 Folder·File·Symbol·Detail 네 단계로 정보 밀도를 조절합니다. 폴더 단계에서는 관계를 집계해 표시하고 확대하면 심볼과 시그니처를 확인할 수 있습니다. React Flow 대체 렌더러에서는 수동 View 제어가 비활성화됩니다.</p></article>
-                <article className="project-case-approach__item"><h3>Graph Debugger</h3><p>정적 관계의 대표 경로와 VS Code 디버거 중단 지점의 스택 샘플을 같은 그래프에서 확인합니다. 실행 샘플은 전체 실행 추적이 아닙니다.</p></article>
+              <div className="cogic-features">
+                <article className="cogic-feature">
+                  <div className="cogic-feature__copy"><h3>Semantic Zoom</h3><p>확대 수준에 따라 Folder·File·Symbol·Detail 네 단계로 정보 밀도를 조절합니다. 폴더 관계에서 심볼과 시그니처까지 필요한 맥락을 살펴볼 수 있습니다.</p><p>수동 View 제어는 WebGL 렌더러에서 사용할 수 있습니다.</p></div>
+                  <CogicVideo src="/assets/Cogic/semantic-zoom-p23.mp4" poster="/assets/Cogic/semantic-zoom-p23-poster.png" label="Semantic Zoom 단계별 그래프 탐색 시연" width={1440} height={774} controls />
+                </article>
+                <article className="cogic-feature">
+                  <div className="cogic-feature__copy"><h3>Graph Debugger</h3><p>시작과 끝 심볼을 선택해 정적 호출 관계의 대표 경로를 그래프에서 확인합니다. VS Code 디버거의 중단 지점 스택 샘플도 별도로 살펴볼 수 있습니다.</p><p>실행 샘플은 전체 실행 추적이 아닙니다.</p></div>
+                  <CogicVideo src="/assets/Cogic/graph-debugger-static.mp4" poster="/assets/Cogic/graph-debugger-static-poster.png" label="Graph Debugger의 정적 호출 경로 탐색 시연" width={1400} height={1032} controls />
+                </article>
               </div>
-              <p className="cogic-research-note">사용자 연구와 독립적인 정답 검증은 아직 완료되지 않았습니다. <a href="https://github.com/ppsssj/Cogic/tree/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments" target="_blank" rel="noreferrer">연구 기록 ↗</a></p>
-              <span id="uxflow" />
             </div>
           </section>
         ) : null}
@@ -823,7 +833,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           </section>
         ) : null}
 
-        <ProjectScreenFlowCamera card={card} images={galleryImages} />
+        {slug !== "cogic" ? <ProjectScreenFlowCamera card={card} images={galleryImages} /> : null}
 
         {slug === "cogic" && marketplaceLink && marketplaceExtensionId ? (
           <MarketplaceDownloadChart extensionId={marketplaceExtensionId} marketplaceHref={marketplaceLink.href} />
