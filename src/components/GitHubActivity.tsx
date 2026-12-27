@@ -19,6 +19,25 @@ type GitHubUser = {
   avatar_url: string;
 };
 
+type CommitCountState =
+  | { status: "loading" | "error"; count: null }
+  | { status: "ready" | "cached"; count: number };
+
+const commitCacheKey = `github-commit-count:${githubUsername}`;
+const commitCacheDuration = 60 * 60 * 1000;
+
+function readCachedCommitCount(): { count: number; fetchedAt: number } | null {
+  try {
+    const cached = JSON.parse(localStorage.getItem(commitCacheKey) ?? "null");
+    if (Number.isSafeInteger(cached?.count) && cached.count >= 0 && Number.isFinite(cached.fetchedAt)) {
+      return cached;
+    }
+  } catch {
+    // Storage is optional; the count can still be fetched directly.
+  }
+  return null;
+}
+
 type ActivityState = {
   avatarUrl: string;
   days: ContributionDay[];
@@ -140,6 +159,41 @@ export function GitHubActivity() {
     days: ensureToday(fallbackDays),
   });
   const [hoveredCell, setHoveredCell] = useState<HoveredCell | null>(null);
+  const [commitCount, setCommitCount] = useState<CommitCountState>({ status: "loading", count: null });
+
+  useEffect(() => {
+    let isMounted = true;
+    const cached = readCachedCommitCount();
+
+    if (cached && Date.now() - cached.fetchedAt < commitCacheDuration) {
+      setCommitCount({ status: "ready", count: cached.count });
+      return;
+    }
+
+    async function loadCommitCount() {
+      try {
+        const query = encodeURIComponent(`author:${githubUsername}`);
+        const result = await fetchJson<{ total_count?: number; incomplete_results?: boolean }>(
+          `https://api.github.com/search/commits?q=${query}&per_page=1`,
+        );
+        if (!Number.isSafeInteger(result.total_count) || result.total_count! < 0 || result.incomplete_results !== false) {
+          throw new Error("GitHub commit search returned an incomplete result");
+        }
+        const count = result.total_count!;
+        try {
+          localStorage.setItem(commitCacheKey, JSON.stringify({ count, fetchedAt: Date.now() }));
+        } catch {
+          // The count remains usable when storage is unavailable.
+        }
+        if (isMounted) setCommitCount({ status: "ready", count });
+      } catch {
+        if (isMounted) setCommitCount(cached ? { status: "cached", count: cached.count } : { status: "error", count: null });
+      }
+    }
+
+    void loadCommitCount();
+    return () => { isMounted = false; };
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -241,6 +295,20 @@ export function GitHubActivity() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="github-activity__count" aria-live="polite">
+        <div>
+          <span>Public commits</span>
+          <strong>{commitCount.count === null ? "—" : new Intl.NumberFormat("en-US").format(commitCount.count)}</strong>
+        </div>
+        <p>
+          {commitCount.status === "error"
+            ? "Commit count unavailable"
+            : commitCount.status === "cached"
+              ? "Saved count · public repositories, default branches"
+              : "All time · public repositories, default branches"}
+        </p>
       </div>
 
       <a className="github-activity__summary" href={`https://github.com/${githubUsername}`} target="_blank" rel="noreferrer" aria-label={`Open @${githubUsername} on GitHub`}>

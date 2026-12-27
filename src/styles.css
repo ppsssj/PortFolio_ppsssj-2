@@ -4072,6 +4072,36 @@ html::-webkit-scrollbar {
   transition: color 0.18s ease;
 }
 
+.github-activity__count {
+  margin-top: clamp(18px, 2vw, 28px);
+  color: var(--color-primary);
+}
+
+.github-activity__count > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.github-activity__count span {
+  font-size: var(--text-size-small);
+  font-weight: var(--font-medium);
+}
+
+.github-activity__count strong {
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.github-activity__count p {
+  margin: 8px 0 0;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .github-activity__summary:hover,
 .github-activity__summary:focus-visible {
   color: var(--color-primary);
