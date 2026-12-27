@@ -5705,3 +5705,41 @@ html::-webkit-scrollbar {
   .stack-panel-face .records-list__data .grid-score__item:nth-child(3)::before { content: "Level"; }
   .stack-panel-face .records-list__data .grid-score__item:nth-child(4)::before { content: "Note"; }
 }
+
+/* Records readability: larger, higher-contrast text, tighter columns and a capped content width */
+#records .records-group { grid-template-columns: minmax(170px, 220px) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); }
+#records .records-group__label { padding-top: 16px; color: #111; font-size: 22px; font-weight: var(--font-bold); line-height: 1.3; }
+#records .records-group__label span { margin-top: 4px; color: #555; font-size: 14px; font-weight: var(--font-medium); }
+#records .records-group__body { max-width: 1080px; }
+#records .records-index a { color: #555; }
+#records .records-index a:hover, #records .records-index a:focus-visible { color: #111; }
+#records .records-entry, #records .records-cert { grid-template-columns: 128px minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px clamp(20px, 2.4vw, 36px); padding: 22px 0; }
+#records .records-pub { grid-template-columns: 128px minmax(0, 1fr) minmax(190px, 0.5fr); gap: 8px clamp(20px, 2.4vw, 36px); padding: 22px 0; }
+#records .records-kind { padding-top: 22px; color: #444; font-size: 12px; font-weight: var(--font-medium); }
+#records .records-kind + .records-entry { padding-top: 12px; }
+#records .records-when { color: #444; font-size: 15px; font-weight: var(--font-medium); }
+#records .records-entry__title strong, #records .records-cert__name strong { color: #111; font-size: 20px; line-height: 1.4; }
+#records .records-entry__title span { margin-top: 2px; color: #444; font-size: 15px; }
+#records .records-entry__body p { color: #222; font-size: 16px; line-height: 1.7; }
+#records .records-entry__keywords, #records .records-pub__keywords { margin-top: 8px; color: #555; font-size: 13px; }
+#records .records-award { padding: 20px 0 22px; }
+#records .records-award__meta { color: #444; font-size: 12px; }
+#records .records-award__title { margin: 8px 0 4px; color: #111; font-size: 26px; font-weight: var(--font-bold); }
+#records .records-award__event { color: #222; font-size: 16px; }
+#records .records-cert__name span { color: #444; font-size: 14px; }
+#records .records-cert__scope { color: #444; font-size: 15px; }
+#records .records-pub__title { font-size: 20px; }
+#records .records-pub__venue { color: #222; font-size: 15px; }
+#records .records-pub__venue span { color: #555; }
+@media (max-width: 1024px) {
+  #records .records-group { grid-template-columns: 1fr; gap: 0; }
+  #records .records-group__label { padding-top: 0; }
+  #records .records-group__body { max-width: none; }
+}
+@media (max-width: 768px) {
+  #records .records-entry, #records .records-cert, #records .records-pub { grid-template-columns: 1fr; gap: 2px; padding: 14px 0 16px; }
+  #records .records-entry__title strong, #records .records-cert__name strong, #records .records-pub__title { font-size: 18px; }
+  #records .records-entry__body p { font-size: 15px; }
+  #records .records-award__title { font-size: 22px; }
+  #records .records-when { font-size: 14px; }
+}
