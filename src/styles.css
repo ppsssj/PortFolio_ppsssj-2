@@ -5346,6 +5346,16 @@ html::-webkit-scrollbar {
 }
 #highlights .gallery-site__secondary .figure-rollover { height: 100%; aspect-ratio: auto; }
 #highlights .gallery-site__secondary .figure-rollover__file { padding: clamp(3px, .4vw, 6px); }
+#highlights .gallery-site__secondary .figure-rollover__hover { padding: 12px; }
+#highlights .gallery-site__secondary .figure-rollover__hover h3 {
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#highlights .gallery-site__secondary .figure-rollover__hover small {
+  font-size: 11px;
+  line-height: 1.3;
+}
 #highlights .gallery-site__secondary .card-slide__row { flex-wrap: wrap; row-gap: 6px; }
 #highlights .gallery-site__secondary .card-slide__data .link-underlined {
   font-size: clamp(12px, .9vw, 14px);
