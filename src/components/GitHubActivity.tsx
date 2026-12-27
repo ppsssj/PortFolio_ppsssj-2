@@ -9,9 +9,7 @@ type ContributionDay = {
 };
 
 type ContributionsResponse = {
-  total?: {
-    lastYear?: number;
-  };
+  total?: Record<string, number>;
   contributions?: ContributionDay[];
 };
 
@@ -19,28 +17,11 @@ type GitHubUser = {
   avatar_url: string;
 };
 
-type CommitCountState =
-  | { status: "loading" | "error"; count: null }
-  | { status: "ready" | "cached"; count: number };
-
-const commitCacheKey = `github-commit-count:${githubUsername}`;
-const commitCacheDuration = 60 * 60 * 1000;
-
-function readCachedCommitCount(): { count: number; fetchedAt: number } | null {
-  try {
-    const cached = JSON.parse(localStorage.getItem(commitCacheKey) ?? "null");
-    if (Number.isSafeInteger(cached?.count) && cached.count >= 0 && Number.isFinite(cached.fetchedAt)) {
-      return cached;
-    }
-  } catch {
-    // Storage is optional; the count can still be fetched directly.
-  }
-  return null;
-}
-
 type ActivityState = {
   avatarUrl: string;
   days: ContributionDay[];
+  total: number | null;
+  status: "loading" | "ready" | "error";
 };
 
 type HoveredCell = {
@@ -81,19 +62,6 @@ function ensureToday(days: ContributionDay[]) {
     },
   ];
 }
-
-const fallbackDays = Array.from({ length: 371 }, (_, index) => {
-  const today = new Date();
-  const date = new Date(today);
-  date.setDate(today.getDate() - (370 - index));
-  const level = index % 13 === 0 ? 4 : index % 7 === 0 ? 3 : index % 5 === 0 ? 2 : index % 3 === 0 ? 1 : 0;
-
-  return {
-    date: date.toISOString().slice(0, 10),
-    count: level,
-    level,
-  };
-});
 
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
@@ -156,44 +124,11 @@ function buildMonths(days: ContributionDay[]) {
 export function GitHubActivity() {
   const [activity, setActivity] = useState<ActivityState>({
     avatarUrl: "",
-    days: ensureToday(fallbackDays),
+    days: [],
+    total: null,
+    status: "loading",
   });
   const [hoveredCell, setHoveredCell] = useState<HoveredCell | null>(null);
-  const [commitCount, setCommitCount] = useState<CommitCountState>({ status: "loading", count: null });
-
-  useEffect(() => {
-    let isMounted = true;
-    const cached = readCachedCommitCount();
-
-    if (cached && Date.now() - cached.fetchedAt < commitCacheDuration) {
-      setCommitCount({ status: "ready", count: cached.count });
-      return;
-    }
-
-    async function loadCommitCount() {
-      try {
-        const query = encodeURIComponent(`author:${githubUsername}`);
-        const result = await fetchJson<{ total_count?: number; incomplete_results?: boolean }>(
-          `https://api.github.com/search/commits?q=${query}&per_page=1`,
-        );
-        if (!Number.isSafeInteger(result.total_count) || result.total_count! < 0 || result.incomplete_results !== false) {
-          throw new Error("GitHub commit search returned an incomplete result");
-        }
-        const count = result.total_count!;
-        try {
-          localStorage.setItem(commitCacheKey, JSON.stringify({ count, fetchedAt: Date.now() }));
-        } catch {
-          // The count remains usable when storage is unavailable.
-        }
-        if (isMounted) setCommitCount({ status: "ready", count });
-      } catch {
-        if (isMounted) setCommitCount(cached ? { status: "cached", count: cached.count } : { status: "error", count: null });
-      }
-    }
-
-    void loadCommitCount();
-    return () => { isMounted = false; };
-  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -201,7 +136,7 @@ export function GitHubActivity() {
     async function loadActivity() {
       const [userResult, contributionsResult] = await Promise.allSettled([
         fetchJson<GitHubUser>(`https://api.github.com/users/${githubUsername}`),
-        fetchJson<ContributionsResponse>(`https://github-contributions-api.jogruber.de/v4/${githubUsername}?y=last`),
+        fetchJson<ContributionsResponse>(`https://github-contributions-api.jogruber.de/v4/${githubUsername}?y=all`),
       ]);
 
       if (!isMounted) {
@@ -210,11 +145,15 @@ export function GitHubActivity() {
 
       const user = userResult.status === "fulfilled" ? userResult.value : null;
       const contributions = contributionsResult.status === "fulfilled" ? contributionsResult.value : null;
-      const days = contributions?.contributions?.length ? contributions.contributions : fallbackDays;
+      const days = contributions?.contributions?.filter((day) => day.date <= getTodayDateString()) ?? [];
+      const totals = Object.values(contributions?.total ?? {});
+      const validTotals = totals.length > 0 && totals.every((count) => Number.isSafeInteger(count) && count >= 0);
 
       setActivity({
         avatarUrl: user?.avatar_url ?? "",
-        days: ensureToday(days),
+        days: days.length ? ensureToday(days) : [],
+        total: validTotals ? totals.reduce((sum, count) => sum + count, 0) : null,
+        status: validTotals ? "ready" : "error",
       });
     }
 
@@ -245,7 +184,7 @@ export function GitHubActivity() {
 
   return (
     <div className="github-activity" aria-label="GitHub activity">
-      <div className="github-activity__viewport" aria-hidden="true">
+      {activity.days.length ? <div className="github-activity__viewport" aria-hidden="true">
         <div className="github-activity__chart">
           <div className="github-activity__months">
             {months.map((month) => (
@@ -295,19 +234,17 @@ export function GitHubActivity() {
             </div>
           </div>
         </div>
-      </div>
+      </div> : null}
 
       <div className="github-activity__count" aria-live="polite">
         <div>
-          <span>Public commits</span>
-          <strong>{commitCount.count === null ? "—" : new Intl.NumberFormat("en-US").format(commitCount.count)}</strong>
+          <span>Total contributions</span>
+          <strong>{activity.total === null ? "—" : new Intl.NumberFormat("en-US").format(activity.total)}</strong>
         </div>
         <p>
-          {commitCount.status === "error"
-            ? "Commit count unavailable"
-            : commitCount.status === "cached"
-              ? "Saved count · public repositories, default branches"
-              : "All time · public repositories, default branches"}
+          {activity.status === "error"
+            ? "Contribution count unavailable"
+            : "All time · GitHub contribution activity"}
         </p>
       </div>
 
