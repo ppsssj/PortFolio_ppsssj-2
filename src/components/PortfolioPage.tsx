@@ -11,7 +11,6 @@ import { PaletteSection } from "./PaletteSection";
 import { RecordsSection } from "./RecordsSection";
 import { SiteHeader } from "./SiteHeader";
 import { StackSection } from "./StackSection";
-import { TechnologiesSection } from "./TechnologiesSection";
 
 export function PortfolioPage() {
   useEffect(() => {
@@ -33,10 +32,9 @@ export function PortfolioPage() {
         <ElementsSection />
         <div className="inner">
           <MarketplaceStatsSection />
-          <PaletteSection />
-          <TechnologiesSection />
           <StackSection />
           <RecordsSection />
+          <PaletteSection />
           <GitHubContributionsSection />
         </div>
         <FloatingMenu />

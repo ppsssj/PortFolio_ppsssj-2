@@ -5296,3 +5296,11 @@ html::-webkit-scrollbar {
     display: none;
   }
 }
+
+/* Featured projects span two columns; supporting work forms a compact row. */
+@media (min-width: 1025px) {
+  #highlights .gallery-site--two-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #highlights .gallery-site--two-cols > li { grid-column: span 2; }
+  #highlights .gallery-site--two-cols > li.gallery-site__secondary { grid-column: span 1; }
+}
+.project-case { word-break: keep-all; overflow-wrap: anywhere; }

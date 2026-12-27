@@ -451,7 +451,7 @@ export function ElementsSection() {
           <ul className="gallery-site gallery-site--two-cols">
             {highlightCards.map((card) => {
               return (
-                <li key={card.title}>
+                <li key={card.title} className={highlightCards.indexOf(card) >= 4 ? "gallery-site__secondary" : undefined}>
                   <article className="card-slide">
                     <div className="box-figure">
                       <figure className="figure-rollover js-collectable is-large">

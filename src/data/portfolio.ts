@@ -278,9 +278,10 @@ export const marqueeItems = [
 export const navigationItems: LinkItem[] = [
   { label: "About", href: "#creator" },
   { label: "Projects", href: "#highlights" },
-  { label: "Belief", href: "#typography" },
-  { label: "Skills", href: "#details", scrollOffset: 96 },
+  { label: "Marketplace", href: "#market" },
+  { label: "Stack", href: "#details", scrollOffset: 96 },
   { label: "Records", href: "#records" },
+  { label: "Belief", href: "#typography" },
 ];
 
 export const projectNavigationItems: LinkItem[] = [
@@ -692,9 +693,9 @@ const highlightCardsSource: HighlightCard[] = [
 
 const highlightCardOrder = [
   "Peephole",
-  "InfiniteDesk",
   "Cogic",
   "GraphMind",
+  "InfiniteDesk",
   "PrismDesign",
   "Traffic Noise Prediction System",
   "Git Reflow",
@@ -2127,8 +2128,8 @@ export const records: {
 };
 
 export const footerGroups = [
-  ["About", "Projects", "Belief"],
-  ["Skills", "Records", "Contact"],
+  ["About", "Projects", "Marketplace"],
+  ["Stack", "Records", "Belief", "Contact"],
 ];
 
 export const connectLinks: LinkItem[] = [

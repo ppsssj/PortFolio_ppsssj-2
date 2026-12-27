@@ -175,7 +175,7 @@ export function GitHubActivity() {
   const months = useMemo(() => buildMonths(activity.days), [activity.days]);
   const todayDate = useMemo(() => getTodayDateString(), []);
   const activeMonth = hoveredCell
-    ? months.findLast((month, index) => hoveredCell.week >= month.week && hoveredCell.week < (months[index + 1]?.week ?? 53))
+    ? months.filter((month, index) => hoveredCell.week >= month.week && hoveredCell.week < (months[index + 1]?.week ?? 53)).at(-1)
     : null;
   const updateHoveredCell = (event: ReactMouseEvent, day: ContributionDay | null, weekIndex: number, dayIndex: number) => {
     const count = day?.count ?? 0;
