@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { loadMarketplaceStats } from "../utils/marketplaceStats";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 
 type DownloadHistoryPoint = {
@@ -82,6 +83,7 @@ function buildChartPath(points: ChartPoint[]) {
 
 export function MarketplaceDownloadChart({ extensionId, marketplaceHref }: MarketplaceDownloadChartProps) {
   const [state, setState] = useState<ChartState>({ status: "loading", data: null });
+  const [isStale, setIsStale] = useState(false);
   const [activePointIndex, setActivePointIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -89,13 +91,7 @@ export function MarketplaceDownloadChart({ extensionId, marketplaceHref }: Marke
 
     async function loadStats() {
       try {
-        const response = await fetch("/api/marketplace-stats");
-
-        if (!response.ok) {
-          throw new Error("Marketplace stats are unavailable.");
-        }
-
-        const stats = (await response.json()) as MarketplaceStatsResponse;
+        const { data: stats, stale } = await loadMarketplaceStats<MarketplaceStatsResponse>();
         const extension = Object.values(stats.extensions ?? {}).find((item) => item.uniqueIdentifier === extensionId);
 
         if (!extension?.downloadHistory?.length) {
@@ -104,6 +100,7 @@ export function MarketplaceDownloadChart({ extensionId, marketplaceHref }: Marke
 
         if (isMounted) {
           setState({ status: "ready", data: extension, updatedAt: stats.updatedAt });
+          setIsStale(stale);
         }
       } catch {
         if (isMounted) {
@@ -161,7 +158,7 @@ export function MarketplaceDownloadChart({ extensionId, marketplaceHref }: Marke
       <div className="inner">
         <div className="project-marketplace-downloads__header">
           <div>
-            <p>Live on Marketplace</p>
+            <p>{isStale ? "Saved Marketplace data" : "Live on Marketplace"}</p>
             <h2>Cumulative downloads.</h2>
           </div>
           <a href={marketplaceHref} target="_blank" rel="noreferrer">

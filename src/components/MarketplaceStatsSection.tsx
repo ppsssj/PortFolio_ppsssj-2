@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { loadMarketplaceStats } from "../utils/marketplaceStats";
 
 const numberFormat = new Intl.NumberFormat("en-US");
 
@@ -37,18 +38,18 @@ type MarketplaceStatsState =
 
 const marketplaceProjectOrder = [
   {
-    key: "gitEffects",
-    displayName: "Git Effects",
-    descriptor: "Git workflow UX",
-    logo: "/assets/GitEffects/icon.png",
-    marketplaceUrl: "https://marketplace.visualstudio.com/items?itemName=ppsssj.git-effects",
-  },
-  {
     key: "cogic",
     displayName: "Cogic",
     descriptor: "AST code graph",
     logo: "/assets/Cogic/logo.svg",
     marketplaceUrl: "https://marketplace.visualstudio.com/items?itemName=ppsssj.cogic",
+  },
+  {
+    key: "gitEffects",
+    displayName: "Git Effects",
+    descriptor: "Git workflow UX",
+    logo: "/assets/GitEffects/icon.png",
+    marketplaceUrl: "https://marketplace.visualstudio.com/items?itemName=ppsssj.git-effects",
   },
   {
     key: "readmeMaker",
@@ -109,6 +110,7 @@ function buildMarketplaceMetrics(data: MarketplaceStatsResponse | null) {
 export function MarketplaceStatsSection() {
   const [hasAnimatedScore, setHasAnimatedScore] = useState(false);
   const [scoreProgress, setScoreProgress] = useState(0);
+  const [isStale, setIsStale] = useState(false);
   const [marketplaceStats, setMarketplaceStats] = useState<MarketplaceStatsState>({ status: "loading", data: null });
   const marketSectionRef = useRef<HTMLElement>(null);
   const marketplaceData = marketplaceStats.status === "ready" ? marketplaceStats.data : null;
@@ -141,22 +143,13 @@ export function MarketplaceStatsSection() {
   useEffect(() => {
     let isMounted = true;
 
-    async function loadMarketplaceStats() {
+    async function fetchStats() {
       try {
-        const response = await fetch("/api/marketplace-stats");
-
-        if (!response.ok) {
-          throw new Error("Marketplace stats API is unavailable.");
-        }
-
-        const data = (await response.json()) as MarketplaceStatsResponse;
-
-        if (!data.summary || !data.extensions) {
-          throw new Error("Marketplace stats response is missing required fields.");
-        }
+        const { data, stale } = await loadMarketplaceStats<MarketplaceStatsResponse>();
 
         if (isMounted) {
           setMarketplaceStats({ status: "ready", data });
+          setIsStale(stale);
         }
       } catch {
         if (isMounted) {
@@ -165,7 +158,7 @@ export function MarketplaceStatsSection() {
       }
     }
 
-    loadMarketplaceStats();
+    fetchStats();
 
     return () => {
       isMounted = false;
@@ -173,12 +166,12 @@ export function MarketplaceStatsSection() {
   }, []);
 
   useEffect(() => {
-    if (!hasAnimatedScore) {
+    if (!hasAnimatedScore || marketplaceStats.status !== "ready") {
       return;
     }
 
     let animationFrame = 0;
-    const duration = 1200;
+    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1200;
     const startTime = performance.now();
 
     const animate = (time: number) => {
@@ -196,7 +189,7 @@ export function MarketplaceStatsSection() {
     animationFrame = window.requestAnimationFrame(animate);
 
     return () => window.cancelAnimationFrame(animationFrame);
-  }, [hasAnimatedScore]);
+  }, [hasAnimatedScore, marketplaceStats.status]);
 
   return (
     <section className="anchor-section" id="market" ref={marketSectionRef}>
@@ -208,7 +201,7 @@ export function MarketplaceStatsSection() {
               <span className="c-heading-score__note">
                 <span className="c-heading-score__arrow">-&gt;</span>
                 <span className="c-heading-score__value">
-                  {marketplaceStats.status === "ready" ? formatMetric(totalAcquisition * scoreProgress) : "--"}
+                  {marketplaceStats.status === "ready" && hasAnimatedScore ? formatMetric(totalAcquisition * scoreProgress) : "--"}
                 </span>
                 <sup>ACQUISITION</sup>
               </span>
@@ -218,7 +211,7 @@ export function MarketplaceStatsSection() {
                 {marketplaceStats.status === "error" ? "Marketplace data unavailable" : "3 Published VS Code Extensions"}
               </a>
               {updatedAtLabel ? (
-                <span className="c-heading-score__updated">Updated {updatedAtLabel} from Publisher Reports</span>
+                <span className="c-heading-score__updated">{isStale ? "Saved data ? " : ""}Updated {updatedAtLabel} from Publisher Reports</span>
               ) : null}
             </div>
           </div>
@@ -226,7 +219,7 @@ export function MarketplaceStatsSection() {
           <div className="layout-overall layout-overall--marketplace" style={{ "--overall-cols": marketplaceMetrics.length } as CSSProperties}>
           {marketplaceMetrics.map((item) => {
             const progressWidth = item.max > 0 ? Math.min((item.value / item.max) * 100 * scoreProgress, 100) : 0;
-            const metricValue = marketplaceStats.status === "ready" ? formatMetric(item.value * scoreProgress) : "--";
+            const metricValue = marketplaceStats.status === "ready" && hasAnimatedScore ? formatMetric(item.value * scoreProgress) : "--";
 
             return (
               <div className="layout-overall__item" key={item.label}>
@@ -261,15 +254,15 @@ export function MarketplaceStatsSection() {
                 <ul className="layout-overall__details">
                   <li>
                     <span>Web downloads</span>
-                    <strong>{marketplaceStats.status === "ready" ? formatMetric(item.webDownloads * scoreProgress) : "--"}</strong>
+                    <strong>{marketplaceStats.status === "ready" && hasAnimatedScore ? formatMetric(item.webDownloads * scoreProgress) : "--"}</strong>
                   </li>
                   <li>
                     <span>VS Code installs</span>
-                    <strong>{marketplaceStats.status === "ready" ? formatMetric(item.installsFromVSCode * scoreProgress) : "--"}</strong>
+                    <strong>{marketplaceStats.status === "ready" && hasAnimatedScore ? formatMetric(item.installsFromVSCode * scoreProgress) : "--"}</strong>
                   </li>
                   <li>
                     <span>Page views</span>
-                    <strong>{marketplaceStats.status === "ready" ? formatMetric(item.pageViews * scoreProgress) : "--"}</strong>
+                    <strong>{marketplaceStats.status === "ready" && hasAnimatedScore ? formatMetric(item.pageViews * scoreProgress) : "--"}</strong>
                   </li>
                 </ul>
               </div>

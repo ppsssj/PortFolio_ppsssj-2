@@ -162,16 +162,10 @@ function buildSummary(extensionStats) {
 
 async function getMarketplaceStats() {
   const headers = buildAuthHeaders();
-  const extensionStats = {};
-
-  for (const extension of extensions) {
-    try {
-      extensionStats[extension.key] = await fetchExtensionStats(extension, headers);
-    } catch (error) {
-      console.error(`Failed to fetch Marketplace stats for ${extension.extensionName}:`, error.message);
-      throw error;
-    }
-  }
+  const results = await Promise.all(
+    extensions.map(async (extension) => [extension.key, await fetchExtensionStats(extension, headers)]),
+  );
+  const extensionStats = Object.fromEntries(results);
 
   return {
     updatedAt: new Date().toISOString(),
