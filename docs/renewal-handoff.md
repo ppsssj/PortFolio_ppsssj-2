@@ -66,3 +66,9 @@
 ## 환경 메모
 
 직전 세션에서 비교용 임시 체크아웃을 정리하는 과정에서 연결된 `node_modules`가 손상돼 `npm ci`로 잠금 파일 기준 복구했다. 그 뒤 타입 검사와 빌드는 통과했고 로컬 서버를 같은 포트로 다시 시작했다. `C:\Users\tt\AppData\Local\Temp\portfolio-cogic-before`의 남은 임시 파일 정리 명령은 자동 승인 검토에서 정책상 차단돼 남겨 두었다. 이 폴더에 남아 있는 junction이나 연결 대상의 삭제를 추측해서 시도하지 말 것.
+
+## 후속 작업 — Cogic Hero와 Engineering
+
+- 인수인계 문서 커밋 `c4e066c` 이후 Cogic Hero의 텍스트와 미디어 중심을 데스크톱에서 맞추고, 모바일 세로 배치를 유지했다. 기존 스크롤 계산이 크기 변경에도 다시 측정되도록 관련 높이를 갱신했다.
+- Engineering에 P14-B Hono 사례 수정, EXP-02 성능, 4단계 Semantic Zoom을 핵심 성과로 표시하고 각 측정 범위·한계 및 원문 링크를 구분했다. 신규 섹션은 추가하지 않았다. Cogic 외 프로젝트에는 적용하지 않았다.
+- 변경 전후 화면과 근거, 기능 검증은 `docs/review/cogic-engineering/verification.md`를 참고한다. 디자인은 여전히 사용자 검토 대상이며, 0.3.0 미디어와 기존 PDF의 확인 필요성은 위 미완료 목록과 같다.
