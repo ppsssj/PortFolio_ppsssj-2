@@ -2091,7 +2091,6 @@ export const records: {
     {
       title: "우수상",
       event: "2026 SCHU AI·SW Festival 연계 학과 우수작품 시상",
-      project: "Cogic",
       category: "Project",
       date: "2026.11",
     },
