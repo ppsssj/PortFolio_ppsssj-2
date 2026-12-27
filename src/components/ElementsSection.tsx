@@ -15,7 +15,6 @@ import {
 } from "../data/portfolio";
 import type { HighlightCard } from "../data/portfolio";
 import { ProjectPreviewImage } from "./ProjectPreviewImage";
-import { CogicVideo } from "./CogicVideo";
 import { resetWindowScrollToTop } from "../utils/scrollReset";
 
 const emphasisTerms = [
@@ -450,9 +449,9 @@ export function ElementsSection() {
             </p>
           </div>
           <ul className="gallery-site gallery-site--two-cols">
-            {highlightCards.map((card) => {
+            {highlightCards.map((card, index) => {
               return (
-                <li key={card.title} className={highlightCards.indexOf(card) >= 4 ? "gallery-site__secondary" : undefined}>
+                <li key={card.title} className={index >= 4 ? "gallery-site__secondary" : undefined}>
                   <article className="card-slide">
                     <div className="box-figure">
                       <figure className="figure-rollover js-collectable is-large">
@@ -462,7 +461,7 @@ export function ElementsSection() {
                           onClick={() => openProjectPage(card)}
                           aria-label={`Open ${card.title} project detail`}
                         >
-                          {card.title === "Cogic" ? <CogicVideo preview /> : <ProjectPreviewImage card={card} loading="lazy" />}
+                          <ProjectPreviewImage card={card} loading="lazy" />
                         </button>
                         <div className="figure-rollover__hover">
                           <div className="figure-rollover__left">
@@ -488,7 +487,6 @@ export function ElementsSection() {
                           </button>
                         </h3>
                         <div className="card-slide__data">
-                          <small>from</small>
                           <button
                             type="button"
                             className="link-underlined"

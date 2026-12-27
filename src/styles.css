@@ -5310,3 +5310,44 @@ html::-webkit-scrollbar {
 .project-case-section__heading { align-items: start; margin-bottom: clamp(24px, 3vw, 48px); }
 .project-case-section__heading h2, .project-case-split h2 { font-size: clamp(30px, 4vw, 64px); line-height: 1.12; overflow-wrap: normal; }
 .project-case-hero h1 { font-size: clamp(46px, 6vw, 104px); line-height: 1; }
+
+/* Consistent editorial hierarchy across every case study. */
+.project-case-section__heading { display: block; }
+.project-case-section__heading p { margin-bottom: 12px; color: rgba(var(--color-primary-rgb), .76); line-height: 1.4; }
+.project-case-section--dark .project-case-section__heading p,
+.project-case-section--dark .project-case-metric span { color: rgba(245, 241, 234, .78); }
+.project-case-section__heading h2 { max-width: 22em; text-wrap: pretty; word-break: keep-all; overflow-wrap: break-word; }
+.project-case-section, .project-case-gallery { padding-block: clamp(48px, 6vw, 96px); }
+.project-case-intro { max-width: 65ch; margin: 0 0 24px; line-height: 1.75; }
+.project-case-research { margin-top: clamp(28px, 4vw, 56px); }
+.project-case-approach__item > p, .project-case-metric p { line-height: 1.75; }
+.records-when, .records-kind, .records-entry__title span, .records-entry__keywords,
+.records-pub__keywords, .records-award__meta, .records-cert__scope { color: #555; }
+.records-entry, .records-cert, .records-pub, .records-award { word-break: keep-all; overflow-wrap: break-word; }
+.records-award__event { color: #343434; }
+
+/* Project images share a fixed frame, keeping card titles aligned. */
+#highlights .gallery-site--two-cols .figure-rollover {
+  aspect-ratio: 16 / 10;
+  box-sizing: border-box;
+}
+#highlights .gallery-site--two-cols .figure-rollover__link { height: 100%; }
+#highlights .gallery-site--two-cols .figure-rollover__file {
+  height: 100%;
+  aspect-ratio: auto;
+  box-sizing: border-box;
+}
+#highlights .gallery-site__secondary .figure-rollover { padding: clamp(7px, .8vw, 12px); }
+#highlights .gallery-site__secondary .box-figure {
+  aspect-ratio: 16 / 10;
+  height: auto;
+  padding: clamp(8px, .9vw, 13px);
+  box-sizing: border-box;
+}
+#highlights .gallery-site__secondary .figure-rollover { height: 100%; aspect-ratio: auto; }
+#highlights .gallery-site__secondary .figure-rollover__file { padding: clamp(3px, .4vw, 6px); }
+#highlights .gallery-site__secondary .card-slide__row { flex-wrap: wrap; row-gap: 6px; }
+#highlights .gallery-site__secondary .card-slide__data .link-underlined {
+  font-size: clamp(12px, .9vw, 14px);
+  line-height: 1.35;
+}

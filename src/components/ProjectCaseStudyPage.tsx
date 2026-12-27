@@ -488,7 +488,30 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           </div>
         </section>
 
-        {card.title === "Cogic" ? <section className="project-case-section"><div className="inner"><CogicVideo /></div></section> : null}
+        {card.title === "Peephole" ? (
+          <section className="project-case-section" aria-labelledby="peephole-fullstack-title">
+            <div className="inner">
+              <div className="project-case-section__heading"><p>Full-stack preview</p><h2 id="peephole-fullstack-title">격리된 실행과 운영 검증</h2></div>
+              <div className="project-case-approach">
+                <article className="project-case-approach__item"><h3>실행 경계</h3><p>지원되는 풀스택 조합에서는 백엔드를 별도의 non-root gVisor 샌드박스에서 실행합니다. 외부 송신을 차단하고 필요한 임시 데이터베이스는 프리뷰 단위로 생성하고 회수합니다.</p></article>
+                <article className="project-case-approach__item"><h3>검증 범위</h3><p>2026년 10월 제한된 운영 Canary에서 확장을 통한 프런트엔드와 백엔드 실행, 종료 후 자원 정리를 확인했습니다. 이후 안정 버전으로 롤백했으며 일반 운영 배포와 최종 확장 버전의 운영 환경 종단 검증은 남아 있습니다.</p><a href="https://github.com/The-peephole/peephole/blob/092d9398f7f007dd3807e47bea2709b564485277/docs/M12_PRODUCTION_CANARY_20261016.md" target="_blank" rel="noreferrer">Canary 검증 기록 ↗</a></article>
+              </div>
+            </div>
+          </section>
+        ) : null}
+        {card.title === "Cogic" ? (
+          <section className="project-case-section" aria-labelledby="cogic-film-title">
+            <div className="inner">
+              <div className="project-case-section__heading"><p>Exploration</p><h2 id="cogic-film-title">코드에서 그래프로</h2></div>
+              <p className="project-case-intro">기존 Cogic 소개 영상은 소스 코드가 탐색 가능한 관계 그래프로 바뀌는 과정을 보여줍니다. Semantic Zoom은 그래프를 탐색하는 배율에 따라 정보 수준을 조절합니다.</p>
+              <CogicVideo />
+              <div className="project-case-approach project-case-research">
+                <article className="project-case-approach__item"><h3>Semantic Zoom</h3><p>WebGL에서 Folder·File·Symbol·Detail 네 단계로 정보 밀도를 조절합니다. 폴더 단계에서는 관계를 집계해 표시하고 확대하면 심볼과 시그니처를 확인할 수 있습니다. React Flow 대체 렌더러에서는 수동 View 제어가 비활성화됩니다.</p></article>
+                <article className="project-case-approach__item"><h3>연구와 한계</h3><p>분석 캐시 성능과 그래프 탐색 작업을 측정했습니다. 공개 연구 기록에는 사용자 연구와 독립적인 정답 검증이 아직 완료되지 않았다고 명시돼 있어 사용성 향상이나 분석 정확도를 확정적으로 주장하지 않습니다.</p><a href="https://github.com/ppsssj/Cogic/tree/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments" target="_blank" rel="noreferrer">연구 및 실험 기록 ↗</a></article>
+              </div>
+            </div>
+          </section>
+        ) : null}
         <section className="project-case-section" id="approach">
           <div className="inner">
             <div className="project-case-section__heading">

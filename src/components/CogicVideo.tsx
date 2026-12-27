@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef, useState } from "react";
 
-export function CogicVideo({ preview = false }: { preview?: boolean }) {
+export function CogicVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -16,5 +16,5 @@ export function CogicVideo({ preview = false }: { preview?: boolean }) {
     if (visible && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) void video.play().catch(() => {});
     else video.pause();
   }, [visible]);
-  return <video ref={ref} className="cogic-video" src={visible ? `/assets/Cogic/cogic-film${preview ? "-preview" : ""}.mp4` : undefined} poster="/assets/Cogic/Cogic-NodeClick-poster.png" muted loop playsInline preload="none" aria-label="Cogic: source code becomes a graph" />;
+  return <video ref={ref} className="cogic-video" src={visible ? "/assets/Cogic/cogic-film.mp4" : undefined} poster="/assets/Cogic/Cogic-NodeClick-poster.png" muted loop playsInline preload="none" aria-label="Cogic: source code becomes a graph" />;
 }

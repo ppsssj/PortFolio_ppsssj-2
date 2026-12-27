@@ -237,6 +237,7 @@ export type AwardRecord = {
   event: string;
   category: string;
   date: string;
+  project?: string;
 };
 
 export type CertificationRecord = {
@@ -313,7 +314,7 @@ export const peepholeProjectCard: HighlightCard = {
   category: "DEVELOPER TOOL / Browser Extension",
   typeLabel: "Developer Tool / Chrome",
   description:
-    "GitHub 저장소를 clone하기 전에 기술 스택과 빌드 조건을 분석하고, 지원되는 정적 프런트엔드를 격리된 gVisor 샌드박스에서 빌드해 Chrome Side Panel로 미리보는 확장입니다.",
+    "GitHub 저장소의 실행 조건을 분석하고 격리된 환경에서 미리보는 Chrome 확장입니다. 정적 프런트엔드와 제한된 형태의 풀스택 프리뷰를 지원합니다.",
   image: "/assets/Peephole/peephole-demo.gif",
   previewImage: "/assets/Peephole/peephole_demo_img.png",
   detailImages: [
@@ -340,7 +341,7 @@ export const peepholeProjectCard: HighlightCard = {
     ],
     period: "2026.08 - 현재",
     overview:
-      "Peephole은 낯선 공개 GitHub 프런트엔드 저장소를 로컬에 clone하거나 의존성을 설치하지 않고도 분석하고 미리볼 수 있게 만든 Chrome 확장과 격리형 프리뷰 서비스입니다. v0.1.0을 Chrome Web Store에 공개 배포한 뒤 운영·개선을 이어가고 있으며, 저장소의 정확한 commit을 기준으로 실행 가능성을 판정하고 지원되는 프로젝트만 별도 샌드박스에서 빌드해 Side Panel에 전달합니다.",
+      "Peephole은 공개 GitHub 저장소를 로컬에 clone하지 않고 분석하고 미리보는 Chrome 확장과 격리형 프리뷰 서비스입니다. 정적 프리뷰를 운영하며 제한된 프런트엔드·백엔드 조합을 위한 풀스택 경로도 구현했습니다. 풀스택은 제한된 운영 Canary 검증 후 롤백했으며 일반 운영 배포는 아직 완료되지 않았습니다.",
     problem:
       "GitHub 저장소만 보고 실제 화면과 실행 조건을 파악하려면 clone, package 설치, build command 탐색을 반복해야 합니다. 그 과정에서 신뢰할 수 없는 dependency script가 로컬에서 실행될 수 있고, secret이나 backend가 필요한 프로젝트는 시간을 들인 뒤에야 실행 불가를 알게 되는 문제가 있었습니다.",
     solution:
@@ -351,7 +352,7 @@ export const peepholeProjectCard: HighlightCard = {
       "정확한 commit SHA를 빌드하는 비동기 PostgreSQL job queue",
       "non-root gVisor와 자원·디스크·네트워크 제한을 적용한 untrusted build 격리",
       "artifact별 독립 HTTPS origin과 cache key를 통한 안전한 결과 전달",
-      "portable CI 585 tests 및 실제 gVisor regression 15/15 검증",
+      "풀스택 Canary에서 프런트엔드·백엔드 동작과 종료 후 자원 정리를 확인하고 안정 버전으로 롤백",
     ],
     links: [
       { label: "GitHub", href: "https://github.com/The-peephole/peephole" },
@@ -484,7 +485,7 @@ const highlightCardsSource: HighlightCard[] = [
         "AST Analysis",
         "Webview",
       ],
-      period: "2026.02 - 2026.05",
+      period: "2026.02 - 현재",
       overview:
         "TypeScript/JavaScript 코드베이스의 구조, 호출 관계, 데이터 흐름, 프레임워크 의미 정보를 VS Code 안에서 인터랙티브 그래프로 탐색할 수 있도록 만든 코드 시각화 확장입니다.",
       problem:
@@ -494,7 +495,8 @@ const highlightCardsSource: HighlightCard[] = [
       highlights: [
         "AST 기반 코드 엔티티·관계 그래프 생성",
         "노드 선택, 코드 이동, Inspector 기반 탐색 UX",
-        "Trace / Runtime Debug / Export / Scaffold Lab 확장 기능",
+        "Semantic Zoom의 Folder·File·Symbol·Detail 단계와 WebGL 기반 탐색",
+        "Trace / Runtime Debug / Export와 2026.12 안정화 릴리스 v0.3.0",
       ],
       links: [
         { label: "Marketplace", href: "https://marketplace.visualstudio.com/items?itemName=ppsssj.cogic" },
@@ -1226,7 +1228,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
           subtitle: "Visualization & Interaction",
           panels: [
             { label: "Topbar · FiltersBar", note: "Depth · Trace · 필터" },
-            { label: "CanvasPane", note: "ReactFlow 그래프" },
+            { label: "CanvasPane", note: "WebGL 그래프 · React Flow 대체 렌더러" },
             { label: "Inspector", note: "상세 정보 탐색" },
             { label: "Scaffold Lab", note: "구조 생성" },
           ],
@@ -1252,12 +1254,12 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
         },
         {
           title: "React Webview",
-          body: "시각화와 사용자 상호작용만 담당하는 독립된 프론트엔드입니다. App이 메시지·상태·레이아웃을 통합 관리하고, 그래프 렌더링과 상세 탐색을 컴포넌트 단위로 분리했습니다.",
+          body: "Webview가 시각화와 상호작용을 담당합니다. 기본 WebGL 렌더러와 React Flow 대체 렌더러를 제공하며 그래프 탐색과 상세 정보를 연결합니다.",
           table: {
             columns: ["Component", "Role"],
             rows: [
               ["Topbar · FiltersBar", "Depth · Trace · 필터 제어"],
-              ["CanvasPane", "ReactFlow 그래프, 선택 · 탐색 · Export"],
+              ["CanvasPane", "WebGL / React Flow, 선택 · 탐색 · Export"],
               ["Inspector · Scaffold Lab", "상세 정보와 구조 생성"],
             ],
           },
@@ -1278,20 +1280,20 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
     },
     performance: {
       eyebrow: "Performance",
-      title: "실제 편집 시나리오에서 분석 시간을 66.4% 줄였습니다",
+      title: "편집 중 분석 캐시를 측정했습니다",
       stats: [
         {
           label: "Active Edit Analysis",
-          value: "-66.4%",
-          note: "p50 1088.25ms → 366.03ms",
+          value: "-71.1%",
+          note: "중앙값 772.11ms → 223.02ms",
           detail:
-            "84개 Cogic 파일에서 활성 파일 코드가 매 iteration 변경되는 상황을 측정한 대표 편집 성능입니다.",
+            "2026-10-30 Group B 활성 편집 조건에서 SourceFile 캐시 유무를 비교한 analyzer 실행 시간입니다. UI 응답 시간은 아닙니다.",
           tone: "primary",
         },
         {
           label: "Repeated Cache Hit",
           value: "-99.5%",
-          note: "p50 1189.26ms → 6.07ms",
+          note: "동일 요청 반복의 최적 조건",
           detail:
             "동일 요청 반복으로 Full Result Cache가 hit된 Best-case cache hit 결과이며, 일반 편집 성능과 분리해 표시합니다.",
           tone: "best-case",
@@ -1300,7 +1302,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
           label: "Correctness",
           value: "Verified",
           note: "Normalized graph hash unchanged",
-          detail: "nodes 132 · edges 576 · imports 9 · exports 2 · calls 60 · diagnostics 0",
+          detail: "재측정 결과 해시 비교에서 불일치 0건. 독립적인 정답 정확도 검증과는 별도입니다.",
           tone: "verified",
         },
       ],
@@ -1911,9 +1913,9 @@ export const stack = [
   "React",
   "TypeScript",
   "Node.js / Express",
+  "Java / Spring Boot",
   "PostgreSQL",
   "Linux / AWS EC2",
-  "gVisor",
 ];
 
 export const detailDescription =
@@ -1932,7 +1934,7 @@ export const stackTabs: ProfileTableTab[] = [
         focus: "Interface",
         stack: "React",
         level: "Core",
-        note: "Component architecture, state-driven UI, and application interfaces",
+        note: "Cogic Webview와 Peephole 확장의 상태 기반 인터페이스 구현",
       },
       {
         name: "TypeScript",
@@ -1941,16 +1943,7 @@ export const stackTabs: ProfileTableTab[] = [
         focus: "Type Safety",
         stack: "TypeScript",
         level: "Core",
-        note: "Typed contracts, data models, and maintainable application code",
-      },
-      {
-        name: "Java / Spring Boot",
-        role: "GraphMind backend APIs",
-        source: "Backend",
-        focus: "API",
-        stack: "Java, Spring Boot",
-        level: "Applied",
-        note: "GraphMind? ??, Vault, Studio ? ?? API ??",
+        note: "Cogic 정적 분석과 Webview 메시지 계약, Peephole 서비스 구현",
       },
       {
         name: "Node.js / Express",
@@ -1959,7 +1952,16 @@ export const stackTabs: ProfileTableTab[] = [
         focus: "API",
         stack: "Node.js, Express",
         level: "Applied",
-        note: "REST APIs, request validation, authentication, and server integration",
+        note: "PrismDesign의 Express 연동과 Peephole 풀스택 프리뷰 실행 지원",
+      },
+      {
+        name: "Java / Spring Boot",
+        role: "GraphMind backend APIs",
+        source: "Backend",
+        focus: "API",
+        stack: "Java, Spring Boot",
+        level: "Applied",
+        note: "GraphMind의 인증, Vault, Studio 및 기록 API 구현",
       },
       {
         name: "PostgreSQL",
@@ -1968,7 +1970,7 @@ export const stackTabs: ProfileTableTab[] = [
         focus: "Data",
         stack: "PostgreSQL, SQL",
         level: "Applied",
-        note: "Persistent job coordination, database access, and resource lifecycle management",
+        note: "Peephole의 프리뷰 작업 상태와 비동기 큐 관리",
       },
       {
         name: "Linux / AWS EC2",
@@ -1977,16 +1979,7 @@ export const stackTabs: ProfileTableTab[] = [
         focus: "Operations",
         stack: "Linux, AWS EC2, systemd",
         level: "Applied",
-        note: "Production deployment, service management, and runtime operations",
-      },
-      {
-        name: "gVisor",
-        role: "Sandboxed builds for untrusted repository code",
-        source: "Systems",
-        focus: "Isolation",
-        stack: "gVisor, Linux",
-        level: "Applied",
-        note: "Isolated execution, resource boundaries, and runtime cleanup",
+        note: "Peephole 프리뷰 서비스 배포, systemd 관리와 복구 검증",
       },
     ],
   },
@@ -2095,6 +2088,13 @@ export const records: {
     },
   ],
   awards: [
+    {
+      title: "우수상",
+      event: "2026 SCHU AI·SW Festival 연계 학과 우수작품 시상",
+      project: "Cogic",
+      category: "Project",
+      date: "2026.11",
+    },
     {
       title: "최우수 논문상",
       event: "2025 한국데이터사이언스학회",

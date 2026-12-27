@@ -95,7 +95,7 @@ export function RecordsSection() {
                   <span className="records-when">{award.date}</span>
                 </div>
                 <p className="records-award__title">{award.title}</p>
-                <div className="records-award__event">{award.event}</div>
+                <div className="records-award__event">{award.event}{award.project ? ` ? ${award.project}` : null}</div>
               </li>
             ))}
           </ul>
