@@ -108,3 +108,11 @@
 - 근거는 `GraphMind-monorepo` main `fb2e7ea`, README와 소스, Release v0.1.0이다. 기간은 2025.08 - 2026.03으로 고쳤다. AI는 수식을 직접 바꾸지 않고 허용 목록 12개의 분석 동작만 실행하며, 백엔드 저장은 메모리 기반이다. 이 한계를 페이지에 명시했다.
 - 시연 영상 3개는 Release v0.1.0 데모에서 잘라낸 것으로 2026-03 이후 UI와의 일치는 확인하지 못했다. 커밋 작성자 계정(`ppsssjj`/`ppsssj`) 확인, 사용하지 않는 큰 GIF 정리, Case Study PDF 갱신은 사용자 확인이나 후순위다. 검증 기록은 `docs/review/graphmind-renewal/verification.md`.
 - 다음은 InfiniteDesk. InfiniteDesk 및 다른 프로젝트, main 병합, 운영 배포는 하지 않았다.
+
+## Claude 인수인계 — InfiniteDesk 상세 개편 (2026-12-28)
+
+- GraphMind Problem 문구를 수정했다(커밋 `8c75cea`). 작성자 계정(`ppsssjj`/`ppsssj`) 동일인 여부는 사용자 확인 사항으로 남아 있다. 미사용 GIF 정리, Case Study PDF와 최신 시연 영상 교체는 최종 최적화 단계로 보류한다.
+- InfiniteDesk가 개편 레이아웃을 사용한다(`isRenewal`). 콘텐츠는 `projectCaseStudies.infinitedesk.renewal`, `InfiniteDeskEngineering.tsx`(Architecture & Runtime / OS Integration / Reliability & Distribution), `InfiniteDeskArchitectureDiagram.tsx`, `InfiniteDeskExperience.tsx`에 있다.
+- 근거는 `InfiniteDesk` main `f4de01a`, 릴리스 v0.1.0 ~ v0.3.0, 직접 재실행한 typecheck와 Vitest 81개다. 기존 포트폴리오의 Windows 10 호환 문구는 삭제했고, 가상 디스플레이 입력은 "두 번째 물리 모니터로 대신한 시험" 범위의 개발자용 실험으로 정정했다.
+- 확인 필요: 미디어(2026-08 공개 MP4와 스크린샷)가 v0.2.0 이후 UI와 일치하는지, 클린 PC 설치 검증 기록, Quick Launch·Mirror Control 시연 자료. 검증 기록은 `docs/review/infinitedesk-renewal/verification.md`.
+- 남은 프로젝트: 기타 프로젝트(PrismDesign, Traffic Noise, Git Reflow, Git Effects)와 메인 페이지 잔여 작업. 기타 프로젝트 수정, main 병합, 운영 배포는 하지 않았다.

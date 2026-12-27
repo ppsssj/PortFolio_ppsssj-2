@@ -1,5 +1,7 @@
 import { CogicEngineering } from "./CogicEngineering";
 import { GraphMindEngineering } from "./GraphMindEngineering";
+import { InfiniteDeskEngineering } from "./InfiniteDeskEngineering";
+import { InfiniteDeskExperience } from "./InfiniteDeskExperience";
 import { GraphMindExperience } from "./GraphMindExperience";
 import { PeepholeEngineering } from "./PeepholeEngineering";
 import { PeepholeExperience } from "./PeepholeExperience";
@@ -93,7 +95,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
   const slug = getProjectSlug(card);
   const caseStudy = projectCaseStudies[slug];
   // 개편된 프로젝트는 같은 레이아웃(Hero 스택, 밝은 본문, 플로팅 내비게이션)을 사용한다.
-  const isRenewal = slug === "cogic" || slug === "peephole" || slug === "graphmind";
+  const isRenewal = slug === "cogic" || slug === "peephole" || slug === "graphmind" || slug === "infinitedesk";
   const renewal = caseStudy?.renewal;
   const caseStudyPdf = card.caseStudyPdf;
   const galleryImages = useMemo(() => card.detailImages ?? [card.image], [card.detailImages, card.image]);
@@ -595,6 +597,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
         {slug === "cogic" ? <CogicEngineering diagram={caseStudy.architecture?.diagram} /> : null}
         {slug === "peephole" ? <PeepholeEngineering /> : null}
         {slug === "graphmind" ? <GraphMindEngineering /> : null}
+        {slug === "infinitedesk" ? <InfiniteDeskEngineering /> : null}
 
         {caseStudy.architecture && !isRenewal ? (
           <section className="project-case-section" id="architecture">
@@ -814,6 +817,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
         ) : null}
         {slug === "peephole" ? <PeepholeExperience /> : null}
         {slug === "graphmind" ? <GraphMindExperience /> : null}
+        {slug === "infinitedesk" ? <InfiniteDeskExperience /> : null}
         {caseStudy.uxFlow && !isRenewal ? (
           <section className="project-case-section" id="uxflow">
             <div className="inner">

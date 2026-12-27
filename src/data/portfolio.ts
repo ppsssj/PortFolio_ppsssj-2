@@ -383,11 +383,9 @@ export const infiniteDeskProjectCard: HighlightCard = {
     "실행 중인 Windows 앱 창을 하나의 작업 공간에서 미리보고, 캔버스에서 배치한 뒤 실제 데스크톱 레이아웃으로 다시 적용하는 데스크톱 컨트롤러입니다.",
   image: "/assets/InfiniteDesk/infinitedesk_demo.gif",
   detailImages: [
-    "/assets/InfiniteDesk/infinitedesk_demo.gif",
     "/assets/InfiniteDesk/workspace-screenshot1.png",
     "/assets/InfiniteDesk/workspace-screenshot2.png",
     "/assets/InfiniteDesk/workspace-screenshot-dark.png",
-    "/assets/InfiniteDesk/logo-concept.png",
   ],
   caseStudyPdf: {
     href: "/data/docs/Infinitedesk/infinitedesk-case-study.pdf",
@@ -395,29 +393,34 @@ export const infiniteDeskProjectCard: HighlightCard = {
   },
   href: "#highlights",
   detail: {
-    role: "Electron 애플리케이션 구조, React/TypeScript UI, IPC 보안 경계, Win32/DWM 연동, 테스트·배포",
-    stack: ["Electron", "React", "TypeScript", "Vite", "Win32 API", "DWM Preview", "PowerShell Host", "Vitest"],
+    role: "Electron 앱 구조 · React/TypeScript 캔버스 UI · Win32/DWM 네이티브 호스트 연동 · 설치 파일 배포",
+    stack: [
+      "Electron",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Win32 API",
+      "DWM Thumbnail",
+      "PowerShell Host",
+      "Vitest",
+      "electron-builder",
+    ],
     period: "2026.06 - 2026.08",
     overview:
-      "InfiniteDesk는 실제 실행 중인 Windows 앱 창을 시각적인 작업 공간에서 정리하는 데스크톱 앱입니다. Electron 인터페이스와 로컬 Win32, DWM Preview 호스트를 연결해 창 스캔, 미리보기, 그룹 이동, 저장, 복원 흐름을 하나의 제품 경험으로 묶었습니다.",
+      "InfiniteDesk는 실행 중인 Windows 앱 창을 하나의 캔버스에서 확인하고 배치한 뒤, 그 배치를 실제 데스크톱 창에 다시 적용하는 데스크톱 레이아웃 컨트롤러입니다.",
     problem:
-      "여러 앱을 동시에 쓰는 작업 환경에서는 같은 창 배치를 매번 다시 맞추는 일이 반복됩니다. 기존 창 관리 도구는 스냅이나 타일링에 집중하는 경우가 많아, 현재 열린 창을 한눈에 확인하고 개인 배치를 저장한 뒤 실제 데스크톱에 다시 적용하는 시각적 작업 흐름이 부족했습니다.",
+      "여러 앱을 동시에 열어 두고 작업하면 창의 위치와 크기를 매번 다시 맞춰야 합니다. 현재 열린 창을 한눈에 보고 원하는 배치를 저장해 다시 불러오려면 다른 프로그램의 창을 읽고, 보여 주고, 움직일 수 있어야 하는데 웹 앱은 이를 할 수 없습니다.",
     solution:
-      "시각적인 컨트롤러와 네이티브 창 제어 계층을 분리했습니다. Renderer는 캔버스 편집, 선택, Workspace 상태, Dock 검색을 담당하고, Main Process는 PowerShell Host를 통해 창 목록 조회, 입력 전달, 창 이동, DWM 미리보기를 처리합니다. 그래서 정적인 목업이 아니라 실제 데스크톱을 조작하는 제품형 도구로 동작합니다.",
+      "열린 창을 스캔해 DWM 미리보기로 캔버스에 올리고, 캔버스에서 만든 배치를 Workspace로 저장하거나 실제 창의 위치와 크기에 적용합니다. 그래서 웹이 아닌 Windows 데스크톱 앱으로 만들어 창 조회, 이동, 실시간 미리보기, 입력 전달을 OS API로 직접 처리합니다.",
     highlights: [
-      "0.3.0 Windows 설치 파일을 GitHub Release로 배포",
-      "실행 중인 Windows 앱 창을 DWM 기반 실시간 미리보기로 표시",
-      "반복되는 데스크톱 배치를 위한 Workspace 저장 및 복원 흐름",
-      "실제 창 조작을 위한 Mirror Control과 Native Overlay 모드",
-      "캔버스 우클릭 실행과 드래그·리사이즈·스냅이 가능한 Quick Launch 미리보기 패널",
-      "핵심 캔버스와 저장 로직에 대한 CI, TypeScript typecheck, Vitest 검증",
+      "실행 중인 창(최소화 포함)을 스캔해 DWM 실시간 미리보기로 표시",
+      "캔버스에서 배치한 레이아웃을 Workspace로 저장하고 실제 창에 적용",
+      "미리보기 영역의 클릭·드래그·스크롤을 원본 창에 전달하는 Mirror Control",
+      "Windows 설치 파일을 GitHub Release로 배포(v0.1.0 ~ v0.3.0)",
     ],
     links: [
       { label: "GitHub", href: "https://github.com/ppsssj/InfiniteDesk" },
-      {
-        label: "Release",
-        href: "https://github.com/ppsssj/InfiniteDesk/releases",
-      },
+      { label: "Release v0.3.0", href: "https://github.com/ppsssj/InfiniteDesk/releases/tag/v0.3.0" },
     ],
   },
 };
@@ -779,144 +782,51 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
     },
   },
   infinitedesk: {
+    renewal: {
+      problemDescription: "여러 창을 오가며 작업할 때 반복되는 배치 작업을, 실제 데스크톱 창을 직접 다루는 도구로 풀고자 했습니다.",
+      role: "Electron 앱 구조 · 캔버스 UI · Win32/DWM 네이티브 호스트 연동 · 설치 파일 배포 (개인 프로젝트)",
+      keyResults: [
+        { value: "v0.3.0", label: "Windows 설치 파일 GitHub Release · v0.1.0 ~ v0.3.0 (2026.08)" },
+        { value: "Win32 · DWM", label: "실행 중인 창의 실시간 미리보기와 실제 창 이동·입력 전달" },
+        { value: "81 tests", label: "순수 로직 Vitest 8개 파일 · typecheck와 함께 Windows에서 재실행해 통과 확인" },
+      ],
+      resultsNote: "테스트는 캔버스·레이아웃·저장 로직 같은 순수 함수가 대상이며 Win32/DWM 동작과 설치 파일은 포함하지 않습니다. 설치 파일에는 코드 서명이 없습니다.",
+      solutionPoints: [
+        { title: "실행 중인 창을 한 캔버스에서", body: "열려 있는 창(최소화 포함)을 스캔해 실시간 미리보기 카드로 보여 줍니다." },
+        { title: "배치를 실제 데스크톱에 적용", body: "카드를 옮겨 만든 배치를 Workspace로 저장하고, Apply Layout으로 실제 창의 위치와 크기에 반영합니다." },
+        { title: "미리보기에서 바로 조작", body: "Mirror Control로 미리보기 영역의 클릭·드래그·스크롤을 원본 창에 전달하고, Dock과 Quick Launch로 앱을 실행하고 고정합니다." },
+      ],
+      resources: [
+        { label: "프로젝트 README", href: "https://github.com/ppsssj/InfiniteDesk/blob/f4de01af30a2f720c7085c1f1131e59c71254d92/README.md" },
+        { label: "v0.3.0 릴리스 노트", href: "https://github.com/ppsssj/InfiniteDesk/blob/f4de01af30a2f720c7085c1f1131e59c71254d92/RELEASE_NOTES_0.3.0.md" },
+        { label: "보안 정책", href: "https://github.com/ppsssj/InfiniteDesk/blob/f4de01af30a2f720c7085c1f1131e59c71254d92/SECURITY.md" },
+        { label: "개인정보 처리", href: "https://github.com/ppsssj/InfiniteDesk/blob/f4de01af30a2f720c7085c1f1131e59c71254d92/PRIVACY.md" },
+      ],
+    },
     metrics: [
-      { label: "Release", value: "0.3.0", note: "GitHub Releases를 통해 Windows 설치 파일 배포" },
-      { label: "Tests", value: "81", note: "캔버스, 레이아웃 헬퍼, 저장 로직 중심 Vitest 검증" },
-      { label: "Platform", value: "Windows", note: "Electron 컨트롤러와 로컬 Win32, DWM Preview 호스트" },
+      { label: "Release", value: "0.3.0", note: "GitHub Releases Windows 설치 파일" },
+      { label: "Tests", value: "81", note: "순수 로직 Vitest" },
+      { label: "Platform", value: "Windows", note: "Electron과 Win32, DWM 호스트" },
     ],
-    outcome: [
-      "브라우저 프로토타입이 아니라 설치 가능한 Windows 데스크톱 앱 형태로 배포했습니다.",
-      "시각적인 캔버스 조작 흐름을 실제 운영체제 창 제어와 연결했습니다.",
-      "개인정보, 보안, 릴리즈 노트, CI, 테스트 스크립트를 갖춰 제품형 프로젝트로 보이도록 정리했습니다.",
-    ],
-    approach: [
-      {
-        title: "Desktop Controller",
-        body: "UI를 실제 창을 조작하기 위한 컨트롤 표면으로 설계했습니다. 사용자는 현재 데스크톱을 스캔하고, 미리보기를 배치하고, Workspace로 저장한 뒤 Windows 창에 다시 적용할 수 있습니다.",
-        points: ["Windows 창 스캔", "캔버스 배치", "Workspace 저장/복원", "레이아웃 적용"],
-      },
-      {
-        title: "Native Boundary",
-        body: "Electron은 제품 셸과 typed IPC 계층을 담당하고, 로컬 PowerShell Host는 창 목록 조회, 이동, 임베딩, DWM 미리보기 동기화를 맡습니다.",
-        points: ["신뢰 가능한 IPC sender 검증", "PowerShell host 프로세스 경계", "Win32 창 명령", "DWM 썸네일 미리보기"],
-      },
-      {
-        title: "Dock & Quick Launch",
-        body: "DWM 미리보기 기반 Workspace 흐름 위에, 로컬 앱을 바로 검색·고정·실행할 수 있는 Dock과 자주 쓰는 실행 창을 화면 옆에 임시 고정하는 Quick Launch preview 패널을 추가했습니다.",
-        points: ["Dock 앱 검색/고정/실행", "캔버스 우클릭 위치 실행", "Quick Launch 드래그·리사이즈·사이드 스냅", "최소화된 창까지 포함한 창 탐지"],
-      },
-      {
-        title: "Virtual Display R&D",
-        body: "DWM 미리보기의 한계(실제 창을 옮기지 않고는 원본 화면 크기·포커스를 그대로 제어할 수 없음)를 넘어서기 위해 IddCx 기반 가상 디스플레이 드라이버를 실험 중입니다. Windows 11 환경에서 실제 앱 창을 가상 모니터에 렌더링한 뒤, InfiniteDesk의 축소 미리보기로 클릭·드래그·스크롤과 키보드 입력을 원본 창에 그대로 전달하는 경로까지 직접 검증했습니다. 아직 프로덕션 서명 드라이버가 아니라 패키징된 앱과는 분리된 프로토타입 단계이며, Windows 10 환경 호환은 계속 진행 중입니다.",
-        points: ["Windows 11에서 클릭/드래그/스크롤 입력 전달 검증", "키보드 입력 전달 검증", "테스트 서명 기반 UMDF/IddCx 드라이버 프로토타입", "패키징된 앱과 분리된 실험 단계"],
-      },
-    ],
-    learnings: [
-      "설치가 필요한 데스크톱 제품은 웹 데모보다 더 빠르게 신뢰 장치를 보여줘야 합니다.",
-      "네이티브 제어 코드는 엄격한 IPC 경계와 사용자에게 이해되는 개인정보 설명이 필요합니다.",
-      "Windows 전용 설치 파일을 직접 실행하지 않는 평가자도 많기 때문에 강한 데모 GIF가 중요합니다.",
-    ],
-    nextSteps: [
-      "Virtual Display 프로토타입의 모니터 생성·제거·복구를 여러 Windows 버전에서 안정적으로 재현합니다.",
-      "검증된 입력 전달 경로를 Electron 앱과 통합하고, 배포 가능한 드라이버 서명 전략을 정리합니다.",
-      "Electron 업데이트로 현재 high severity audit 항목을 정리합니다.",
-    ],
-    architecture: {
-      eyebrow: "System Design",
-      title: "Electron은 작업 공간 UI를 조율하고, 로컬 native host는 실제 Windows 창을 제어합니다.",
-      gridDiagram: {
-        topRow: [
-          { title: "React Renderer", subtitle: "Canvas, Workspace List, Dock, Overlay UI" },
-          { title: "Electron Main", subtitle: "Trusted IPC, Storage, App Lifecycle" },
-          { title: "Preload API", subtitle: "contextBridge 기반 typed bridge" },
-        ],
-        bottomRow: [
-          { title: "Window Host", subtitle: "PowerShell + Win32 commands", note: "Scan, focus, move, restore, embed" },
-          { title: "DWM Preview Host", subtitle: "Native preview sync", note: "실시간 창 썸네일과 입력 전달" },
-          { title: "Local Storage", subtitle: "Recoverable JSON", note: "Templates, Saved Workspaces" },
-        ],
-      },
-      items: [
-        {
-          title: "Renderer Layer",
-          body: "Renderer는 직접 조작 경험에 집중합니다. 캔버스 이동/확대, 창 카드 geometry, 그룹 선택, Dock 검색, 상태 피드백을 담당합니다.",
-          points: ["Canvas transform hooks", "Window geometry helpers", "Dock app search", "Overlay state"],
-        },
-        {
-          title: "Main Process Boundary",
-          body: "Main Process는 native host를 호출하기 전에 IPC sender를 검증합니다. 권한이 큰 데스크톱 조작을 Renderer에서 직접 실행하지 않도록 경계를 분리했습니다.",
-          points: ["contextIsolation", "sandbox", "nodeIntegration disabled", "trusted sender validation"],
-        },
-        {
-          title: "Native Hosts",
-          body: "PowerShell host script는 Win32와 DWM 작업을 제품 UI와 분리하고, 좁은 command protocol을 통해 필요한 명령만 처리합니다.",
-          points: ["Window enumeration", "MoveWindow and SetWindowPos", "DWM thumbnails", "Pointer relay"],
-        },
-      ],
-    },
-    process: {
-      eyebrow: "Core Flow",
-      title: "시각적인 작업 공간이 실제 데스크톱 레이아웃으로 바뀌는 흐름입니다.",
-      flows: [
-        {
-          title: "1. Scan and preview",
-          steps: ["Windows 창 스캔", "컨트롤러 창 제외", "창 카드 생성", "DWM Preview 동기화"],
-          caption: "현재 열린 창을 읽어 시각적인 작업 공간으로 바꾸고, 화면 캡처를 외부에 저장하지 않습니다.",
-        },
-        {
-          title: "2. Arrange and save",
-          steps: ["카드 드래그", "그룹 선택", "영역 생성", "Workspace 저장"],
-          caption: "캔버스 상태를 재사용 가능한 Workspace 데이터로 저장해 반복되는 작업 배치를 다시 불러올 수 있게 했습니다.",
-        },
-        {
-          title: "3. Apply to desktop",
-          steps: ["복원 가능한 창 검증", "Restore command 전달", "실제 창 이동", "결과 표시"],
-          caption: "저장된 레이아웃을 native control host를 통해 실제 Windows 창의 위치와 크기로 다시 변환합니다.",
-        },
-      ],
-    },
-    uxFlow: {
-      eyebrow: "Product Detail",
-      title: "중요한 조작은 먼저 시각적으로 확인하고, 그 다음 실제 창에 반영합니다.",
-      items: [
-        {
-          tag: "Preview",
-          title: "실행 중인 창 확인",
-          body: "레이아웃을 적용하기 전에 현재 데스크톱 상황을 작업 공간에서 먼저 확인할 수 있습니다.",
-        },
-        {
-          tag: "Control",
-          title: "캔버스에서 먼저 편집",
-          body: "실제 창을 바로 움직이지 않고, 캔버스에서 배치를 만든 뒤 준비됐을 때 적용합니다.",
-        },
-        {
-          tag: "Repeat",
-          title: "반복 배치 저장",
-          body: "여러 앱을 함께 쓰는 반복 작업 환경을 하나의 복원 가능한 Workspace로 저장합니다.",
-        },
-      ],
-    },
+    outcome: [],
+    approach: [],
+    learnings: [],
+    nextSteps: [],
     finale: {
       flow: {
-        eyebrow: "Application Flow",
-        title: "현재 데스크톱 상태를 저장하고 복원 가능한 Workspace로 만드는 과정입니다.",
+        eyebrow: "Workflow",
+        title: "스캔에서 적용까지",
         steps: [
-          { label: "Scan", detail: "보이고 복원 가능한 Windows 앱 창을 수집합니다." },
-          { label: "Preview", detail: "InfiniteDesk 작업 공간 안에 DWM 실시간 미리보기를 렌더링합니다." },
-          { label: "Arrange", detail: "캔버스에서 창 카드를 이동, 그룹화, 크기 조정합니다." },
-          { label: "Save", detail: "완성된 배치를 이름 있는 Workspace로 저장합니다." },
-          { label: "Apply", detail: "Workspace 배치에 맞춰 실제 Windows 창을 이동합니다." },
+          { label: "Scan", detail: "실행 중인 창을 스캔합니다." },
+          { label: "Preview", detail: "DWM 미리보기로 표시합니다." },
+          { label: "Arrange", detail: "캔버스에서 배치합니다." },
+          { label: "Apply", detail: "실제 창에 적용합니다." },
         ],
       },
       decisions: {
         eyebrow: "Build Decisions",
-        title: "단순한 UI 목업이 아니라 데스크톱 제품처럼 보이도록 구성했습니다.",
-        points: [
-          "Windows 전용 흐름을 설치 없이 이해할 수 있도록 메인 자산을 GIF로 배치했습니다.",
-          "로컬 데스크톱 정보를 다루기 때문에 개인정보와 보안 문서를 함께 정리했습니다.",
-          "Renderer가 데스크톱 제어를 직접 실행하지 않도록 native layer를 Electron IPC 뒤로 분리했습니다.",
-          "Peephole과 같은 2열 프로젝트 그리드에 배치해 다른 작업과 동일한 기준으로 비교할 수 있게 했습니다.",
-        ],
+        title: "OS 제어는 네이티브 호스트에 맡겼습니다.",
+        points: ["렌더러와 OS 제어 분리", "상주 호스트와 JSON 프로토콜", "공개·테스트 드라이버 패키지 분리"],
       },
     },
   },
