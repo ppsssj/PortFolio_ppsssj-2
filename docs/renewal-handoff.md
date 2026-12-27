@@ -125,3 +125,40 @@
 - 메인 페이지는 구조와 항목을 다시 구현하지 않고 모바일 Stack 표, Stack Note의 부정확한 서술, Git Reflow 카드 이미지만 고쳤다. 점검 기록은 `docs/review/main-final/verification.md`.
 - 사용자 확인 필요: 수상 공식 명칭(BLEP 정식 명칭, 한국데이터사이언스학회 수상명, SCHU 우수상 발급기관·상장), Records 경력·자격 정보의 최신성, 대회·논문 외 팀 프로젝트(PrismDesign) 팀원 표기 동의, GraphMind 작성자 계정 동일인 여부.
 - 보류: Case Study PDF 교체(8개 프로젝트 모두 이전 내용 가능), 신규 영상 촬영, 미사용 미디어(대용량 GIF 등) 정리, 상세 페이지 컴포넌트에 남은 구 레이아웃 코드(`!isRenewal` 분기) 제거. main 병합과 운영 배포는 하지 않았다.
+
+## Claude 인수인계 — 최종 점검과 배포 준비 (2026-12-28)
+
+상세 근거와 측정값은 `docs/review/final-qa/verification.md`, 미사용 자산 후보는 `docs/review/unused-assets-candidates.md`에 있다. **main 병합과 운영 배포는 하지 않았고, 사용자 최종 승인 전에는 하지 않는다.**
+
+### 현재 상태
+
+- 브랜치 `feat/portfolio-renewal`, 작업 트리 깨끗함(이 문서 커밋 이후). `origin/main`(6329396)과 충돌 없음, 브랜치가 29개 커밋 앞서며 fast-forward 병합이 가능하다.
+- 주요 4개와 기타 4개 상세 페이지, 메인 페이지의 개편이 완료되었다. 이번 라운드: Records 가독성, Git Effects 문구, 카드 역할 문구 통일, 카드 썸네일 GIF → MP4 교체(메인 초기 전송 16.3 MB → 1.5 MB, 프로덕션 빌드 측정), 로고·아바타 축소, 플로팅 메뉴 라벨 잘림 수정.
+- 검증: 프로덕션 빌드에서 9개 페이지 × 1920/1440/390px 가로 넘침·콘솔 오류·깨진 미디어 0건, PDF 9개 다운로드 정상, 타입 검사와 빌드 통과.
+
+### 배포 전 반드시 확인할 것
+
+1. 사용자의 최종 검토와 승인. 특히 Records 변경(글자 크기·폭)과 Git Effects 문구.
+2. **`api/marketplace-stats.js`의 변경은 로컬에서 실제 실행해 검증하지 못했다.** 로컬 Vite는 운영 API로 프록시한다. 검토용 배포(preview deployment)가 가능해지면 응답 시간, 부분 실패, 캐시 헤더를 실제로 확인한다. 현재는 운영의 이전 함수 응답으로만 확인했다.
+3. 수상·자격·경력 정보의 사실 확인(아래 "최종 확인 목록"). 틀린 정보가 공개되지 않도록 배포 전에 확인한다.
+4. 이전 문서(`docs/renewal-verification.md`)에 기록된 `npm audit` 취약점 4건(critical 1, high 3, `vite` 포함)의 영향 검토. 업데이트하지 않았다.
+5. 실제 기기(iOS Safari, Android Chrome)와 Firefox에서의 확인. 이번 검증은 Edge(Chromium) 에뮬레이션뿐이다.
+6. 병합 직전에 `origin/main`을 다시 fetch해 충돌 여부를 재확인한다.
+
+### 배포 이후에 처리해도 되는 것
+
+- Case Study PDF 교체(불일치 목록은 `final-qa/verification.md` 5항). Cogic만 교체되어 있다.
+- 신규 시연 영상 촬영, 풀스택 시연 자료(Peephole), 0.3.0 시점 Cogic 영상.
+- 미사용 자산 정리(24개, 약 44.7 MB, `public/`은 `dist/`에 그대로 복사됨). 삭제는 사용자 확인 후.
+- 상세 페이지 컴포넌트에 남은 구 레이아웃 분기(`!isRenewal`) 코드 제거, 사용하지 않는 구 데이터 필드 정리.
+- lint/test 체계 도입, Lighthouse·React Profiler 측정, 실제 기기 프레임률 측정.
+- 상세 페이지 코드 분할(`lazy`)은 이득이 작아 보류했다.
+
+### 최종 확인 목록 (임의로 확정하지 않은 항목)
+
+- 수상: BLEP 정식 명칭, "최우수 논문상"의 정확한 수상명과 시상 주체, "우수상"(2026 SCHU AI·SW Festival 연계 학과 우수작품 시상)의 발급기관·상장 이미지.
+- Records: 정보처리기사 취득 시점(2026.09), 이노베이션(주) 인턴 기간(2026.04–2026.08), AICS 연구생 등 경력 정보의 최신성(사용자 제공 데이터를 그대로 사용).
+- 작성자 계정: GraphMind 모노레포의 `ppsssjj`(25)와 `ppsssj`(3)가 동일인인지, Spring Boot API 구현 범위.
+- PrismDesign 팀원 역할 표기 동의, Traffic Noise 대회의 팀 구성과 개인 역할.
+- 운영 상태: Peephole의 Chrome Web Store 현재 공개 버전과 운영 서버 상태(2026-10-18 기록 기준), Git Reflow 확장의 스토어 게시 여부.
+- 미디어 일치: 모든 미디어가 각 저장소 README·릴리스 시점 자료이며 최신 UI와의 일치는 미확인(Cogic 0.3.0, GraphMind 2026-03 이후, InfiniteDesk v0.2.0 이후 등).
