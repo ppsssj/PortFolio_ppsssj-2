@@ -121,7 +121,7 @@ function buildMonths(days: ContributionDay[]) {
   return monthLabels;
 }
 
-export function GitHubActivity() {
+export function GitHubActivity({ onTotalChange }: { onTotalChange: (total: number | null, status: "loading" | "ready" | "error") => void }) {
   const [activity, setActivity] = useState<ActivityState>({
     avatarUrl: "",
     days: [],
@@ -129,6 +129,10 @@ export function GitHubActivity() {
     status: "loading",
   });
   const [hoveredCell, setHoveredCell] = useState<HoveredCell | null>(null);
+
+  useEffect(() => {
+    onTotalChange(activity.total, activity.status);
+  }, [activity.total, activity.status, onTotalChange]);
 
   useEffect(() => {
     let isMounted = true;
@@ -235,18 +239,6 @@ export function GitHubActivity() {
           </div>
         </div>
       </div> : null}
-
-      <div className="github-activity__count" aria-live="polite">
-        <div>
-          <span>Total contributions</span>
-          <strong>{activity.total === null ? "—" : new Intl.NumberFormat("en-US").format(activity.total)}</strong>
-        </div>
-        <p>
-          {activity.status === "error"
-            ? "Contribution count unavailable"
-            : "All time · GitHub contribution activity"}
-        </p>
-      </div>
 
       <a className="github-activity__summary" href={`https://github.com/${githubUsername}`} target="_blank" rel="noreferrer" aria-label={`Open @${githubUsername} on GitHub`}>
         <span className="github-activity__profile" aria-hidden="true">
