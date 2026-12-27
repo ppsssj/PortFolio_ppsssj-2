@@ -489,18 +489,19 @@ const highlightCardsSource: HighlightCard[] = [
       overview:
         "TypeScript/JavaScript 코드베이스의 구조, 호출 관계, 데이터 흐름, 프레임워크 의미 정보를 VS Code 안에서 인터랙티브 그래프로 탐색할 수 있도록 만든 코드 시각화 확장입니다.",
       problem:
-        "코드 흐름은 파일, 함수, 타입, 호출 관계, 프레임워크 패턴에 흩어져 있어 텍스트 기반 탐색만으로는 전체 구조와 영향 범위를 빠르게 파악하기 어렵습니다. 특히 VS Code 안에서 작업을 이어가는 개발자는 문맥을 잃지 않고 현재 파일 주변의 호출 관계와 참조 범위를 즉시 확인할 수 있는 시각적 탐색 흐름이 필요했습니다.",
+        "호출과 참조 관계가 여러 파일에 흩어져 있어 텍스트 검색만으로 코드의 구조와 영향 범위를 파악하기 어려웠습니다.",
       solution:
-        "활성 파일과 주변 워크스페이스를 분석해 file, function, class, type 등의 코드 엔티티와 calls, references, dataflow 관계를 그래프로 구성했습니다. 노드 선택, 더블클릭 코드 이동, Inspector, Trace, Runtime Debug를 연결해 그래프에서 발견한 맥락이 곧바로 코드 탐색과 디버깅 흐름으로 이어지도록 설계했습니다.",
+        "활성 파일과 선택한 Depth 범위를 분석해 호출·참조·데이터 흐름을 그래프로 구성했습니다. Inspector와 원본 코드 이동을 연결하고 정적 경로와 디버거 실행 샘플을 함께 살펴볼 수 있도록 했습니다.",
       highlights: [
         "AST 기반 코드 엔티티·관계 그래프 생성",
         "노드 선택, 코드 이동, Inspector 기반 탐색 UX",
         "Semantic Zoom의 Folder·File·Symbol·Detail 단계와 WebGL 기반 탐색",
-        "Trace / Runtime Debug / Export와 2026.12 안정화 릴리스 v0.3.0",
+        "Graph Debugger / Architecture Health / Export와 2026.12 안정화 릴리스 v0.3.0",
       ],
       links: [
         { label: "Marketplace", href: "https://marketplace.visualstudio.com/items?itemName=ppsssj.cogic" },
         { label: "GitHub", href: "https://github.com/ppsssj/Cogic" },
+        { label: "Live Site", href: "https://cogic-web.vercel.app/" },
       ],
     },
   },
@@ -1191,8 +1192,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
         title: "목적에 맞는 방식으로 코드를 살펴볼 수 있게 했습니다",
         points: [
           "Inspector에서는 선택한 함수나 클래스의 정보와 주변 연결 관계를 확인할 수 있습니다.",
-          "Trace Mode에서는 특정 코드가 어디에서 시작해 어디로 이어지는지 따라갈 수 있습니다.",
-          "Runtime Debug에서는 코드 구조뿐 아니라 실행 중에 값이 어떻게 변하는지도 확인할 수 있습니다.",
+          "Graph Debugger의 Static에서는 선택한 심볼의 도달 관계와 대표 경로를 살펴볼 수 있습니다.",
+          "Runtime에서는 VS Code 디버거 중단 지점의 스택과 변수를 표본으로 확인합니다. 전체 실행 추적은 아닙니다.",
           "기능을 목적별 모드로 나눠 한 화면에 너무 많은 정보가 나타나지 않도록 했습니다.",
         ],
       },
@@ -1227,10 +1228,10 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
           title: "React Webview",
           subtitle: "Visualization & Interaction",
           panels: [
-            { label: "Topbar · FiltersBar", note: "Depth · Trace · 필터" },
+            { label: "Topbar · FiltersBar", note: "Depth · View · 필터" },
             { label: "CanvasPane", note: "WebGL 그래프 · React Flow 대체 렌더러" },
             { label: "Inspector", note: "상세 정보 탐색" },
-            { label: "Scaffold Lab", note: "구조 생성" },
+            { label: "Graph Debugger", note: "Static · Runtime · Compare" },
           ],
         },
         protocol: {
@@ -1258,9 +1259,9 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
           table: {
             columns: ["Component", "Role"],
             rows: [
-              ["Topbar · FiltersBar", "Depth · Trace · 필터 제어"],
+              ["Topbar · FiltersBar", "Depth · View · 필터 제어"],
               ["CanvasPane", "WebGL / React Flow, 선택 · 탐색 · Export"],
-              ["Inspector · Scaffold Lab", "상세 정보와 구조 생성"],
+              ["Inspector · Graph Debugger", "관계 정보와 정적·실행 샘플 탐색"],
             ],
           },
         },
@@ -1299,8 +1300,8 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
           tone: "best-case",
         },
         {
-          label: "Correctness",
-          value: "Verified",
+          label: "Cache Consistency",
+          value: "일치",
           note: "Normalized graph hash unchanged",
           detail: "재측정 결과 해시 비교에서 불일치 0건. 독립적인 정답 정확도 검증과는 별도입니다.",
           tone: "verified",
@@ -1320,7 +1321,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
           badge: "Layer 2",
           title: "TypeScript SourceFile Cache",
           detail:
-            "활성 파일이 변경되어 full-result cache를 사용할 수 없더라도, 변경되지 않은 dependency file의 parsed SourceFile을 최대 800개까지 재사용해 반복 파싱 비용을 줄입니다.",
+            "활성 파일이 변경되어 full-result cache를 사용할 수 없더라도, 변경되지 않은 dependency file의 parsed SourceFile을 재사용합니다. 실험에 사용한 분석기 버전의 기본 용량은 800개였습니다.",
           tags: ["mtimeMs", "size", "ScriptKind", "languageVersion"],
         },
         {
@@ -1356,15 +1357,15 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
         },
         {
           tag: "UNDERSTAND",
-          title: "Trace와 Runtime Debug로 실행 문맥 확인",
-          body: "Trace Mode는 그래프 생성 순서를 단계별로 재생하고, Runtime Debug는 중단된 Stack Frame을 노드와 연결합니다.",
-          points: ["정적 구조와 실제 실행 위치를 같은 그래프 문맥에서 확인"],
+          title: "Graph Debugger로 실행 문맥 확인",
+          body: "Static은 그래프의 가능한 호출 경로를 제시하고 Runtime은 디버거 중단 지점의 스택 프레임을 그래프와 연결합니다.",
+          points: ["Runtime은 실행 중단 지점의 표본이며 전체 실행 추적이 아닙니다."],
         },
         {
           tag: "REUSE",
-          title: "분석 결과 내보내기와 구조 생성",
-          body: "그래프와 상태를 JSON으로 저장하고, 시각 결과를 JPG·SVG로 내보내며 Scaffold Lab에서 코드 구조를 생성합니다.",
-          points: ["JSON — graph + state snapshot", "JPG·SVG — 시각 결과", "Scaffold Lab — patch preview"],
+          title: "분석 결과 공유",
+          body: "그래프 데이터를 JSON으로 저장하고 JPG·SVG 이미지 또는 독립 실행형 HTML 보고서로 공유합니다.",
+          points: ["JSON — graph data", "JPG·SVG — 시각 결과", "HTML — 분석 보고서"],
         },
       ],
     },

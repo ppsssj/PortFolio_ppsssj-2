@@ -190,7 +190,7 @@ export function ProjectScreenFlowCamera({ card, images }: ProjectScreenFlowCamer
       style={{ "--screen-flow-section-height": `${sectionHeight}px` } as CSSProperties}
     >
       <div className="project-screen-flow-camera__heading">
-        <p>Screen Flow</p>
+        <p>{card.title === "Cogic" ? "Earlier project screens" : "Screen Flow"}</p>
         <h2>Selected project screens.</h2>
       </div>
       <div className="project-screen-flow-camera__sticky">

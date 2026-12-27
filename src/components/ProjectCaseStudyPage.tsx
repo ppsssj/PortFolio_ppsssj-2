@@ -106,15 +106,17 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
   const caseNavigationItems = [
     { label: "Home", href: "/" },
     { label: "Overview", href: "#overview", scrollOffset: 96 },
-    { label: "Result", href: "#result", scrollOffset: 96 },
-    { label: "Approach", href: "#approach", scrollOffset: 96 },
+    ...(slug === "cogic"
+      ? [{ label: "Problem", href: "#approach", scrollOffset: 96 }, { label: "Results", href: "#result", scrollOffset: 96 }]
+      : [{ label: "Result", href: "#result", scrollOffset: 96 }, { label: "Approach", href: "#approach", scrollOffset: 96 }]),
     ...(caseStudy?.architecture ? [{ label: "System", href: "#architecture", scrollOffset: 96 }] : []),
     ...(caseStudy?.performance ? [{ label: "Performance", href: "#performance", scrollOffset: 96 }] : []),
     ...(caseStudy?.process ? [{ label: "Process", href: "#process", scrollOffset: 96 }] : []),
-    ...(caseStudy?.uxFlow ? [{ label: "UX", href: "#uxflow", scrollOffset: 96 }] : []),
+    ...(caseStudy?.uxFlow ? [{ label: "UX", href: slug === "cogic" ? "#cogic-film" : "#uxflow", scrollOffset: 96 }] : []),
     { label: "Screens", href: "#screens", scrollOffset: 96 },
+    ...(slug === "cogic" && marketplaceLink ? [{ label: "Downloads", href: "#downloads", scrollOffset: 96 }] : []),
     { label: "Works", href: "#structure", scrollOffset: 96 },
-    ...(marketplaceLink ? [{ label: "Downloads", href: "#downloads", scrollOffset: 96 }] : []),
+    ...(slug !== "cogic" && marketplaceLink ? [{ label: "Downloads", href: "#downloads", scrollOffset: 96 }] : []),
   ];
   const heroRef = useRef<HTMLElement | null>(null);
   const heroMediaWrapRef = useRef<HTMLDivElement | null>(null);
@@ -193,7 +195,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
       const positionParentLeft = positionParentRect?.left ?? 0;
       const mediaRect = media.getBoundingClientRect();
       const wrapRect = mediaWrap.getBoundingClientRect();
-      const resultSection = document.getElementById("result");
+      const resultSection = document.getElementById(slug === "cogic" ? "approach" : "result");
       const resultDocumentTop = resultSection
         ? resultSection.getBoundingClientRect().top + window.scrollY
         : hero.getBoundingClientRect().top + window.scrollY + hero.offsetHeight;
@@ -375,8 +377,34 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
     heroStackScrollFrameRef.current = window.requestAnimationFrame(step);
   };
 
+  const approachSection = (
+    <section className="project-case-section" id="approach">
+          <div className="inner">
+            <div className="project-case-section__heading">
+              <p>{slug === "cogic" ? "Problem & Solution" : "Approach"}</p>
+              <h2>{slug === "cogic" ? "문제와 해결" : "Why it was built this way."}</h2>
+              {slug === "cogic" ? <p className="cogic-section-description">흩어진 코드 관계를 편집기 안에서 이해하고 다시 원본으로 이동하는 흐름을 설계했습니다.</p> : null}
+            </div>
+            <div className="project-case-approach">
+              {slug !== "cogic" ? <article className="project-case-approach__item">
+                <h3>Overview</h3>
+                <p>{card.detail.overview}</p>
+              </article> : null}
+              <article className="project-case-approach__item">
+                <h3>Problem</h3>
+                <p>{card.detail.problem}</p>
+              </article>
+              <article className="project-case-approach__item project-case-approach__item--wide">
+                <h3>Solution</h3>
+                <p>{card.detail.solution}</p>
+              </article>
+            </div>
+          </div>
+        </section>
+  );
+
   return (
-    <div className="page-shell project-case-page">
+    <div className={`page-shell project-case-page project-case-page--${slug}`}>
       <AnimatedFavicon />
       <MarqueeBar />
       <SiteHeader items={caseNavigationItems} />
@@ -433,6 +461,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                       <DocumentIcon />
                     </a>
                   ) : null}
+                  {slug === "cogic" ? <a href="#cogic-film" className="cogic-hero-film-link">소개 영상 보기 <span aria-hidden="true">↘</span></a> : null}
                 </div>
               </div>
               <div className="project-case-hero__media-wrap" ref={heroMediaWrapRef}>
@@ -449,8 +478,33 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           ) : null}
         </section>
 
+        {slug === "cogic" ? approachSection : null}
+
         <section className="project-case-section project-case-section--dark" id="result">
           <div className="inner">
+            {slug === "cogic" ? (
+              <>
+                <div className="project-case-section__heading">
+                  <p>Overview</p>
+                  <h2>프로젝트 개요</h2>
+                  <p className="cogic-section-description">코드 분석부터 그래프 탐색까지 VS Code 안에서 연결한 개발 도구입니다.</p>
+                </div>
+                <dl className="cogic-overview">
+                  <div><dt>Period</dt><dd>{card.detail.period}</dd></div>
+                  <div><dt>Role</dt><dd>정적 분석 · 그래프 시각화 · 확장 프로그램 설계 및 개발</dd></div>
+                  <div><dt>Stack</dt><dd>{card.detail.stack.join(" · ")}</dd></div>
+                </dl>
+                <div className="cogic-results">
+                  <div className="project-case-section__heading"><p>Key Results</p><h2>주요 성과</h2></div>
+                  <ul className="cogic-results__list">
+                    <li><strong>v0.3.0</strong><span>VS Code Marketplace 안정화 릴리스 · 2026.12</span></li>
+                    <li><strong>−71.1%</strong><span>활성 편집 조건의 analyzer 중앙값 · 캐시 재측정</span></li>
+                    <li><strong>우수상</strong><span>2026 SCHU AI·SW Festival 연계 학과 우수작품 시상</span></li>
+                  </ul>
+                  <p className="cogic-results__note">성능 수치는 특정 실험 환경에서의 분석 시간이며, 화면 응답 시간은 아닙니다. 측정 조건과 한계는 아래 Engineering에서 설명합니다.</p>
+                </div>
+              </>
+            ) : <>
             <div className="project-case-section__heading">
               <p>Project Detail</p>
               <h2>What the project actually contains.</h2>
@@ -485,6 +539,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            </>}
           </div>
         </section>
 
@@ -499,49 +554,17 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
             </div>
           </section>
         ) : null}
-        {card.title === "Cogic" ? (
-          <section className="project-case-section" aria-labelledby="cogic-film-title">
-            <div className="inner">
-              <div className="project-case-section__heading"><p>Exploration</p><h2 id="cogic-film-title">코드에서 그래프로</h2></div>
-              <p className="project-case-intro">기존 Cogic 소개 영상은 소스 코드가 탐색 가능한 관계 그래프로 바뀌는 과정을 보여줍니다. Semantic Zoom은 그래프를 탐색하는 배율에 따라 정보 수준을 조절합니다.</p>
-              <CogicVideo />
-              <div className="project-case-approach project-case-research">
-                <article className="project-case-approach__item"><h3>Semantic Zoom</h3><p>WebGL에서 Folder·File·Symbol·Detail 네 단계로 정보 밀도를 조절합니다. 폴더 단계에서는 관계를 집계해 표시하고 확대하면 심볼과 시그니처를 확인할 수 있습니다. React Flow 대체 렌더러에서는 수동 View 제어가 비활성화됩니다.</p></article>
-                <article className="project-case-approach__item"><h3>연구와 한계</h3><p>분석 캐시 성능과 그래프 탐색 작업을 측정했습니다. 공개 연구 기록에는 사용자 연구와 독립적인 정답 검증이 아직 완료되지 않았다고 명시돼 있어 사용성 향상이나 분석 정확도를 확정적으로 주장하지 않습니다.</p><a href="https://github.com/ppsssj/Cogic/tree/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments" target="_blank" rel="noreferrer">연구 및 실험 기록 ↗</a></article>
-              </div>
-            </div>
-          </section>
-        ) : null}
-        <section className="project-case-section" id="approach">
-          <div className="inner">
-            <div className="project-case-section__heading">
-              <p>Approach</p>
-              <h2>Why it was built this way.</h2>
-            </div>
-            <div className="project-case-approach">
-              <article className="project-case-approach__item">
-                <h3>Overview</h3>
-                <p>{card.detail.overview}</p>
-              </article>
-              <article className="project-case-approach__item">
-                <h3>Problem</h3>
-                <p>{card.detail.problem}</p>
-              </article>
-              <article className="project-case-approach__item project-case-approach__item--wide">
-                <h3>Solution</h3>
-                <p>{card.detail.solution}</p>
-              </article>
-            </div>
-          </div>
-        </section>
+        {slug !== "cogic" ? approachSection : null}
 
         {caseStudy.architecture ? (
           <section className="project-case-section" id="architecture">
             <div className="inner">
               <div className="project-case-section__heading">
                 <p>{caseStudy.architecture.eyebrow}</p>
-                <h2>{caseStudy.architecture.title}</h2>
+                <h2>{slug === "cogic" ? "시스템 구조" : caseStudy.architecture.title}</h2>
+                {slug === "cogic" ? <p className="cogic-section-description">분석 엔진과 Webview를 타입이 정의된 메시지 계약으로 연결합니다.</p> : null}
               </div>
+              {slug === "cogic" ? <p className="cogic-diagram-hint">다이어그램은 좌우로 스크롤할 수 있습니다.</p> : null}
               {caseStudy.architecture.diagram ? <ArchitectureDiagram diagram={caseStudy.architecture.diagram} /> : null}
               {caseStudy.architecture.flowDiagram ? <SystemFlowDiagram diagram={caseStudy.architecture.flowDiagram} /> : null}
               {caseStudy.architecture.clientBackendDiagram ? (
@@ -551,7 +574,13 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                 <PipelineArchitectureDiagram diagram={caseStudy.architecture.pipelineDiagram} />
               ) : null}
               {caseStudy.architecture.gridDiagram ? <GridArchitectureDiagram diagram={caseStudy.architecture.gridDiagram} /> : null}
-              <div className="project-case-approach">
+              {slug === "cogic" ? (
+                <div className="cogic-architecture-notes">
+                  <p><strong>분석</strong> Extension Host가 TypeScript Program과 TypeChecker로 코드 관계를 분석합니다.</p>
+                  <p><strong>표현</strong> Webview는 전달받은 그래프를 렌더링하고 탐색 동작을 처리합니다.</p>
+                  <p><strong>연결</strong> 두 영역은 타입이 정의된 메시지로 분석 결과와 원본 이동 요청을 주고받습니다.</p>
+                </div>
+              ) : <div className="project-case-approach">
                 {caseStudy.architecture.items.map((item, index, items) => (
                   <article
                     className={`project-case-approach__item${
@@ -587,7 +616,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                     ) : null}
                   </article>
                 ))}
-              </div>
+              </div>}
             </div>
           </section>
         ) : null}
@@ -597,7 +626,8 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
             <div className="inner">
               <div className="project-case-section__heading">
                 <p>{caseStudy.performance.eyebrow}</p>
-                <h2>{caseStudy.performance.title}</h2>
+                <h2>{slug === "cogic" ? "분석 성능과 정합성" : caseStudy.performance.title}</h2>
+                {slug === "cogic" ? <p className="cogic-section-description">활성 편집과 반복 요청을 구분해 캐시 효과와 결과 일치 여부를 측정했습니다.</p> : null}
               </div>
               <div className="project-case-stats">
                 {caseStudy.performance.stats.map((stat) => (
@@ -609,7 +639,13 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                   </article>
                 ))}
               </div>
-              {caseStudy.performance.layers?.length ? (
+              {slug === "cogic" ? (
+                <div className="cogic-cache-summary">
+                  <p><strong>Full Result Cache</strong><span>동일한 분석 요청의 결과를 재사용합니다. 반복 요청 결과는 최적 조건으로 별도 표기했습니다.</span></p>
+                  <p><strong>SourceFile Cache</strong><span>편집 중 바뀌지 않은 의존성 파일의 파싱 결과를 재사용합니다.</span></p>
+                  <p><strong>측정 범위</strong><span>Workspace 파일 목록 캐시는 위 analyzer 성능 측정에 포함하지 않았습니다.</span></p>
+                </div>
+              ) : caseStudy.performance.layers?.length ? (
                 <div className="project-case-pipeline-wrap">
                   <p className="project-case-pipeline-wrap__caption">
                     Full Result Cache와 SourceFile Cache를 분리해, 동일 요청 반복과 실제 편집 중 dependency 재사용을 서로 다른 계층에서 처리합니다.
@@ -655,11 +691,14 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                   </div>
                 </div>
               ) : null}
-              <ul className="project-case-outcomes">
+              {slug !== "cogic" ? <ul className="project-case-outcomes">
                 {caseStudy.performance.notes.map((note) => (
                   <li key={note}>{note}</li>
                 ))}
-              </ul>
+              </ul> : null}
+              {slug === "cogic" ? (
+                <p className="cogic-performance-source">캐시 용량을 넘는 합성 작업에서는 성능이 저하된 조건도 있었습니다. <a href="https://github.com/ppsssj/Cogic/blob/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments/exp02-results.md" target="_blank" rel="noreferrer">측정 조건과 결과 보기 ↗</a></p>
+              ) : null}
             </div>
           </section>
         ) : null}
@@ -715,12 +754,27 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           </section>
         ) : null}
 
-        {caseStudy.uxFlow ? (
+        {card.title === "Cogic" ? (
+          <section className="project-case-section" id="cogic-film" aria-labelledby="cogic-film-title">
+            <div className="inner">
+              <div className="project-case-section__heading"><p>Product Experience</p><h2 id="cogic-film-title">탐색 경험</h2><p className="cogic-section-description">소스 코드의 관계를 그래프로 살펴보고 원본으로 이동합니다.</p></div>
+              <CogicVideo />
+              <div className="project-case-approach project-case-research">
+                <article className="project-case-approach__item"><h3>Semantic Zoom</h3><p>WebGL에서 Folder·File·Symbol·Detail 네 단계로 정보 밀도를 조절합니다. 폴더 단계에서는 관계를 집계해 표시하고 확대하면 심볼과 시그니처를 확인할 수 있습니다. React Flow 대체 렌더러에서는 수동 View 제어가 비활성화됩니다.</p></article>
+                <article className="project-case-approach__item"><h3>Graph Debugger</h3><p>정적 관계의 대표 경로와 VS Code 디버거 중단 지점의 스택 샘플을 같은 그래프에서 확인합니다. 실행 샘플은 전체 실행 추적이 아닙니다.</p></article>
+              </div>
+              <p className="cogic-research-note">사용자 연구와 독립적인 정답 검증은 아직 완료되지 않았습니다. <a href="https://github.com/ppsssj/Cogic/tree/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments" target="_blank" rel="noreferrer">연구 기록 ↗</a></p>
+              <span id="uxflow" />
+            </div>
+          </section>
+        ) : null}
+        {caseStudy.uxFlow && slug !== "cogic" ? (
           <section className="project-case-section" id="uxflow">
             <div className="inner">
               <div className="project-case-section__heading">
                 <p>{caseStudy.uxFlow.eyebrow}</p>
-                <h2>{caseStudy.uxFlow.title}</h2>
+                <h2>{slug === "cogic" ? "코드 탐색 경험" : caseStudy.uxFlow.title}</h2>
+                {slug === "cogic" ? <p className="cogic-section-description">그래프 탐색부터 원본 이동, 실행 맥락 확인과 결과 공유까지 이어집니다.</p> : null}
               </div>
               <div className="project-case-approach">
                 {caseStudy.uxFlow.items.map((item) => (
@@ -746,12 +800,15 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
 
         <ProjectScreenFlowCamera card={card} images={galleryImages} />
 
+        {slug === "cogic" && marketplaceLink && marketplaceExtensionId ? (
+          <MarketplaceDownloadChart extensionId={marketplaceExtensionId} marketplaceHref={marketplaceLink.href} />
+        ) : null}
         <section className="project-case-section project-case-finale" id="structure">
           <div className="inner">
-            <div className="project-case-finale__grid">
+            {slug !== "cogic" ? <div className="project-case-finale__grid">
               <article className="project-case-finale__flow">
                 <p>{caseStudy.finale.flow.eyebrow}</p>
-                <h2>{caseStudy.finale.flow.title}</h2>
+                <h2>{slug === "cogic" ? "분석 흐름" : caseStudy.finale.flow.title}</h2>
                 <ol className="project-case-flow" aria-label={`${card.title} 핵심 작동 흐름`}>
                   {caseStudy.finale.flow.steps.map((step, index) => (
                     <li key={step.label}>
@@ -768,15 +825,17 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
               </article>
               <article className="project-case-finale__decisions">
                 <p>{caseStudy.finale.decisions.eyebrow}</p>
-                <h2>{caseStudy.finale.decisions.title}</h2>
+                <h2>{slug === "cogic" ? "탐색 설계" : caseStudy.finale.decisions.title}</h2>
                 <ul>
                   {caseStudy.finale.decisions.points.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </article>
-            </div>
+            </div> : null}
             {card.detail.links?.length || caseStudyPdf ? (
+              <>
+              {slug === "cogic" ? <div className="project-case-section__heading cogic-resources-heading"><p>Resources</p><h2>관련 자료</h2></div> : null}
               <nav className="project-case-finale__cta" aria-label={`${card.title} 프로젝트 링크`}>
                 {card.detail.links?.map((link) => (
                   <a href={link.href} target="_blank" rel="noreferrer" key={`${link.label}-${link.href}`}>
@@ -791,10 +850,11 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
                   </a>
                 ) : null}
               </nav>
+              </>
             ) : null}
           </div>
         </section>
-        {marketplaceLink && marketplaceExtensionId ? (
+        {slug !== "cogic" && marketplaceLink && marketplaceExtensionId ? (
           <MarketplaceDownloadChart extensionId={marketplaceExtensionId} marketplaceHref={marketplaceLink.href} />
         ) : null}
       </main>
