@@ -55,7 +55,7 @@ const marketplaceProjectOrder = [
     key: "readmeMaker",
     displayName: "Readme Maker",
     descriptor: "README automation",
-    logo: "/assets/README%20MAKER/logo.png",
+    logo: "/assets/README%20MAKER/logo-128.png",
     marketplaceUrl: "https://marketplace.visualstudio.com/items?itemName=ppsssj.readme-maker",
   },
 ];
@@ -211,7 +211,7 @@ export function MarketplaceStatsSection() {
                 {marketplaceStats.status === "error" ? "Marketplace data unavailable" : "3 Published VS Code Extensions"}
               </a>
               {updatedAtLabel ? (
-                <span className="c-heading-score__updated">{isStale ? "Saved data ? " : ""}Updated {updatedAtLabel} from Publisher Reports</span>
+                <span className="c-heading-score__updated">{isStale ? "Saved data · " : ""}Updated {updatedAtLabel} from Publisher Reports</span>
               ) : null}
             </div>
           </div>

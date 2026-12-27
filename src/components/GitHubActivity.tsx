@@ -154,7 +154,8 @@ export function GitHubActivity({ onTotalChange }: { onTotalChange: (total: numbe
       const validTotals = totals.length > 0 && totals.every((count) => Number.isSafeInteger(count) && count >= 0);
 
       setActivity({
-        avatarUrl: user?.avatar_url ?? "",
+        // The avatar is shown at 18px; ask GitHub for a small rendition instead of the full-size image.
+        avatarUrl: user?.avatar_url ? `${user.avatar_url}${user.avatar_url.includes("?") ? "&" : "?"}s=72` : "",
         days: days.length ? ensureToday(days) : [],
         total: validTotals ? totals.reduce((sum, count) => sum + count, 0) : null,
         status: validTotals ? "ready" : "error",

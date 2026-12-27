@@ -17,6 +17,7 @@ export type HighlightCard = {
   description: string;
   image: string;
   previewImage?: string;
+  cardVideo?: { src: string; poster: string };
   detailImages?: string[];
   caseStudyPdf?: {
     href: string;
@@ -328,6 +329,7 @@ export const peepholeProjectCard: HighlightCard = {
   description:
     "GitHub 저장소의 실행 조건을 분석하고 격리된 환경에서 미리보는 Chrome 확장입니다. 정적 프런트엔드와 제한된 형태의 풀스택 프리뷰를 지원합니다.",
   image: "/assets/Peephole/peephole-demo.gif",
+  cardVideo: { src: "/assets/Peephole/peephole-card.mp4", poster: "/assets/Peephole/peephole-card-poster.jpg" },
   previewImage: "/assets/Peephole/peephole_demo_img.png",
   detailImages: [
     "/assets/Peephole/peephole-demo.gif",
@@ -384,6 +386,7 @@ export const infiniteDeskProjectCard: HighlightCard = {
   description:
     "실행 중인 Windows 앱 창을 하나의 작업 공간에서 미리보고, 캔버스에서 배치한 뒤 실제 데스크톱 레이아웃으로 다시 적용하는 데스크톱 컨트롤러입니다.",
   image: "/assets/InfiniteDesk/infinitedesk_demo.gif",
+  cardVideo: { src: "/assets/InfiniteDesk/infinitedesk-card.mp4", poster: "/assets/InfiniteDesk/infinitedesk-card-poster.jpg" },
   detailImages: [
     "/assets/InfiniteDesk/workspace-screenshot1.png",
     "/assets/InfiniteDesk/workspace-screenshot2.png",
@@ -448,7 +451,7 @@ const highlightCardsSource: HighlightCard[] = [
     },
     href: "#contact",
     detail: {
-      role: "개인 프로젝트 · 템플릿 에디터 · 공유 템플릿 스키마 · Node.js API · Chrome 확장 적용 로직",
+      role: "템플릿 에디터 · 공유 템플릿 스키마 · Node.js API · Chrome 확장 적용 로직 (개인 프로젝트)",
       stack: ["React 18", "TypeScript", "Vite", "Node.js", "SQLite", "Chrome Extension MV3", "Google Identity Services"],
       period: "2026.04 - 2026.06",
       overview:
@@ -484,7 +487,7 @@ const highlightCardsSource: HighlightCard[] = [
     },
     href: "#creator",
     detail: {
-      role: "TypeScript static analysis, typed message architecture, graph visualization, VS Code extension development",
+      role: "정적 분석 · 그래프 시각화 · 확장 프로그램 설계 및 개발",
       stack: [
         "TypeScript",
         "VS Code Extension API",
@@ -520,6 +523,7 @@ const highlightCardsSource: HighlightCard[] = [
     description:
       "git push·pull·commit을 할 때마다 작은 3D 캐릭터가 나타나 인사하는, 개발 일상에 소소한 재미를 더하는 VS Code 확장입니다.",
     image: "/assets/GitEffects/git_effect.gif",
+    cardVideo: { src: "/assets/GitEffects/git-effects-card.mp4", poster: "/assets/GitEffects/git-effects-card-poster.jpg" },
     previewImage: "/assets/GitEffects/git_effects-poster.png",
     detailImages: [
       "/assets/GitEffects/git_effect.gif",
@@ -527,7 +531,7 @@ const highlightCardsSource: HighlightCard[] = [
     ],
     href: "#creator",
     detail: {
-      role: "개인 프로젝트 · 기획 · VS Code 확장 개발 · 3D 캐릭터 연출",
+      role: "기획 · VS Code 확장 개발 · 3D 캐릭터 연출 (개인 프로젝트)",
       stack: ["TypeScript", "VS Code Extension API", "Webview", "3D OBJ 모델", "Git CLI"],
       period: "2026.02 - 2026.06",
       overview:
@@ -565,7 +569,7 @@ const highlightCardsSource: HighlightCard[] = [
     },
     href: "#typography",
     detail: {
-      role: "프런트엔드 아키텍처 · 2D·3D 그래프 인터랙션 · AI 명령 연동 · Spring Boot API",
+      role: "프런트엔드 아키텍처 · 그래프 인터랙션 · AI 명령 연동 · Spring Boot API 설계 및 구현",
       stack: [
         "React",
         "Three.js",
@@ -602,6 +606,7 @@ const highlightCardsSource: HighlightCard[] = [
     description:
       "TOP, CHOP, SOP 오퍼레이터 노드를 연결해 실시간 미디어 파이프라인과 비주얼 결과를 구성할 수 있는 브라우저 기반 노드 비주얼 프로그래밍 스튜디오입니다.",
     image: "/assets/PrismDesign/PrismDesign.gif",
+    cardVideo: { src: "/assets/PrismDesign/prismdesign-card.mp4", poster: "/assets/PrismDesign/prismdesign-card-poster.jpg" },
     previewImage: "/assets/PrismDesign/PrismDesign-poster.png",
     detailImages: [
       "/assets/PrismDesign/PrismDesign_assets1.png",
@@ -614,7 +619,7 @@ const highlightCardsSource: HighlightCard[] = [
     },
     href: "#details",
     detail: {
-      role: "2인 팀 · 기획 · UI/UX 설계 · 프런트엔드 노드 에디터와 프리뷰 화면·인터랙션",
+      role: "기획 · UI/UX 설계 · 프런트엔드(노드 에디터, 프리뷰 화면, 인터랙션) · 2인 팀",
       stack: ["React", "TypeScript", "Vite", "ReactFlow", "Canvas 2D", "MediaPipe Hands", "Express", "Supabase PostgreSQL"],
       period: "2026.03 - 2026.08",
       overview:
@@ -653,7 +658,7 @@ const highlightCardsSource: HighlightCard[] = [
     },
     href: "#score",
     detail: {
-      role: "모델 학습 · Flask 예측 API · React 지도 UI 구현 · 논문 제1저자",
+      role: "모델 학습 · Flask 예측 API · React 지도 UI 구현 (저장소 기여자 1명) · 논문 제1저자",
       stack: ["Python", "CatBoost", "Flask", "React", "Leaflet", "Recharts"],
       period: "2025.11 - 2026.02",
       overview:
