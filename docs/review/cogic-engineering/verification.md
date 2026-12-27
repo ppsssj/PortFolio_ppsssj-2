@@ -1,0 +1,9 @@
+# Cogic Hero and Engineering review
+
+- Baseline: `c4e066c` on `feat/portfolio-renewal`. The live GitHub `ppsssj/Cogic` HEAD was checked against the research checkout and both were `8e45a0d85d8947cc3cd20becb81a5851fa716218` on 2026-12-27.
+- The P14-B before/after record describes a fix for missing calls and incorrect source ownership in a fixed Hono diagnostic case. It is retrospective, not a general accuracy score or an independent validation of all graph edges. The page now distinguishes the recovered case from these limits.
+- The −71.1% figure is EXP-02 Group B, 2026-10-30, Node 22, active-edit analyzer median: 772.11 ms without SourceFile cache versus 223.02 ms with it. It is not a UI response-time measurement; cache-capacity misses may be slower.
+- Semantic Zoom has four displayed levels; the P18 routing record documents trade-offs and retention of canonical routing as the default. Neither result demonstrates a measured improvement in human understanding; user research remains incomplete.
+- Desktop Hero copy and media centers differed by less than 1 px at 1920×1080 and 1440×900, including after resizing from 1440 to 1920. The 390 px view remains vertically stacked. Before/after screenshots are in the adjacent folders.
+- At 1920×1080, 1440×900 and 390×844: no document-level horizontal overflow, one Engineering section, all three evidence links present, and the architecture disclosure opened by keyboard. Hero stack jump reached completion on desktop. Screen-camera transforms changed with scroll; the video played and paused offscreen and the download chart responded to arrow keys.
+- `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. These are targeted functional checks and do not replace frame-rate measurement or a complete accessibility/cross-browser review.

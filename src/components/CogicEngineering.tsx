@@ -14,20 +14,26 @@ export function CogicEngineering({ diagram }: { diagram?: ArchitectureSystemDiag
           <article id="accuracy">
             <p className="cogic-engineering__label">01 / Accuracy</p>
             <h3>관계 분석의 정확성</h3>
-            <p>TypeScript의 Program과 TypeChecker로 선언과 관계를 분석하고, 테스트 사례와 실제 프로젝트에서 누락을 추적했습니다. Hono 사례에서 호출 누락과 소유자 오귀속을 재현해 별도로 조사했습니다.</p>
-            <p className="cogic-engineering__evidence">Hono·Vite 과제의 도구 비교에서는 성공과 실패가 함께 기록됐습니다. P14 감사의 독립적인 사람 정답 검토와 현재 버전의 공식 정확도 평가는 완료되지 않았습니다.</p>
+            <p className="cogic-engineering__result">Hono 호출 관계 복구</p>
+            <p>함수형 속성과 private 메서드에서 발생한 호출 누락·소유자 오귀속을 수정했습니다. 고정된 Hono 사례에서 request → fetch → #dispatch → compose 경로와 인자 전달을 확인했습니다.</p>
+            <p className="cogic-engineering__evidence"><strong>범위와 한계</strong> 결과를 먼저 본 사후 진단입니다. 전체 정확도나 새 오탐이 없다는 증명은 아니며 독립적인 사람의 정답 검토는 미완료입니다.</p>
+            <a className="cogic-engineering__source" href="https://github.com/ppsssj/Cogic/blob/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments/p14-call-ownership-fix/before-after.md" target="_blank" rel="noreferrer">P14 수정 전후 기록 ↗</a>
           </article>
           <article id="performance">
             <p className="cogic-engineering__label">02 / Performance</p>
             <h3>편집 중 분석 비용</h3>
-            <p>변하지 않은 의존성의 SourceFile을 재사용했습니다. 2026-10-30 활성 편집 실험에서 analyzer 중앙값은 772.11ms에서 223.02ms로 71.1% 감소했습니다.</p>
-            <p className="cogic-engineering__evidence">Group B, Node 22, 단일 환경의 분석 시간이며 UI 응답 시간은 아닙니다. 캐시 용량을 넘는 합성 작업에서는 오히려 느려진 조건도 있었습니다.</p>
+            <p className="cogic-engineering__result">−71.1%</p>
+            <p>변하지 않은 의존성의 SourceFile을 재사용해 활성 편집 실험의 analyzer 중앙값이 772.11ms에서 223.02ms로 감소했습니다.</p>
+            <p className="cogic-engineering__evidence"><strong>측정 조건과 한계</strong> 2026-10-30, Group B, Node 22, 단일 환경의 분석 시간으로 UI 응답 시간이 아닙니다. 캐시 용량을 넘는 합성 작업은 더 느려진 경우도 있었습니다.</p>
+            <a className="cogic-engineering__source" href="https://github.com/ppsssj/Cogic/blob/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/thesis-experiments/exp02-results.md" target="_blank" rel="noreferrer">EXP-02 측정 기록 ↗</a>
           </article>
           <article id="readability">
             <p className="cogic-engineering__label">03 / Readability</p>
             <h3>그래프의 정보 밀도</h3>
-            <p>Semantic Zoom은 배율에 따라 폴더·파일·심볼·상세 단계로 정보를 조절합니다. 선 경로 대안도 실험했지만 교차 감소와 선 겹침·계산 비용 사이의 상충을 고려해 기존 경로를 기본값으로 유지했습니다.</p>
-            <p className="cogic-engineering__evidence">자동화된 비교는 사람의 이해도나 생산성을 측정하지 않았습니다. 사용자 연구는 아직 완료되지 않았습니다.</p>
+            <p className="cogic-engineering__result">4단계 Semantic Zoom</p>
+            <p>배율에 따라 폴더·파일·심볼·상세로 정보 밀도를 조절합니다. 선 경로 대안은 교차 감소와 선 겹침·계산 비용의 상충을 고려해 기존 경로를 기본값으로 유지했습니다.</p>
+            <p className="cogic-engineering__evidence"><strong>범위와 한계</strong> 이는 구현과 경로 비교 결과입니다. 사람의 이해도나 생산성 향상을 측정한 사용자 연구는 아직 완료되지 않았습니다.</p>
+            <a className="cogic-engineering__source" href="https://github.com/ppsssj/Cogic/blob/8e45a0d85d8947cc3cd20becb81a5851fa716218/docs/p18/p18g/FINAL-ROUTING-POLICY.md" target="_blank" rel="noreferrer">경로 비교 기록 ↗</a>
           </article>
         </div>
         {diagram ? (

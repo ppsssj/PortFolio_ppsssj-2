@@ -190,6 +190,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
       hero.classList.remove("is-media-fixed");
       hero.classList.remove("is-media-stacked");
       mediaWrap.style.removeProperty("inline-size");
+      if (slug === "cogic") hero.style.removeProperty("--cogic-hero-content-height");
       const media = mediaWrap.querySelector<HTMLElement>(".project-case-hero__media");
 
       if (!media) {
