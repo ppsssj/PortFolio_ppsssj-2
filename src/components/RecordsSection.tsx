@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { records, type RecordEntry } from "../data/portfolio";
 
 const formatCount = (count: number) => String(count).padStart(2, "0");
@@ -55,7 +55,43 @@ function splitLastWord(text: string) {
   return index < 0 ? ["", text] : [text.slice(0, index + 1), text.slice(index + 1)];
 }
 
+// Which Records group is currently under the sticky header (null while the section is out of range).
+function useActiveRecordGroup() {
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let next: string | null = null;
+      for (const group of recordGroups) {
+        const el = document.getElementById(group.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const offset = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        if (rect.top <= offset + 24 && rect.bottom > offset) next = group.id;
+      }
+      setActiveId(next);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return activeId;
+}
+
 export function RecordsSection() {
+  const activeId = useActiveRecordGroup();
+
   return (
     <section className="anchor-section" id="records">
       <div className="block">
@@ -65,7 +101,7 @@ export function RecordsSection() {
           </div>
           <nav className="records-index" aria-label="Records sections">
             {recordGroups.map((group) => (
-              <a href={`#${group.id}`} key={group.id}>
+              <a href={`#${group.id}`} key={group.id} className={activeId === group.id ? "is-active" : undefined} aria-current={activeId === group.id ? "location" : undefined}>
                 {group.shortLabel}
                 <sup>{formatCount(group.count)}</sup>
               </a>

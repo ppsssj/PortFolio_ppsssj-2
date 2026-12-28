@@ -3700,6 +3700,7 @@ html::-webkit-scrollbar {
 }
 
 .records-index a:hover,
+.records-index a.is-active,
 .records-index a:focus-visible {
   color: var(--color-primary);
 }
@@ -5712,7 +5713,7 @@ html::-webkit-scrollbar {
 #records .records-group__label span { margin-top: 4px; color: #555; font-size: 14px; font-weight: var(--font-medium); }
 #records .records-group__body { max-width: 1080px; }
 #records .records-index a { color: #555; }
-#records .records-index a:hover, #records .records-index a:focus-visible { color: #111; }
+#records .records-index a:hover, #records .records-index a.is-active, #records .records-index a:focus-visible { color: #111; }
 #records .records-entry, #records .records-cert { grid-template-columns: 128px minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px clamp(20px, 2.4vw, 36px); padding: 22px 0; }
 #records .records-pub { grid-template-columns: 128px minmax(0, 1fr) minmax(190px, 0.5fr); gap: 8px clamp(20px, 2.4vw, 36px); padding: 22px 0; }
 #records .records-kind { padding-top: 22px; color: #444; font-size: 12px; font-weight: var(--font-medium); }
