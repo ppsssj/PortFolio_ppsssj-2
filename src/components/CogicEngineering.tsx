@@ -38,7 +38,7 @@ const routeRows = [
 
 export function CogicEngineering({ diagram }: { diagram?: ArchitectureSystemDiagram }) {
   return (
-    <section className="project-case-section case-engineering case-engineering--cogic" id="engineering">
+    <section className="project-case-section case-engineering case-engineering--editorial" id="engineering">
       <div className="inner">
         <div className="project-case-section__heading">
           <p>Engineering</p>

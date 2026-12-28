@@ -27,3 +27,20 @@ export function EngineeringDetails({ summary, children, sources }: { summary: st
     </details>
   );
 }
+
+export function EditorialBlock({ id, label, title, lead, children }: { id: string; label: string; title: string; lead: string; children: ReactNode }) {
+  return (
+    <article className="cx-block" id={id}>
+      <header className="cx-block__head">
+        <p className="case-engineering__label">{label}</p>
+        <h3>{title}</h3>
+        <p className="cx-block__lead">{lead}</p>
+      </header>
+      <div className="cx-block__body">{children}</div>
+    </article>
+  );
+}
+
+export function SourceLink({ href, children }: { href: string; children: ReactNode }) {
+  return <a className="case-engineering__source" href={href} target="_blank" rel="noreferrer">{children} ↗</a>;
+}
