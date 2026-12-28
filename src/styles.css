@@ -5744,3 +5744,124 @@ html::-webkit-scrollbar {
   #records .records-award__title { font-size: 22px; }
   #records .records-when { font-size: 14px; }
 }
+
+/* Cogic Engineering — one layout per topic (Accuracy / Performance / Readability). Scoped to .case-engineering--cogic. */
+.case-engineering--cogic { word-break: keep-all; overflow-wrap: break-word; }
+.case-engineering--cogic .cx-block { padding-top: clamp(22px, 2.4vw, 32px); border-top: 1px solid #aaa; }
+.case-engineering--cogic .cx-block + .cx-block { margin-top: clamp(32px, 4vw, 56px); }
+.case-engineering--cogic .cx-block__head { margin-bottom: clamp(20px, 2.2vw, 28px); }
+.case-engineering--cogic .cx-block__head h3 { margin: 0 0 10px; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.2; max-width: none; text-wrap: pretty; }
+.case-engineering--cogic .cx-block__lead { margin: 0; max-width: 72ch; color: #2f2f2f; font-size: 17px; line-height: 1.7; }
+.case-engineering--cogic .cx-block__body { display: grid; gap: clamp(24px, 2.6vw, 32px); min-width: 0; }
+.case-engineering--cogic .cx-sub h4, .case-engineering--cogic .cx-split h4 { margin: 0 0 14px; font-size: 18px; line-height: 1.4; }
+.case-engineering--cogic .cx-sub h4 small { margin-left: 10px; color: #555; font-size: 14px; font-weight: var(--font-normal); }
+.case-engineering--cogic .cx-note { margin: 14px 0 0; color: #2f2f2f; font-size: 16px; line-height: 1.7; max-width: 76ch; }
+.case-engineering--cogic .cx-note strong { color: #1a1a1a; }
+.case-engineering--cogic .cx-foot { margin: 0; padding-top: 14px; border-top: 1px solid #ccc; color: #4a4a4a; font-size: 14px; line-height: 1.7; max-width: 100ch; }
+.case-engineering--cogic .cx-foot .case-engineering__source { margin: 0 0 0 8px; font-size: 14px; white-space: nowrap; }
+
+/* tables */
+.case-engineering--cogic .cx-table { border-top: 1px solid #1a1a1a; font-size: 16px; }
+.case-engineering--cogic .cx-table__row { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.2fr) minmax(0, .7fr) minmax(0, .7fr); gap: 16px; align-items: center; padding: 10px 14px; border-bottom: 1px solid #ddd; color: #262626; line-height: 1.5; }
+.case-engineering--cogic .cx-table__row--head { padding-block: 10px; color: #4a4a4a; font-size: 13px; font-weight: var(--font-bold); border-bottom-color: #bbb; }
+.case-engineering--cogic .cx-table__row.is-chosen { background: #151515; border-bottom-color: #151515; color: #f5f1ea; font-weight: var(--font-bold); }
+.case-engineering--cogic .cx-table--exp .cx-table__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 2.4fr); }
+.case-engineering--cogic .cx-table--route .cx-table__row { grid-template-columns: 6em minmax(0, 1.5fr) minmax(0, 2fr); }
+.case-engineering--cogic .cx-table--route .cx-table__row.is-gain { color: #1a1a1a; font-weight: var(--font-bold); }
+.case-engineering--cogic .cx-table--route .cx-table__row--verdict { margin-top: -1px; border-top: 2px solid #1a1a1a; border-bottom: 2px solid #1a1a1a; background: #efede9; color: #1a1a1a; font-weight: var(--font-bold); }
+
+/* Hono before / after chains */
+.case-engineering--cogic .cx-chains { display: grid; gap: 14px; }
+.case-engineering--cogic .cx-chain { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 16px; align-items: center; }
+.case-engineering--cogic .cx-chain__tag { color: #3a3a3a; font-size: 14px; font-weight: var(--font-bold); }
+.case-engineering--cogic .cx-chain ol { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto minmax(40px, 1fr) auto minmax(40px, 1fr) auto; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.case-engineering--cogic .cx-node { padding: 10px 16px; background: #1a1a1a; color: #f5f1ea; font-size: 15px; font-weight: var(--font-bold); text-align: center; white-space: nowrap; }
+.case-engineering--cogic .cx-node.is-absent { background: transparent; color: #666; border: 1px dashed #777; font-weight: var(--font-normal); }
+.case-engineering--cogic .cx-link { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; }
+.case-engineering--cogic .cx-link span { max-width: 15em; color: #333; font-size: 13px; line-height: 1.35; text-align: center; }
+.case-engineering--cogic .cx-link::after { content: ""; display: block; width: 100%; height: 0; margin-top: 6px; border-top: 2px solid #1a1a1a; }
+.case-engineering--cogic .cx-link:not(.is-missing)::before { content: ""; position: absolute; right: 0; bottom: -4px; width: 7px; height: 7px; border-top: 2px solid #1a1a1a; border-right: 2px solid #1a1a1a; transform: rotate(45deg); }
+.case-engineering--cogic .cx-link.is-missing::after { border-top: 2px dashed #888; }
+.case-engineering--cogic .cx-link.is-missing span { color: #5a5a5a; }
+.case-engineering--cogic .cx-facts { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 20px 0 0; padding: 0; }
+.case-engineering--cogic .cx-facts div { display: flex; gap: 10px; align-items: baseline; }
+.case-engineering--cogic .cx-facts dt { color: #4a4a4a; font-size: 14px; }
+.case-engineering--cogic .cx-facts dd { margin: 0; font-size: 18px; font-weight: var(--font-bold); }
+
+/* Performance — the one dark band */
+.case-engineering--cogic .cx-hero-metric { padding: clamp(24px, 3vw, 40px); background: #111; color: #f5f1ea; }
+.case-engineering--cogic .cx-hero-metric__label { margin: 0 0 20px; color: #d8d3ca; font-size: 15px; font-weight: var(--font-bold); }
+.case-engineering--cogic .cx-hero-metric__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.case-engineering--cogic .cx-compare { display: grid; gap: 14px; }
+.case-engineering--cogic .cx-compare__row { display: grid; grid-template-columns: 9em minmax(0, 1fr) 9.5em; gap: 16px; align-items: center; }
+.case-engineering--cogic .cx-compare__name { color: #d8d3ca; font-size: 15px; }
+.case-engineering--cogic .cx-compare__bar { display: block; height: 28px; background: #2a2a2a; }
+.case-engineering--cogic .cx-compare__bar i { display: block; height: 100%; background: #6c6c6c; }
+.case-engineering--cogic .is-after .cx-compare__bar i { background: #f5f1ea; }
+.case-engineering--cogic .cx-compare strong { white-space: nowrap; font-size: clamp(18px, 1.8vw, 24px); text-align: right; font-variant-numeric: tabular-nums; }
+.case-engineering--cogic .cx-hero-metric__delta { margin: 0; font-size: clamp(52px, 6vw, 88px); font-weight: var(--font-bold); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.case-engineering--cogic .cx-hero-metric__checks { display: flex; flex-wrap: wrap; gap: 16px 56px; margin: 24px 0 0; padding-top: 20px; border-top: 1px solid #444; }
+.case-engineering--cogic .cx-hero-metric__checks dt { font-size: clamp(24px, 2.4vw, 34px); font-weight: var(--font-bold); line-height: 1.15; }
+.case-engineering--cogic .cx-hero-metric__checks dd { margin: 4px 0 0; color: #d8d3ca; font-size: 15px; }
+.case-engineering--cogic .cx-hero-metric__cond { margin: 20px 0 0; color: #cfc9c0; font-size: 14px; line-height: 1.6; }
+.case-engineering--cogic .cx-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.case-engineering--cogic .cx-steps li { padding-top: 12px; border-top: 1px solid #1a1a1a; }
+.case-engineering--cogic .cx-steps strong { display: block; margin-bottom: 4px; font-size: 17px; }
+.case-engineering--cogic .cx-steps span { color: #2f2f2f; font-size: 16px; line-height: 1.65; }
+.case-engineering--cogic .case-details { margin-top: 0; }
+.case-engineering--cogic .case-details summary { font-size: 16px; color: #1a1a1a; }
+.case-engineering--cogic .case-details__body { padding-top: 6px; padding-bottom: 14px; }
+.case-engineering--cogic .case-details summary:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
+
+/* Readability */
+.case-engineering--cogic .cx-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.case-engineering--cogic .cx-path li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; padding-top: 10px; border-top: 1px solid #1a1a1a; }
+.case-engineering--cogic .cx-path b { grid-row: 1 / span 2; color: #4a4a4a; font-size: 13px; line-height: 1.9; }
+.case-engineering--cogic .cx-path strong { font-size: 18px; line-height: 1.5; }
+.case-engineering--cogic .cx-path span { color: #2f2f2f; font-size: 16px; line-height: 1.5; }
+.case-engineering--cogic .cx-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border: 1px solid #1a1a1a; }
+.case-engineering--cogic .cx-levels li { display: flex; align-items: baseline; gap: 14px; padding: 12px 14px; min-width: 0; }
+.case-engineering--cogic .cx-levels li + li { border-left: 1px solid #bbb; }
+.case-engineering--cogic .cx-levels li:nth-child(1) { background: #f3f1ed; }
+.case-engineering--cogic .cx-levels li:nth-child(2) { background: #e6e3dd; }
+.case-engineering--cogic .cx-levels li:nth-child(3) { background: #d3cfc7; }
+.case-engineering--cogic .cx-levels li:nth-child(4) { background: #1a1a1a; color: #f5f1ea; }
+.case-engineering--cogic .cx-levels span { font-size: 13px; font-weight: var(--font-bold); letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
+.case-engineering--cogic .cx-levels strong { font-size: clamp(15px, 1.4vw, 17px); overflow-wrap: anywhere; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.case-engineering--cogic .cx-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; align-items: start; }
+.case-engineering--cogic .cx-split section { padding: 20px 24px; border: 1px solid #1a1a1a; }
+.case-engineering--cogic .cx-split section.is-research { border-style: dashed; border-color: #777; }
+.case-engineering--cogic .cx-split__tag { margin: 0 0 10px; color: #3a3a3a; font-size: 13px; font-weight: var(--font-bold); }
+.case-engineering--cogic .cx-split ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.case-engineering--cogic .cx-split li { color: #2f2f2f; font-size: 16px; line-height: 1.65; }
+.case-engineering--cogic .cx-split li strong { display: block; color: #1a1a1a; }
+.case-engineering--cogic .cx-split__caveat { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #ddd; color: #4a4a4a; font-size: 14px; line-height: 1.65; }
+
+@media (max-width: 900px) {
+  .case-engineering--cogic .cx-split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .case-engineering--cogic .cx-block__lead { font-size: 16px; }
+  .case-engineering--cogic .cx-table { font-size: 15px; }
+  .case-engineering--cogic .cx-table__row { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr) minmax(0, .6fr) minmax(0, .6fr); gap: 8px; padding-inline: 8px; }
+  .case-engineering--cogic .cx-table--exp .cx-table__row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .case-engineering--cogic .cx-table--route .cx-table__row { grid-template-columns: 4.6em minmax(0, 1fr); gap: 2px 10px; }
+  .case-engineering--cogic .cx-table--route .cx-table__row > :nth-child(3) { grid-column: 2; }
+  .case-engineering--cogic .cx-table--exp .cx-table__row--head, .case-engineering--cogic .cx-table--route .cx-table__row--head { display: none; }
+  .case-engineering--cogic .cx-chain { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .case-engineering--cogic .cx-chain ol { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0; }
+  .case-engineering--cogic .cx-node { width: auto; min-width: 7.5em; }
+  .case-engineering--cogic .cx-link { flex-direction: row; gap: 10px; min-height: 52px; width: 2px; margin-left: 28px; }
+  .case-engineering--cogic .cx-link span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: max-content; max-width: calc(100vw - 120px); text-align: left; }
+  .case-engineering--cogic .cx-link::after { width: 0; height: auto; align-self: stretch; margin: 0; border-top: 0; border-left: 2px solid #1a1a1a; }
+  .case-engineering--cogic .cx-link.is-missing::after { border-left: 2px dashed #888; }
+  .case-engineering--cogic .cx-link:not(.is-missing)::before { left: -3px; right: auto; bottom: 0; transform: rotate(135deg); }
+  .case-engineering--cogic .cx-hero-metric__main { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .case-engineering--cogic .cx-compare__row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .case-engineering--cogic .cx-compare__bar { grid-column: 1 / -1; grid-row: 2; }
+  .case-engineering--cogic .cx-steps, .case-engineering--cogic .cx-path { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .case-engineering--cogic .cx-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-engineering--cogic .cx-levels li { flex-direction: column; gap: 2px; }
+  .case-engineering--cogic .cx-levels li:nth-child(3) { border-left: 0; }
+  .case-engineering--cogic .cx-levels li:nth-child(n+3) { border-top: 1px solid #bbb; }
+}
