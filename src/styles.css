@@ -6067,3 +6067,24 @@ html::-webkit-scrollbar {
 @media (max-width: 720px) {
   .case-engineering--editorial .cx-table--ops .cx-table__row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 12px; }
 }
+.case-engineering--editorial .cx-table--python .cx-table__row { grid-template-columns: 14em minmax(0, 1fr); align-items: start; }
+.case-engineering--editorial .cx-table--python .cx-table__row > :first-child { font-weight: var(--font-bold); color: #1a1a1a; }
+.case-engineering--editorial .cx-table--research .cx-table__row { grid-template-columns: 4.5em minmax(0, 1.4fr) minmax(0, 1.2fr); align-items: start; }
+.case-engineering--editorial .cx-table--research b { font-weight: var(--font-bold); color: #1a1a1a; }
+.case-engineering--editorial .cx-shot--map img { max-width: 880px; }
+.case-engineering--editorial .cx-paperfig { display: block; width: 100%; max-width: 520px; height: auto; margin-top: 14px; border: 1px solid #ccc; background: #fff; }
+.case-engineering--editorial .cx-charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); margin: 0; }
+.case-engineering--editorial .cx-charts figure { margin: 0; }
+.case-engineering--editorial .cx-charts img { display: block; width: 100%; height: auto; border: 1px solid #ccc; background: #fff; }
+.case-engineering--editorial .cx-charts figcaption { margin-top: 8px; color: #2f2f2f; font-size: 15px; line-height: 1.55; }
+.case-engineering--editorial .cx-charts figcaption b { display: block; color: #1a1a1a; font-size: 16px; }
+.case-engineering--editorial .cx-caution { margin: 0; padding: 14px 18px; background: #efede9; border-left: 3px solid #1a1a1a; color: #2a2a2a; font-size: 16px; line-height: 1.7; }
+.case-engineering--editorial .cx-caution strong { margin-right: 6px; }
+.case-engineering--editorial .cx-foot .case-engineering__source { margin: 0 14px 0 0; }
+@media (max-width: 900px) {
+  .case-engineering--editorial .cx-charts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .case-engineering--editorial .cx-table--python .cx-table__row, .case-engineering--editorial .cx-table--research .cx-table__row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 12px; }
+}
+
