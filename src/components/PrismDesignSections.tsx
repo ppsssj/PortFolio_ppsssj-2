@@ -1,25 +1,73 @@
-import { EngineeringDetails as Details, EngineeringSummary as Summary } from "./EngineeringParts";
+import { EditorialBlock as Block, EngineeringDetails as Details } from "./EngineeringParts";
 import { ProjectVideo } from "./ProjectVideo";
 
 const repo = "https://github.com/ppsssj/PrismDesign/blob/f07ff9e1c192cd3aa4dba600086f6a249f3fd27d/";
 
+const families = [
+  ["TOP", "Texture · 2D 이미지", "noise, ramp, lookup, constant, transform, level, hsvAdjust, blur, edgeDetect, 합성(over · add · multiply · screen · subtract), textTop, output"],
+  ["CHOP", "Channels · 입력 신호", "audioIn, fft, mouseIn, math, noiseCh, lfo, movieAudioIn, handsChop"],
+  ["SOP", "Geometry · 메시", "sphere, grid, noise, torus, merge"],
+];
+
+const signalFlow = [
+  { label: "입력", sub: "오디오 · 마우스 · 웹캠(손)" },
+  { label: "CHOP 채널", sub: "0~1로 정규화된 값" },
+  { label: "파라미터 덮어쓰기", sub: "대상 노드의 chop 핸들로 연결" },
+  { label: "TOP · SOP 평가", sub: "출력에서 입력 방향으로" },
+  { label: "Canvas 2D", sub: "노드 프리뷰 · 최종 출력" },
+];
+
 export function PrismDesignEngineering() {
   return (
-    <section className="project-case-section case-engineering" id="engineering">
+    <section className="project-case-section case-engineering case-engineering--editorial" id="engineering">
       <div className="inner">
         <div className="project-case-section__heading">
           <p>Engineering</p>
           <h2>입력이 비주얼을 움직이는 노드 런타임</h2>
           <p className="case-section-description">노드 그래프를 실시간으로 평가하는 방식과 구현의 한계를 함께 기록했습니다.</p>
         </div>
-        <article className="case-eng-block" id="runtime">
-          <p className="case-engineering__label">Node Runtime</p>
-          <h3>그래프를 평가해 프리뷰를 그리고, 입력으로 파라미터를 움직이기</h3>
-          <Summary
-            problem="오디오, 마우스, 손 입력이 프레임마다 파라미터를 바꾸는데, 노드마다 미니 프리뷰까지 그려야 합니다. 같은 노드를 여러 번 계산하면 실시간성이 떨어집니다."
-            solution="출력 노드에서 입력 방향으로 거슬러 올라가며 필요한 노드만 평가하고, 프레임마다 결과를 캐시해 같은 노드는 한 번만 계산합니다. TOP·SOP 오퍼레이터는 종류별 레지스트리로 등록해 노드를 추가해도 평가 코드를 건드리지 않게 했고, bypass한 노드는 입력을 그대로 통과시킵니다. CHOP 채널을 연결하면 대상 노드의 파라미터를 덮어써 오디오·마우스·손 입력이 비주얼을 움직입니다."
-            result="오디오 반응형 비주얼과 손 제스처 제어를 브라우저에서 시연할 수 있습니다."
-          />
+
+        <Block id="runtime" label="Node Runtime" title="그래프의 연결을 실시간 실행으로 바꾸다" lead="편집 화면과 데이터 평가, 렌더링을 분리해 노드의 조합을 시각적 결과로 연결했습니다.">
+          <div className="cx-sub">
+            <h4>구현된 노드 <small>저장소의 오퍼레이터 레지스트리 기준</small></h4>
+            <div className="cx-table cx-table--ops" role="table" aria-label="TOP, CHOP, SOP 계열의 구현된 노드">
+              {families.map(([name, role, nodes]) => (
+                <div className="cx-table__row" role="row" key={name}>
+                  <span role="cell">{name}<small>{role}</small></span><span role="cell">{nodes}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="cx-flowrows">
+            <div className="cx-flowrow">
+              <span className="cx-flowrow__tag">입력 → 비주얼</span>
+              <ol className="cx-flow cx-flow--dark cx-flow--terse">
+                {signalFlow.map((step) => (
+                  <li key={step.label}><strong>{step.label}</strong><small>{step.sub}</small></li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <p className="cx-note cx-note--solo">출력 노드에서 입력 방향으로 거슬러 올라가며 필요한 노드만 평가하고, 같은 프레임에서는 같은 노드의 결과를 캐시해 다시 계산하지 않습니다. 기능별 구현은 오퍼레이터 레지스트리로 분리했고, bypass한 노드는 입력을 그대로 통과시킵니다. 손 추적(Hands CHOP)은 MediaPipe 랜드마크를 핀치·위치·손 펼침 정도·손가락 수 등 13개 채널로 바꿔 줍니다.</p>
+
+          <div className="cx-split cx-split--even" aria-label="팀 프로젝트의 역할 구분">
+            <section>
+              <p className="cx-split__tag">2인 팀 프로젝트 · 내가 맡은 부분</p>
+              <ul>
+                <li>기획, 서비스 구조 설계</li>
+                <li>UI/UX, 주요 프론트엔드 화면과 인터랙션</li>
+              </ul>
+            </section>
+            <section className="is-research">
+              <p className="cx-split__tag">팀원이 맡은 부분</p>
+              <ul>
+                <li>Express 인증과 그래프 저장 백엔드</li>
+              </ul>
+              <p className="cx-split__caveat">위 런타임은 팀 저장소의 구현 내용이며, 제 단독 성과를 뜻하지 않습니다.</p>
+            </section>
+          </div>
+
           <Details
             summary="구현 범위와 한계"
             sources={[
@@ -29,14 +77,12 @@ export function PrismDesignEngineering() {
             ]}
           >
             <ul className="case-engineering__points">
-              <li>Hands CHOP은 MediaPipe의 손 랜드마크를 핀치, 손 펼침 정도, 손가락 수 등 13개 채널로 정규화합니다.</li>
               <li>Canvas 2D로 렌더링하며 WebGL은 쓰지 않습니다. 노드 수, 프리뷰 해상도, Hands 사용에 따라 FPS가 달라지며 측정하지 않았습니다.</li>
-              <li>README의 dirty-flag 증분 평가와 OffscreenCanvas 분리는 최적화 방향이며, 현재 코드는 프레임별 캐시로 평가합니다.</li>
+              <li>README의 dirty-flag 증분 평가와 OffscreenCanvas 분리는 개선 방향이며, 현재 코드는 프레임별 캐시로 평가합니다.</li>
               <li>MediaPipe 모델은 CDN에서 불러옵니다. fileIn, envelope 오퍼레이터는 아직 구현되지 않았습니다.</li>
-              <li>백엔드(Express, 인증, 그래프 저장)는 팀원이 담당했습니다.</li>
             </ul>
           </Details>
-        </article>
+        </Block>
       </div>
     </section>
   );

@@ -6060,3 +6060,10 @@ html::-webkit-scrollbar {
   .case-engineering--editorial .cx-queue { grid-template-columns: minmax(0, 1fr); }
   .case-engineering--editorial .cx-cmp__panel { padding: 14px 16px; }
 }
+
+/* PrismDesign / Traffic Noise additions */
+.case-engineering--editorial .cx-table--ops .cx-table__row { grid-template-columns: 11em minmax(0, 1fr); align-items: start; }
+.case-engineering--editorial .cx-table--ops .cx-table__row > :first-child { font-weight: var(--font-bold); color: #1a1a1a; }
+@media (max-width: 720px) {
+  .case-engineering--editorial .cx-table--ops .cx-table__row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 12px; }
+}
