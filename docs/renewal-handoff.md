@@ -1,6 +1,6 @@
 # 포트폴리오 개편 인수인계
 
-기록일: 2026-12-27
+기록일: 2026-12-27 (최신 상태는 맨 아래 "2026-12-28 Case Study 고도화 병합·배포" 참고)
 
 ## 현재 상태와 작업 원칙
 
@@ -174,3 +174,37 @@
 - **운영 검증(https://ppsssj.is-a.dev, 실제 Edge)**: 메인 + 상세 8개를 1440px·390px로 방문해 18조합 모두 가로 넘침 0, 페이지·콘솔 오류 0, 깨진 이미지·영상 0, 4xx 응답 0. `/api/marketplace-stats` 200(운영 서버리스 함수, 확장 3개, updatedAt 2026-12-27T16:50Z)이며 메인·Cogic·Git Effects 페이지에서 정상 호출됐다. 카드·상세 영상 포함 미디어 17개 200. PDF 9개 모두 200 · `application/pdf` · 파일 크기 일치. 링크 72개(외부 62, 내부 10)를 확인했고 응답하지 않은 3건은 Marketplace 항목 페이지가 파이썬 요청을 404로 거부한 것이며 curl로 재확인하면 모두 200이다.
 - **확인하지 못한 것**: 변경한 `api/marketplace-stats.js`의 부분 실패·캐시 헤더 동작은 운영에서 의도적으로 실패시켜 보지 않았다(정상 응답만 확인). 실제 모바일 기기와 Firefox/Safari는 확인하지 못했다.
 - **후속(승인된 보류 항목)**: `npm audit` 취약점 4건(강제 업데이트는 하지 않음), Case Study PDF 최신화, 신규 영상 촬영, 미사용 자산 정리. 사실 확인 목록은 위 "최종 확인 목록" 참고.
+
+## 2026-12-28 Case Study 고도화 병합·배포
+
+사용자의 최종 승인 후 병합하고 배포했다. 위 구간별 인수인계(Peephole 미커밋 등)는 당시 기록이며, 현재 상태는 이 절이 기준이다.
+
+### 변경 내용
+
+- **Engineering 개편**: Cogic, Peephole, GraphMind, InfiniteDesk, PrismDesign, Traffic Noise 상세 페이지를 공통 편집 레이아웃(`case-engineering--editorial`, 공통 컴포넌트 `EditorialBlock`·`EngineeringDetails`, 스타일 `.cx-*`)으로 다시 구성했다. 좌측 상단 제목, 본문 16~18px, 표 내부 15~16px, 접이식 상세를 쓴다. 프로젝트별 콘텐츠는 각 `*Engineering.tsx`·`*Sections.tsx`에 있다. Git Reflow는 접이식 글자 크기·색만 맞췄고 Git Effects는 변경하지 않았다.
+- **사실 정정**: Peephole 스토어 상태를 "v0.3.0 게시 확인(공개 스토어 페이지 기준 0.3.0, 업데이트 2026-10-19, 2026-12-28 확인)"으로 바꿨다. GraphMind의 "그 점을 지나는 수식" 표현은 근사(최소제곱·보정항) 설명으로 고쳤다. Peephole 기간은 `2026.08 - 2026.11`, Cogic·InfiniteDesk v0.3.0 날짜는 일 단위(2026.12.14, 2026.08.24)로 PDF와 맞췄다.
+- **메인 페이지**: 위쪽 4개 카드(Peephole, Cogic, GraphMind, InfiniteDesk)에 한 줄 설명을 노출한다(`#highlights … .card-slide__description`). 아래 4개 카드는 기존대로 숨김이다.
+- **자산**: PrismDesign 스크린샷 2개와 Traffic Noise 지도 1개를 WebP로 교체했다(합계 약 2.6 MB → 약 230 KB). 원본 PNG 3개는 남아 있으며 이제 미사용이다. GraphMind 조작 전후 프레임 2장(`direct-before.jpg`, `direct-after.jpg`)은 기존 시연 영상에서 추출했다.
+- Case Study PDF 6개는 이전 배포(`d9fb3f0`)에서 최종본으로 교체됐고 이번에는 수정하지 않았다.
+
+### 병합·배포
+
+- `feat/case-study-engineering`을 `main`에 fast-forward 병합했다(`119f268` → `0a892f9`, 10개 커밋). 병합 전 `origin/main`은 브랜치보다 앞선 커밋이 없었고 충돌도 없었다. 병합 전 `tsc --noEmit`과 `vite build`가 통과했다.
+- 배포는 기존 Vercel Git 연동(main push → production)이다. 배포 `dpl_Fmxdvoypfn7udnGJAhNxU1P3yJNb`, 커밋 `0a892f943b0601365489a3914da4bf77d4433316`, 상태 READY.
+- **직전 운영 배포(롤백 후보)**: `dpl_DyonbL2k5MeRi32jgQQCKmHS1qSv`(커밋 `119f268`, Records 목차 강조 배포).
+- 이후 이 문서 갱신 커밋이 push되어 문서만 바뀐 배포가 한 번 더 생긴다(코드 동일).
+
+### 운영 검증 (https://ppsssj.is-a.dev, https://ppsssj.vercel.app)
+
+- 두 주소 모두 새 번들(`index-Bk-tYzR9.js`)을 서빙하는 것을 확인한 뒤, 메인과 상세 8개를 1440px·390px로 방문했다(36조합). 가로 넘침 0, 깨진 이미지 0, 콘솔·페이지 오류 0, 4xx 응답 0.
+- 메인: 위쪽 4개 카드 설명이 보이고 아래 4개는 숨김. 영상 3개 재생, `/api/marketplace-stats` 200.
+- 상세: 6개 프로젝트의 새 Engineering 영역이 렌더링됨. 영상 재생(Cogic 3, Peephole 1, GraphMind 3, InfiniteDesk 1, PrismDesign 2), Case Study PDF 7개 200·`application/pdf`(Git Effects는 PDF 없음). WebP 자산 200·`image/webp`.
+- 코드의 외부 링크 55개는 모두 200이었다(배포 전 확인).
+
+### 후속 수정 사항 (이번 범위 밖)
+
+- **Peephole Case Study PDF 7쪽 각주**: "현재 운영·스토어 게시 상태 미확인"이 남아 있다. 스토어 v0.3.0 게시는 확인했으므로(운영 서버 배포 상태는 여전히 미확인) 다음 PDF 편집본에서 고쳐야 한다. PDF는 이번에 수정하지 않았다.
+- 확인하지 못한 것: Peephole 운영 서버의 현재 배포 상태(Release 본문과 릴리스 준비 문서가 서로 다름), Git Reflow 확장의 스토어 게시 여부, 수상 공식 명칭과 증빙, 자기소개서와의 대조(저장소에 자기소개서가 없음), Traffic Noise의 10종 그래프 실험 기록(코드에서 찾지 못해 사용하지 않음).
+- 정리 대상: 미사용 PNG(WebP로 교체한 3개 포함)와 기존 미사용 자산 목록(`docs/review/unused-assets-candidates.md`), 개편 이후 남은 `!isRenewal` 구 레이아웃 분기, `npm audit` 취약점 4건(강제 업데이트 안 함).
+- 개발 중 Vite 개발 서버가 파일을 연속 교체한 직후 빈 모듈을 캐시해 빈 화면을 보인 적이 있다. 서버 재시작으로 해결되며 코드 문제가 아니다.
+
