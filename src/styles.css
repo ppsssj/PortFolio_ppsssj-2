@@ -6091,3 +6091,15 @@ html::-webkit-scrollbar {
 /* Git Reflow: align the collapsible detail text with the editorial case studies (minimal) */
 .project-case-page--git-reflow .case-details summary { color: #1a1a1a; font-size: 16px; }
 .project-case-page--git-reflow .case-engineering__points { font-size: 16px; }
+
+/* Main page: one short line of intent under each of the four primary project cards. */
+#highlights .gallery-site li:not(.gallery-site__secondary) .card-slide__description {
+  display: block;
+  max-width: 38em;
+  margin: 10px 0 0;
+  color: #3a3a3a;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}

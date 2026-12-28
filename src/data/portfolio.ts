@@ -327,7 +327,7 @@ export const peepholeProjectCard: HighlightCard = {
   category: "DEVELOPER TOOL / Browser Extension",
   typeLabel: "Developer Tool / Chrome",
   description:
-    "GitHub 저장소의 실행 조건을 분석하고 격리된 환경에서 미리보는 Chrome 확장입니다. 정적 프런트엔드와 제한된 형태의 풀스택 프리뷰를 지원합니다.",
+    "개발 환경 구성 없이 GitHub 프로젝트를 실행하는 미리보기 서비스입니다.",
   image: "/assets/Peephole/peephole-demo.gif",
   cardVideo: { src: "/assets/Peephole/peephole-card.mp4", poster: "/assets/Peephole/peephole-card-poster.jpg" },
   previewImage: "/assets/Peephole/peephole_demo_img.png",
@@ -354,7 +354,7 @@ export const peepholeProjectCard: HighlightCard = {
       "systemd",
       "AWS EC2",
     ],
-    period: "2026.08 - 현재",
+    period: "2026.08 - 2026.11",
     overview:
       "Peephole은 공개 GitHub 저장소를 clone하지 않고 분석하고 미리보는 Chrome 확장과 격리형 프리뷰 서비스입니다. 정적 프런트엔드 프리뷰와, Vite + React와 Express 조합에 한정한 풀스택 프리뷰를 구현했습니다.",
     problem:
@@ -384,7 +384,7 @@ export const infiniteDeskProjectCard: HighlightCard = {
   category: "DESKTOP APPLICATION / Window Management",
   typeLabel: "Desktop / Windows",
   description:
-    "실행 중인 Windows 앱 창을 하나의 작업 공간에서 미리보고, 캔버스에서 배치한 뒤 실제 데스크톱 레이아웃으로 다시 적용하는 데스크톱 컨트롤러입니다.",
+    "실제 Windows 작업 공간을 하나의 가상 캔버스에서 관리하는 데스크톱 애플리케이션입니다.",
   image: "/assets/InfiniteDesk/infinitedesk_demo.gif",
   cardVideo: { src: "/assets/InfiniteDesk/infinitedesk-card.mp4", poster: "/assets/InfiniteDesk/infinitedesk-card-poster.jpg" },
   detailImages: [
@@ -473,7 +473,7 @@ const highlightCardsSource: HighlightCard[] = [
     category: "DEVELOPER TOOL / Code Visualization",
     typeLabel: "Developer Tool / VS Code",
     description:
-      "TypeScript/JavaScript 코드베이스의 구조, 호출 관계, 데이터 흐름, 프레임워크 의미 정보를 VS Code 안에서 인터랙티브 그래프로 탐색할 수 있도록 만든 코드 시각화 확장입니다.",
+      "복잡한 코드 구조와 관계를 시각적으로 탐색하는 개발자 도구입니다.",
     image: "/assets/Cogic/cogic-card-poster.jpg",
     cardVideo: { src: "/assets/Cogic/cogic-card.mp4", poster: "/assets/Cogic/cogic-card-poster.jpg" },
     previewImage: "/assets/Cogic/graph-explorer-p25.png",
@@ -557,7 +557,7 @@ const highlightCardsSource: HighlightCard[] = [
     category: "WEB APPLICATION / Interactive Visualization",
     typeLabel: "Web App / 2D·3D",
     description:
-      "수식과 그래프를 양방향으로 연결하는 2D·3D 수학 워크스페이스입니다. 그래프를 직접 조작하고 자연어로 분석한 결과를 Vault에 저장해 이어서 작업합니다.",
+      "수식과 그래프를 양방향으로 연결하는 AI 기반 수학 워크스페이스입니다.",
     image: "/assets/GraphMind/GraphMind.png",
     detailImages: [
       "/assets/GraphMind/GraphMind.png",
@@ -610,8 +610,8 @@ const highlightCardsSource: HighlightCard[] = [
     cardVideo: { src: "/assets/PrismDesign/prismdesign-card.mp4", poster: "/assets/PrismDesign/prismdesign-card-poster.jpg" },
     previewImage: "/assets/PrismDesign/PrismDesign-poster.png",
     detailImages: [
-      "/assets/PrismDesign/PrismDesign_assets1.png",
-      "/assets/PrismDesign/PrisimDesign_main.png",
+      "/assets/PrismDesign/PrismDesign_assets1.webp",
+      "/assets/PrismDesign/PrisimDesign_main.webp",
       "/assets/PrismDesign/PrismDesign_list.png",
     ],
     caseStudyPdf: {
@@ -647,9 +647,9 @@ const highlightCardsSource: HighlightCard[] = [
     description:
       "도시 교통 소음 메타데이터로 자동차, 이륜자동차, 열차별 소음 수준을 예측하고, 지도에서 24시간 소음 프로파일과 주요 영향 요인을 보여 주는 예측 시스템입니다.",
     image:
-      "/assets/TrafficNoisePredictionSystem/Traffic Noise Prediction System.png",
+      "/assets/TrafficNoisePredictionSystem/Traffic Noise Prediction System.webp",
     detailImages: [
-      "/assets/TrafficNoisePredictionSystem/Traffic Noise Prediction System.png",
+      "/assets/TrafficNoisePredictionSystem/Traffic Noise Prediction System.webp",
       "/assets/TrafficNoisePredictionSystem/Traffic-Noise-Prediction-System2.png",
       "/assets/TrafficNoisePredictionSystem/Traffic-Noise-Prediction-System4.png",
     ],
@@ -767,7 +767,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       problemDescription: "여러 창을 오가며 작업할 때 반복되는 배치 작업을, 실제 데스크톱 창을 직접 다루는 도구로 풀고자 했습니다.",
       role: "Electron 앱 구조 · 캔버스 UI · Win32/DWM 네이티브 호스트 연동 · 설치 파일 배포 (개인 프로젝트)",
       keyResults: [
-        { value: "v0.3.0", label: "Windows 설치 파일 GitHub Release · v0.1.0 ~ v0.3.0 (2026.08)" },
+        { value: "v0.3.0", label: "Windows 설치 파일 GitHub Release · v0.1.0 ~ v0.3.0 (v0.3.0은 2026.08.24)" },
         { value: "Win32 · DWM", label: "실행 중인 창의 실시간 미리보기와 실제 창 이동·입력 전달" },
         { value: "81 tests", label: "순수 로직 Vitest 8개 파일 · typecheck와 함께 Windows에서 재실행해 통과 확인" },
       ],
@@ -847,7 +847,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       problemDescription: "흩어진 코드 관계를 편집기 안에서 이해하고 다시 원본으로 이동하는 흐름을 설계했습니다.",
       role: "정적 분석 · 그래프 시각화 · 확장 프로그램 설계 및 개발",
       keyResults: [
-        { value: "v0.3.0", label: "VS Code Marketplace 안정화 릴리스 · 2026.12" },
+        { value: "v0.3.0", label: "VS Code Marketplace 안정화 릴리스 · 2026.12.14" },
         { value: "−71.1%", label: "활성 편집 조건의 analyzer 중앙값 · 캐시 재측정" },
         { value: "우수상", label: "2026 SCHU AI·SW Festival 연계 학과 우수작품 시상" },
       ],
@@ -1196,7 +1196,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
         { value: "장려상", label: "2025 BLEP 데이터 활용 경진대회 · 2025.11" },
         { value: "3 models", label: "자동차·이륜자동차·열차별 CatBoost 회귀 모델과 Top-15 요인 분석" },
       ],
-      resultsNote: "논문은 공동 저자 1명(송유정, 순천향대 컴퓨터소프트웨어공학과)과 함께 썼습니다. 대회의 팀 구성과 개인 역할, 수상의 공식 명칭은 확인되지 않았고, 예측 성능 수치는 싣지 않았습니다.",
+      resultsNote: "논문은 공동 저자 1명(송유정, 순천향대 컴퓨터소프트웨어공학과)과 함께 썼습니다. 예측 성능 수치는 싣지 않았습니다.",
       solutionPoints: [
         { title: "교통수단별 모델", body: "자동차, 이륜자동차, 열차를 나누어 CatBoost 모델을 학습해 교통수단마다 다른 소음 특성을 반영합니다." },
         { title: "24시간 예측", body: "지도에서 고른 지점의 0~23시 예측값을 한 번에 계산해 곡선으로 보여 줍니다." },
