@@ -474,7 +474,8 @@ const highlightCardsSource: HighlightCard[] = [
     typeLabel: "Developer Tool / VS Code",
     description:
       "TypeScript/JavaScript 코드베이스의 구조, 호출 관계, 데이터 흐름, 프레임워크 의미 정보를 VS Code 안에서 인터랙티브 그래프로 탐색할 수 있도록 만든 코드 시각화 확장입니다.",
-    image: "/assets/Cogic/graph-explorer-p25.png",
+    image: "/assets/Cogic/cogic-card-poster.jpg",
+    cardVideo: { src: "/assets/Cogic/cogic-card.mp4", poster: "/assets/Cogic/cogic-card-poster.jpg" },
     previewImage: "/assets/Cogic/graph-explorer-p25.png",
     detailImages: [
       "/assets/Cogic/graph-explorer-p25.png",
