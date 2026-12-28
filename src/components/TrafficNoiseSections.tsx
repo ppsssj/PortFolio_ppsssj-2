@@ -75,7 +75,7 @@ export function TrafficNoiseImplementation() {
           </div>
 
           <figure className="cx-shot cx-shot--map">
-            <img src={`${IMG}Traffic Noise Prediction System.png`} width={945} height={487} loading="lazy" alt="서울 지도와 시간대별 소음 예측, 원인 분석 패널이 보이는 화면" />
+            <img src={`${IMG}Traffic Noise Prediction System.webp`} width={945} height={487} loading="lazy" alt="서울 지도와 시간대별 소음 예측, 원인 분석 패널이 보이는 화면" />
             <figcaption>지도의 마커를 옮기면 API를 호출해 0~23시 예측 곡선과 주요 기여도(Top-5)가 갱신됩니다. 좌표는 서울 범위만 허용합니다.</figcaption>
           </figure>
 
@@ -117,7 +117,6 @@ export function TrafficNoiseImplementation() {
           <p className="cx-foot">
             <a className="case-engineering__source" href="/data/docs/thesis/2025박성진데이터사이언스학회동계.pdf" target="_blank" rel="noreferrer">논문 PDF ↗</a>
             <a className="case-engineering__source" href="https://www.manuscriptlink.com/society/kds/conference/kads2025_winter/notice/article/1290" target="_blank" rel="noreferrer">학회 논문집 공지 ↗</a>
-            수상명은 저장소 README의 표기를 따랐습니다. 대회의 팀 구성과 개인 역할은 확인하지 못했습니다.
           </p>
         </Block>
       </div>

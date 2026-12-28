@@ -64,7 +64,6 @@ export function PrismDesignEngineering() {
               <ul>
                 <li>Express 인증과 그래프 저장 백엔드</li>
               </ul>
-              <p className="cx-split__caveat">위 런타임은 팀 저장소의 구현 내용이며, 제 단독 성과를 뜻하지 않습니다.</p>
             </section>
           </div>
 
@@ -103,7 +102,7 @@ export function PrismDesignExperience() {
               <h3>노드 그래프 에디터</h3>
               <p>왼쪽 라이브러리에서 TOP·CHOP·SOP 오퍼레이터를 골라 연결하고, 노드마다 미니 프리뷰로 중간 결과를 확인합니다.</p>
             </div>
-            <img className="case-video" src="/assets/PrismDesign/PrismDesign_assets1.png" width={1917} height={908} loading="lazy" alt="노드 그래프와 프리뷰가 보이는 PrismDesign 스튜디오 화면" />
+            <img className="case-video" src="/assets/PrismDesign/PrismDesign_assets1.webp" width={1917} height={908} loading="lazy" alt="노드 그래프와 프리뷰가 보이는 PrismDesign 스튜디오 화면" />
           </article>
           <article className="case-feature">
             <div className="case-feature__copy">
