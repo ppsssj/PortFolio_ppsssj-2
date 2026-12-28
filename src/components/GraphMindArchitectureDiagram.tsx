@@ -1,7 +1,7 @@
-const W = 900;
+const W = 960;
 const H = 380;
 const NODE_H = 88;
-const COL = { client: 20, api: 340, store: 650 };
+const COL = { client: 20, api: 360, store: 700 };
 const NODE_W = 230;
 const ROW = { top: 40, bottom: 250 };
 
@@ -26,7 +26,7 @@ function Badge({ x, y, n }: { x: number; y: number; n: number }) {
 
 const steps = [
   "클라이언트가 Bearer 토큰으로 인증·Vault·Studio·History API를 호출합니다. AI 기록도 History API에 저장합니다.",
-  "AuthFilter가 토큰을 확인하고, 컨트롤러와 서비스가 사용자별 리소스를 메모리 저장소에서 처리합니다.",
+  "AuthFilter가 Bearer 토큰으로 사용자를 확인하고, 컨트롤러와 서비스가 사용자별 리소스를 메모리 저장소에서 처리합니다.",
   "AI Panel이 현재 그래프 문맥과 요청을 Node.js 프록시로 보내고, 응답의 JSON 명령 중 허용 목록을 통과한 동작만 실행합니다.",
   "프록시는 서버 환경변수의 키로 LLM을 호출하고 응답을 그대로 전달합니다.",
 ];
@@ -37,7 +37,7 @@ export function GraphMindArchitectureDiagram() {
   const botMid = ROW.bottom + NODE_H / 2;
   const trunkX = COL.client + NODE_W + 40;
   return (
-    <figure className="case-arch case-arch--compact">
+    <figure className="case-arch">
       <div className="arch-diagram arch-diagram--wide case-arch__scroll" role="img" aria-label="GraphMind 구조: React 클라이언트가 Spring Boot API와 통신하고, AI 요청은 Node.js 프록시를 거쳐 LLM으로 전달되는 흐름">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" style={{ minWidth: 760 }}>
           <defs>
@@ -56,8 +56,8 @@ export function GraphMindArchitectureDiagram() {
 
           <Node x={COL.client} y={clientY} title="React Client" sub="Studio · Vault · AI Panel" />
           <Node x={COL.api} y={ROW.top} title="Spring Boot API" sub="AuthFilter · Controller · Service" />
-          <Node x={COL.store} y={ROW.top} title="In-memory Store" sub="사용자 · Vault · Studio · History" />
-          <Node x={COL.api} y={ROW.bottom} title="AI Proxy" sub="Node.js · Express" />
+          <Node x={COL.store} y={ROW.top} title="In-memory Store" sub="사용자 · Vault · Studio · 이력" />
+          <Node x={COL.api} y={ROW.bottom} title="AI Proxy" sub="Node.js · 로컬 개발용" />
           <Node x={COL.store} y={ROW.bottom} title="LLM API" sub="외부 모델 서비스" />
 
           <Badge x={trunkX + 25} y={topMid} n={1} />

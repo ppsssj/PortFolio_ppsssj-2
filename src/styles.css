@@ -5927,3 +5927,86 @@ html::-webkit-scrollbar {
   .case-engineering--editorial .cx-disk__note { font-size: 22px; }
   .case-engineering--editorial .cx-disk__panel { padding: 16px 16px 14px; }
 }
+
+/* GraphMind additions to the editorial engineering layout */
+.case-engineering--editorial .cx-flowrows { display: grid; gap: 14px; }
+.case-engineering--editorial .cx-flowrow { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 16px; align-items: center; }
+.case-engineering--editorial .cx-flowrow__tag { color: #3a3a3a; font-size: 14px; font-weight: var(--font-bold); }
+.case-engineering--editorial .cx-flow { display: flex; margin: 0; padding: 0; list-style: none; gap: 30px; }
+.case-engineering--editorial .cx-flow li { position: relative; flex: 1 1 0; min-width: 0; padding: 12px 14px; border: 1px solid #1a1a1a; background: #fff; }
+.case-engineering--editorial .cx-flow li + li::before { content: ""; position: absolute; left: -24px; top: 50%; width: 18px; border-top: 2px solid #1a1a1a; }
+.case-engineering--editorial .cx-flow li + li::after { content: ""; position: absolute; left: -9px; top: calc(50% - 4px); width: 7px; height: 7px; border-top: 2px solid #1a1a1a; border-right: 2px solid #1a1a1a; transform: rotate(45deg); }
+.case-engineering--editorial .cx-flow strong { display: block; font-size: 16px; line-height: 1.4; }
+.case-engineering--editorial .cx-flow small { display: block; margin-top: 2px; color: #4a4a4a; font-size: 13px; line-height: 1.45; }
+.case-engineering--editorial .cx-flow--dark li { background: #1a1a1a; color: #f5f1ea; }
+.case-engineering--editorial .cx-flow--dark small { color: #cfc9c0; }
+
+.case-engineering--editorial .cx-lanes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 30px; row-gap: 8px; }
+.case-engineering--editorial .cx-lanes__label { margin: 0; padding-bottom: 6px; border-bottom: 2px solid #1a1a1a; color: #1a1a1a; font-size: 13px; font-weight: var(--font-bold); }
+.case-engineering--editorial .cx-lanes__label.is-ai { grid-column: 1 / span 3; border-bottom-style: dashed; }
+.case-engineering--editorial .cx-lanes__label.is-app { grid-column: 4 / span 2; }
+.case-engineering--editorial .cx-lanes__steps { display: contents; margin: 0; padding: 0; list-style: none; }
+.case-engineering--editorial .cx-lanes__steps li { position: relative; min-width: 0; padding: 12px 14px; border: 1px solid #1a1a1a; }
+.case-engineering--editorial .cx-lanes__steps li.is-ai { background: #e6e3dd; }
+.case-engineering--editorial .cx-lanes__steps li.is-app { background: #1a1a1a; color: #f5f1ea; }
+.case-engineering--editorial .cx-lanes__steps li + li::before { content: ""; position: absolute; left: -24px; top: 50%; width: 18px; border-top: 2px solid #1a1a1a; }
+.case-engineering--editorial .cx-lanes__steps li + li::after { content: ""; position: absolute; left: -9px; top: calc(50% - 4px); width: 7px; height: 7px; border-top: 2px solid #1a1a1a; border-right: 2px solid #1a1a1a; transform: rotate(45deg); }
+.case-engineering--editorial .cx-lanes__tag { display: none; font-style: normal; }
+.case-engineering--editorial .cx-lanes__steps strong { display: block; font-size: 16px; line-height: 1.4; }
+.case-engineering--editorial .cx-lanes__steps small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: #4a4a4a; }
+.case-engineering--editorial .cx-lanes__steps li.is-app small { color: #cfc9c0; }
+
+.case-engineering--editorial .cx-aisplit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.case-engineering--editorial .cx-code { margin: 0; padding: 16px 18px; background: #151515; color: #f5f1ea; font: 14px/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-x: auto; }
+.case-engineering--editorial .cx-table--manip .cx-table__row { grid-template-columns: 6em 11em minmax(0, 1fr); align-items: start; }
+.case-engineering--editorial .cx-table--manip .cx-table__row > :first-child { font-weight: var(--font-bold); color: #1a1a1a; }
+.case-engineering--editorial .cx-table--api .cx-table__row { grid-template-columns: 7em minmax(0, 1.5fr) minmax(0, 1.3fr); align-items: start; }
+.case-engineering--editorial .cx-table--api .cx-table__row > :first-child { font-weight: var(--font-bold); color: #1a1a1a; }
+.case-engineering--editorial .cx-table code { font: 14px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; }
+.case-engineering--editorial .cx-levels--wide strong { font-size: 16px; line-height: 1.4; }
+.case-engineering--editorial .cx-limits { padding: 18px 22px; background: #efede9; border-left: 3px solid #1a1a1a; }
+.case-engineering--editorial .cx-limits h4 { margin: 0 0 6px; font-size: 17px; }
+.case-engineering--editorial .cx-limits p { margin: 0; color: #2a2a2a; font-size: 16px; line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .case-engineering--editorial .cx-aisplit { grid-template-columns: minmax(0, 1fr); }
+  .case-engineering--editorial .cx-flowrow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .case-engineering--editorial .cx-flow { flex-direction: column; gap: 24px; }
+  .case-engineering--editorial .cx-flow li { padding: 10px 14px; }
+  .case-engineering--editorial .cx-flow li + li::before { left: 24px; top: -22px; width: 0; height: 18px; border-top: 0; border-left: 2px solid #1a1a1a; }
+  .case-engineering--editorial .cx-flow li + li::after { left: 21px; top: -9px; transform: rotate(135deg); }
+  .case-engineering--editorial .cx-lanes { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .case-engineering--editorial .cx-lanes__label { display: none; }
+  .case-engineering--editorial .cx-lanes__tag { display: block; margin-bottom: 2px; font-size: 12px; font-weight: var(--font-bold); letter-spacing: .04em; opacity: .75; }
+  .case-engineering--editorial .cx-lanes__steps { display: contents; }
+  .case-engineering--editorial .cx-lanes__steps li { margin-top: 24px; padding: 10px 14px; }
+  .case-engineering--editorial .cx-lanes__steps li:first-child { margin-top: 0; }
+  .case-engineering--editorial .cx-lanes__steps li + li::before { left: 24px; top: -22px; width: 0; height: 18px; border-top: 0; border-left: 2px solid #1a1a1a; }
+  .case-engineering--editorial .cx-lanes__steps li + li::after { left: 21px; top: -9px; transform: rotate(135deg); }
+}
+@media (max-width: 720px) {
+  .case-engineering--editorial .cx-table--manip .cx-table__row, .case-engineering--editorial .cx-table--api .cx-table__row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 12px; }
+  .case-engineering--editorial .cx-table--manip .cx-table__row--head { display: none; }
+}
+
+.case-engineering--editorial .cx-beforeafter { margin: 0; }
+.case-engineering--editorial .cx-beforeafter__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.case-engineering--editorial .cx-beforeafter img { display: block; width: 100%; height: auto; border: 1px solid #1a1a1a; background: #0d1117; }
+.case-engineering--editorial .cx-beforeafter p { margin: 10px 0 0; color: #2a2a2a; font-size: 16px; line-height: 1.6; }
+.case-engineering--editorial .cx-beforeafter p b { display: block; margin-bottom: 2px; font-size: 14px; letter-spacing: .02em; }
+.case-engineering--editorial .cx-beforeafter code { font: 14px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.case-engineering--editorial .cx-beforeafter figcaption { margin-top: 12px; color: #4a4a4a; font-size: 14px; line-height: 1.6; }
+.case-engineering--editorial .cx-note--solo { margin-top: 0; }
+@media (max-width: 720px) {
+  .case-engineering--editorial .cx-beforeafter__pair { grid-template-columns: minmax(0, 1fr); }
+  .case-engineering--editorial .cx-flowrow { gap: 6px; }
+  .case-engineering--editorial .cx-flow { gap: 20px; }
+  .case-engineering--editorial .cx-flow li + li::before { top: -18px; height: 14px; }
+  .case-engineering--editorial .cx-flow li + li::after { top: -8px; }
+  .case-engineering--editorial .cx-lanes__steps li { margin-top: 20px; }
+  .case-engineering--editorial .cx-block__body { gap: 22px; }
+  .case-engineering--editorial .cx-flow--terse small { display: none; }
+  .case-engineering--editorial .cx-flow--terse { gap: 18px; }
+  .case-engineering--editorial .cx-beforeafter img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 0%; }
+  .case-engineering--editorial .cx-beforeafter p { margin-top: 6px; }
+}

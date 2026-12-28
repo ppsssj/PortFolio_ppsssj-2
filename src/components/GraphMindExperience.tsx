@@ -20,7 +20,7 @@ export function GraphMindExperience() {
           <article className="case-feature">
             <div className="case-feature__copy">
               <h3>그래프 직접 조작</h3>
-              <p>곡면 위에 노드를 놓고 끌어 모양을 바꾸면, 노드를 지나는 수식으로 갱신됩니다. 조작은 Undo/Redo로 되돌릴 수 있습니다.</p>
+              <p>곡면 위에 노드를 놓고 끌어 모양을 바꾸면, 노드에 맞춰 근사한 수식으로 갱신됩니다. 조작은 Undo/Redo로 되돌릴 수 있습니다.</p>
             </div>
             <ProjectVideo src="/assets/GraphMind/direct-manipulation.mp4" poster="/assets/GraphMind/direct-manipulation-poster.jpg" label="곡면 위 노드를 끌어 수식이 갱신되는 시연" width={1440} height={682} controls />
           </article>
