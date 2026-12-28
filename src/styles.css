@@ -6088,3 +6088,6 @@ html::-webkit-scrollbar {
   .case-engineering--editorial .cx-table--python .cx-table__row, .case-engineering--editorial .cx-table--research .cx-table__row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 12px; }
 }
 
+/* Git Reflow: align the collapsible detail text with the editorial case studies (minimal) */
+.project-case-page--git-reflow .case-details summary { color: #1a1a1a; font-size: 16px; }
+.project-case-page--git-reflow .case-engineering__points { font-size: 16px; }
