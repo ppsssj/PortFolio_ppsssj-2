@@ -1441,7 +1441,7 @@ html::-webkit-scrollbar {
 .project-case-section__heading p,
 .project-case-split article > p {
   margin: 0 0 12px;
-  color: rgba(var(--color-primary-rgb), 0.55);
+  color: rgba(var(--color-primary-rgb), 0.68);
   font-size: var(--text-size-small);
   font-weight: var(--font-bold);
   letter-spacing: 0.08em;
