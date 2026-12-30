@@ -4,6 +4,7 @@ import { GitHubIcon, GmailIcon, NaverMailIcon } from "./ContactIcons";
 import { allProjectCards, connectLinks, footerGroups, getProjectSlug, navigationItems, siteMeta } from "../data/portfolio";
 import { scrollToAnchor } from "../utils/anchorScroll";
 import { resetWindowScrollToTop } from "../utils/scrollReset";
+import { getCurrentPath } from "../utils/location";
 
 const footerLinkMap: Record<string, string> = {
   ...Object.fromEntries(navigationItems.map((item) => [item.label, item.href])),
@@ -31,8 +32,8 @@ function getFooterProjectImage(project: (typeof allProjectCards)[number]) {
 }
 
 export function FooterSection() {
-  const isProjectPage = window.location.pathname.startsWith("/projects/");
-  const currentProjectSlug = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1] ?? "";
+  const isProjectPage = getCurrentPath().startsWith("/projects/");
+  const currentProjectSlug = getCurrentPath().match(/^\/projects\/([^/]+)\/?$/)?.[1] ?? "";
   const currentProjectIndex = allProjectCards.findIndex((card) => getProjectSlug(card) === currentProjectSlug);
   const relatedProjects =
     currentProjectIndex >= 0

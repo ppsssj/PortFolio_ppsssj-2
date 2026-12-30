@@ -415,6 +415,11 @@ html::-webkit-scrollbar {
   border-radius: var(--rounded-large);
 }
 
+/* The item sizes to its picture (520px wide plus the figure's padding). Stated here so the space exists before it loads. */
+.head-site .gallery-site > li {
+  inline-size: min(100%, calc(520px + 2 * clamp(1.25rem, 4vw, 5rem)));
+}
+
 .head-site .box-figure {
   border-radius: var(--rounded-large);
   overflow: hidden;

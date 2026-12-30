@@ -5,11 +5,11 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { createPortal } from "react-dom";
-
+import { BodyPortal } from "./BodyPortal";
 import { GitHubIcon, GmailIcon } from "./ContactIcons";
 import { navigationItems, projectNavigationItems, type LinkItem } from "../data/portfolio";
 import { scrollToAnchor } from "../utils/anchorScroll";
+import { getCurrentPath } from "../utils/location";
 
 type SiteHeaderProps = {
   items?: LinkItem[];
@@ -30,7 +30,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
   const pendingClientXRef = useRef(0);
   const targetScrollTopRef = useRef(0);
   const isScrolled = scrollProgress > 0.5;
-  const isProjectPage = window.location.pathname.startsWith("/projects/");
+  const isProjectPage = getCurrentPath().startsWith("/projects/");
   const headerNavigationItems = items ?? (isProjectPage ? projectNavigationItems : navigationItems);
 
   const getScrollableHeight = () =>
@@ -284,7 +284,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
       </div>
     </header>
 
-      {createPortal(
+      <BodyPortal>
         <div
           ref={progressShellRef}
           className={`scroll-progress-shell${isProjectPage ? " is-project-page" : ""}${isScrolled ? " is-scrolled" : ""}${isDraggingProgress ? " is-dragging" : ""}`}
@@ -312,9 +312,8 @@ export function SiteHeader({ items }: SiteHeaderProps) {
               />
             </div>
           </div>
-        </div>,
-        document.body,
-      )}
+        </div>
+      </BodyPortal>
     </>
   );
 }

@@ -10,3 +10,5 @@ curl-*.txt
 marketplace-curl.txt
 vite.*.log
 
+
+.ssr

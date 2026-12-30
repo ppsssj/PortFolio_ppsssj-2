@@ -55,7 +55,7 @@ export function GitReflowExperience() {
               <h3>템플릿 에디터</h3>
               <p>GitHub 화면을 영역별로 나누고, 블록을 숨기거나 옮기며 색과 배경, 간격을 조정합니다.</p>
             </div>
-            <img className="case-video" src="/assets/git-reflow/gitreflow_templates_edit.png" width={1920} height={1624} loading="lazy" alt="Git Reflow 템플릿 에디터 화면" />
+            <img className="case-video" src="/assets/git-reflow/gitreflow_templates_edit.webp" width={1920} height={1624} loading="lazy" alt="Git Reflow 템플릿 에디터 화면" />
           </article>
           <article className="case-feature">
             <div className="case-feature__copy">
@@ -69,7 +69,7 @@ export function GitReflowExperience() {
               <h3>Template Network</h3>
               <p>다른 사용자가 공개한 템플릿을 둘러보고, 미리 본 뒤 내 라이브러리로 가져옵니다.</p>
             </div>
-            <img className="case-video" src="/assets/git-reflow/gitreflow_network_list.png" width={1920} height={1001} loading="lazy" alt="공개 템플릿을 탐색하는 Template Network 화면" />
+            <img className="case-video" src="/assets/git-reflow/gitreflow_network_list.webp" width={1920} height={1001} loading="lazy" alt="공개 템플릿을 탐색하는 Template Network 화면" />
           </article>
         </div>
         <p className="case-media-note">화면은 저장소 README의 스크린샷입니다.</p>
