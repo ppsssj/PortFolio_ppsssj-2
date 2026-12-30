@@ -309,7 +309,6 @@ export const projectNavigationItems: LinkItem[] = [
 
 export const socialItems: LinkItem[] = [
   { label: "GitHub", href: "https://github.com/ppsssj" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
   { label: "Gmail", href: "mailto:ppssjj020222@gmail.com" },
   { label: "Naver Mail", href: "mailto:ppssjj020222@naver.com" },
 ];
@@ -1441,7 +1440,7 @@ export const records: {
   ],
   activities: [
     {
-      period: "2025.09 – Present",
+      period: "2025.09 – 2026.12",
       title: "AICS Undergraduate Researcher",
       meta: "AICS",
       description:
