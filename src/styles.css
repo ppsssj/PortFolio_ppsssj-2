@@ -6137,3 +6137,46 @@ html::-webkit-scrollbar {
   .case-gallery__thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .case-engineering--editorial .cx-beforeafter--model .cx-beforeafter__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
+
+/* CarScope journey: the app screen stays in view while the steps scroll past it. */
+.cs-journey { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+.cs-journey__sticky { position: sticky; top: clamp(24px, 9vh, 96px); width: min(100%, calc((100vh - 250px) * 1.39)); justify-self: end; }
+.cs-journey__stage { position: relative; overflow: hidden; border-radius: var(--rounded-large); background: #0e1013; }
+.cs-journey__layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+video.cs-journey__layer { opacity: 0; transition: opacity .25s ease; }
+video.cs-journey__layer.is-ready { opacity: 1; }
+.cs-journey__drag { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; }
+.cs-journey__drag:active { cursor: grabbing; }
+.cs-journey__drag:focus-visible { outline: 3px solid #3ec6e0; outline-offset: -6px; border-radius: var(--rounded-large); }
+.cs-journey__spot { position: absolute; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; transition: box-shadow .2s ease, background .2s ease; }
+.cs-journey__spot.is-pill { border-radius: 999px; }
+.cs-journey__spot:hover { background: rgba(62, 198, 224, .16); box-shadow: 0 0 0 2px #3ec6e0; }
+.cs-journey__spot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.cs-journey__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; }
+.cs-journey__nav { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cs-journey__nav button { width: 34px; height: 34px; border: 1px solid #1a1a1a; background: transparent; color: #1a1a1a; font-size: 14px; cursor: pointer; }
+.cs-journey__nav button[aria-current="step"] { background: #1a1a1a; color: #f5f1ea; }
+.cs-journey__replay { padding: 7px 16px; border: 1px solid #1a1a1a; background: transparent; color: #1a1a1a; font-size: 14px; line-height: 1.4; cursor: pointer; }
+.cs-journey__nav button:focus-visible, .cs-journey__replay:focus-visible, .cs-journey__parts button:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; }
+.cs-journey__note { min-height: 3.2em; margin: 12px 0 0; color: #555; font-size: 14px; line-height: 1.6; }
+.cs-journey__preload { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cs-journey__steps { margin: 0; padding: 0; list-style: none; }
+.cs-journey__steps li { display: flex; flex-direction: column; justify-content: center; min-height: 78vh; opacity: .8; transition: opacity .3s ease; }
+.cs-journey__steps li.is-active { opacity: 1; }
+.cs-journey__steps li > span { color: #4a4a4a; font-size: 14px; font-weight: var(--font-bold); }
+.cs-journey__steps h3 { margin: 8px 0 14px; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.25; }
+.cs-journey__steps p { margin: 0; max-width: 34ch; color: #333; font-size: 17px; line-height: 1.7; }
+.cs-journey__steps .cs-journey__hint { margin-top: 12px; color: #1a1a1a; font-weight: var(--font-bold); }
+.cs-journey__parts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cs-journey__parts button { padding: 9px 15px; border: 1px solid #1a1a1a; background: transparent; color: #1a1a1a; font-size: 15px; line-height: 1.4; cursor: pointer; }
+.cs-journey__parts button[aria-pressed="true"] { background: #1a1a1a; color: #f5f1ea; }
+.case-subhead { margin: clamp(56px, 7vw, 104px) 0 22px; font-size: clamp(22px, 2vw, 30px); line-height: 1.3; }
+@media (max-width: 1024px) {
+  .cs-journey { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cs-journey__sticky { top: 60px; z-index: 2; width: 100%; justify-self: center; padding-bottom: 12px; background: #f8f8f8; box-shadow: 0 -10px 0 #f8f8f8; }
+  .cs-journey__stage { max-width: min(760px, calc((100vh - 60px) * .7)); margin-inline: auto; }
+  .cs-journey__steps li { justify-content: flex-start; min-height: 66vh; padding-top: 8px; }
+  .cs-journey__steps li:last-child { min-height: 44vh; }
+  .cs-journey__note { min-height: 4.8em; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-journey *, .cs-journey { transition: none !important; } }

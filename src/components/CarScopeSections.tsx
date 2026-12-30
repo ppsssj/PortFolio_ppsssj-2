@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 
+import { CarScopeJourney } from "./CarScopeJourney";
 import { EditorialBlock as Block, EngineeringDetails as Details } from "./EngineeringParts";
 import { ProjectVideo } from "./ProjectVideo";
 
@@ -145,13 +146,16 @@ export function CarScopeExperience() {
         <div className="project-case-section__heading">
           <p>Product Experience</p>
           <h2 id="experience-title">차에서 찾고, 휴대폰으로 확인합니다</h2>
-          <p className="case-section-description">외관부터 보닛 안쪽, 부품, 휴대폰 화면까지 개발하며 남긴 실제 화면입니다.</p>
+          <p className="case-section-description">실제 앱의 순서대로 따라가 보세요. 화면 안의 버튼도 눌러 볼 수 있습니다.</p>
         </div>
+        <CarScopeJourney />
+        <h3 className="case-subhead">화면별로 보기</h3>
+        <VehicleGallery />
+        <h3 className="case-subhead">처음부터 끝까지 이어 보기</h3>
         <ProjectVideo src={`${asset}carscope-demo.mp4`} poster={`${asset}carscope-demo-poster.jpg`} label="차량 앱에서 부품을 고르고 휴대폰으로 점검한 뒤 결과가 차량 화면에 돌아오는 111초 시연" controls />
         <p className="case-media-note case-media-note--video">
           왼쪽은 에뮬레이터의 차량 앱, 오른쪽은 실제 휴대폰의 모바일 웹입니다(2026.11.14, 111초, 소리 없음). 시연용 앱으로 촬영했으며 제출용 앱에는 휴대폰 연동이 없습니다. QR을 스캔하는 구간은 흐리게 처리했습니다.
         </p>
-        <VehicleGallery />
         <p className="case-media-note">
           차량 3D 모델: “Hyundai Ioniq 5” © 2022 <a href="https://sketchfab.com/andikapratamaw" target="_blank" rel="noreferrer">andikapratamaw</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · 수정본 OpenX Assets © 2026 Dogan Ulus, MPL-2.0 AND CC-BY-4.0 · CarScope에서 형식을 변환하고 추정 부품을 추가했습니다. 커뮤니티 모델이며 제조사의 공식 자료가 아닙니다.
         </p>
