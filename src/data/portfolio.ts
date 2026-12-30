@@ -309,7 +309,6 @@ export const projectNavigationItems: LinkItem[] = [
 
 export const socialItems: LinkItem[] = [
   { label: "GitHub", href: "https://github.com/ppsssj" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
   { label: "Gmail", href: "mailto:ppssjj020222@gmail.com" },
   { label: "Naver Mail", href: "mailto:ppssjj020222@naver.com" },
 ];
@@ -553,6 +552,41 @@ const highlightCardsSource: HighlightCard[] = [
     },
   },
   {
+    title: "CarScope",
+    category: "VEHICLE APP / 3D & Mobile Web",
+    typeLabel: "Vehicle App / Mobile Web",
+    description:
+      "차량 화면의 3D 모델에서 부품을 찾고 휴대폰으로 직접 점검하는 서비스, 차보담입니다.",
+    image: "/assets/CarScope/vehicle-home.webp",
+    detailImages: [
+      "/assets/CarScope/vehicle-home.webp",
+      "/assets/CarScope/hood-parts.webp",
+      "/assets/CarScope/tire-inspection.webp",
+      "/assets/CarScope/mobile-flow.webp",
+      "/assets/CarScope/summary.webp",
+    ],
+    href: "#highlights",
+    detail: {
+      role: "기획 · 차량 앱 · 3D 모델 · 모바일 웹 · 서버 (개인 프로젝트)",
+      stack: ["Kotlin", "Three.js", "React", "TypeScript", "Vite", "Node.js", "Playwright"],
+      period: "2026.10 - 2026.11",
+      overview:
+        "처음 차를 가진 운전자가 부품을 찾고 직접 점검하도록 돕는 서비스입니다. 현대자동차그룹 AppDev Challenge에 출품했습니다.",
+      problem:
+        "사회 초년생은 중고차를 사거나 부모님 차를 물려받는 일이 많지만, 점검 방법을 제대로 듣지 못할 때가 많습니다.",
+      solution:
+        "차량 화면에서는 부품의 위치를 찾고, 실제 상태는 휴대폰을 들고 직접 확인하도록 나눴습니다. AI 분석은 휴대폰에만 참고로 보여 주고 차량에는 사용자가 고른 답만 보냅니다.",
+      highlights: [
+        "3D 차량 모델에서 부위 선택, 보닛 열기, 부품 강조",
+        "점검 규칙과 전송 모듈을 유지하며 모바일 화면을 React와 TypeScript로 전환",
+        "서버 접수와 차량 앱 수신을 구분하는 전송 상태 표시",
+        "320px 화면과 글자 200%에서 잘림과 넘침을 브라우저 테스트로 확인",
+        "차량 앱은 에뮬레이터로 확인했으며 실제 차량에서는 검증하지 않음",
+      ],
+      links: [{ label: "GitHub", href: "https://github.com/ppsssj/CarScope" }],
+    },
+  },
+  {
     title: "GraphMind",
     category: "WEB APPLICATION / Interactive Visualization",
     typeLabel: "Web App / 2D·3D",
@@ -696,6 +730,7 @@ const highlightCardOrder = [
   "Cogic",
   "GraphMind",
   "InfiniteDesk",
+  "CarScope",
   "PrismDesign",
   "Traffic Noise Prediction System",
   "Git Reflow",
@@ -1076,6 +1111,37 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       ],
     },
   },
+  carscope: {
+    renewal: {
+      problemDescription: "차에서 위치를 찾고, 휴대폰으로 직접 확인한 뒤, 결과를 차량 앱으로 돌려주는 흐름을 설계했습니다.",
+      role: "기획 · 차량 앱 · 3D 모델 · 모바일 웹 · 서버 (개인 프로젝트)",
+      keyResults: [
+        { value: "17 tasks", label: "보닛, 타이어, 시야·조명, 충전 부품의 점검 안내" },
+        { value: "23 / 23", label: "모바일 웹 브라우저 시나리오 통과 · 로컬 서버와 모의 카메라·AI 기준 (2026.12.30, main c02860f)" },
+        { value: "44 meshes", label: "공개 차량 모델을 부품 단위로 변환해 선택과 보닛 열기에 사용" },
+      ],
+      resultsNote: "차량 앱은 에뮬레이터로 확인했습니다. 실제 차량과 iOS Safari에서는 검증하지 않았고, 휴대폰 연동은 시연용 빌드에만 있습니다.",
+      solutionPoints: [
+        { title: "3D 차량에서 찾기", body: "보닛을 열고 타이어, 와이퍼, 전조등, 충전구를 골라 부품의 위치와 주의 사항을 확인합니다." },
+        { title: "휴대폰으로 직접 확인", body: "QR로 이어진 모바일 웹이 점검 순서를 안내합니다. AI 분석은 참고로만 보여 주고 차량에는 사용자가 고른 답만 보냅니다." },
+        { title: "결과를 차량으로", body: "서버 접수와 차량 앱 수신을 나눠 표시하고, 받은 결과를 3D 부품과 전체 요약에 반영합니다." },
+      ],
+      resources: [
+        { label: "프로젝트 README", href: "https://github.com/ppsssj/CarScope/blob/c02860f30a7298d21a3bd5e2a53b9d01499ff6f9/README.md" },
+        { label: "3D 모델과 이미지 출처", href: "https://github.com/ppsssj/CarScope/blob/c02860f30a7298d21a3bd5e2a53b9d01499ff6f9/docs/visuals/readme/README.md" },
+        { label: "모바일 화면 기록", href: "https://github.com/ppsssj/CarScope/blob/c02860f30a7298d21a3bd5e2a53b9d01499ff6f9/docs/p20-chabodam-mobile-ui.md" },
+      ],
+    },
+    metrics: [{ label: "Tasks", value: "17", note: "모바일 점검 항목" }],
+    outcome: [],
+    approach: [],
+    learnings: [],
+    nextSteps: [],
+    finale: {
+      flow: { eyebrow: "Flow", title: "", steps: [] },
+      decisions: { eyebrow: "Decisions", title: "", points: [] },
+    },
+  },
   "git-effects": {
     renewal: {
       problemDescription: "",
@@ -1374,7 +1440,7 @@ export const records: {
   ],
   activities: [
     {
-      period: "2025.09 – Present",
+      period: "2025.09 – 2026.12",
       title: "AICS Undergraduate Researcher",
       meta: "AICS",
       description:

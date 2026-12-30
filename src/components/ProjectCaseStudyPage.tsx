@@ -1,3 +1,4 @@
+import { CarScopeEngineering, CarScopeExperience } from "./CarScopeSections";
 import { CogicEngineering } from "./CogicEngineering";
 import { GraphMindEngineering } from "./GraphMindEngineering";
 import { GitEffectsDemo, GitEffectsIdea } from "./GitEffectsSections";
@@ -606,6 +607,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
         {slug === "infinitedesk" ? <InfiniteDeskEngineering /> : null}
         {slug === "prismdesign" ? <PrismDesignEngineering /> : null}
         {slug === "git-reflow" ? <GitReflowEngineering /> : null}
+        {slug === "carscope" ? <CarScopeEngineering /> : null}
 
         {caseStudy.architecture && !isRenewal ? (
           <section className="project-case-section" id="architecture">
@@ -828,6 +830,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
         {slug === "infinitedesk" ? <InfiniteDeskExperience /> : null}
         {slug === "prismdesign" ? <PrismDesignExperience /> : null}
         {slug === "git-reflow" ? <GitReflowExperience /> : null}
+        {slug === "carscope" ? <CarScopeExperience /> : null}
         {slug === "git-effects" ? <GitEffectsDemo /> : null}
         {slug === "traffic-noise-prediction-system" ? <TrafficNoiseImplementation /> : null}
         {caseStudy.uxFlow && !isRenewal ? (
