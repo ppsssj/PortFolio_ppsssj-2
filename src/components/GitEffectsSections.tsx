@@ -14,17 +14,17 @@ export function GitEffectsIdea() {
         <ol className="case-solution-points" aria-label="Git Effects의 매력">
           <li>
             <span>01</span>
-            <h4>콕, 하고 나타나요</h4>
+            <h3>콕, 하고 나타나요</h3>
             <p>push, pull, commit을 하면 오른쪽 패널에 캐릭터가 미끄러져 들어와 인사하고, 잠시 뒤 스르륵 사라집니다. 작업 흐름은 끊지 않습니다.</p>
           </li>
           <li>
             <span>02</span>
-            <h4>내 취향대로 골라요</h4>
+            <h3>내 취향대로 골라요</h3>
             <p>캐릭터 10종 중에서 마음에 드는 친구를 고르고, push·pull·commit·error마다 어떤 동작을 할지도 정할 수 있습니다.</p>
           </li>
           <li>
             <span>03</span>
-            <h4>누구나 설치할 수 있어요</h4>
+            <h3>누구나 설치할 수 있어요</h3>
             <p>작은 아이디어를 VS Code Marketplace에 공개했습니다. 확장 탭에서 git-effects를 검색해 설치하면 됩니다.</p>
           </li>
         </ol>

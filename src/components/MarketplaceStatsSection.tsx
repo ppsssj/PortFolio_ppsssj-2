@@ -229,7 +229,6 @@ export function MarketplaceStatsSection() {
                     href={item.marketplaceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Open ${item.label} on Visual Studio Marketplace`}
                   >
                     <span className="layout-overall__logo" aria-hidden="true">
                       <img src={item.logo} alt="" />
