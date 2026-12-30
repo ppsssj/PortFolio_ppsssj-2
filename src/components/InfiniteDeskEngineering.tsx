@@ -99,7 +99,7 @@ export function InfiniteDeskEngineering() {
         <Block id="window-management" label="02 / Window Management" title="여러 프로그램의 창을 하나의 작업 공간에서 다룬다" lead="실행 중인 창을 가상 캔버스의 카드로 가져와 배치하고, 그 배치를 다시 실제 창에 적용합니다. 실제 창과 캔버스의 좌표를 이어 주는 일이 핵심이었습니다.">
           <div className="cx-winrow">
             <figure className="cx-shot">
-              <img src="/assets/InfiniteDesk/workspace-screenshot1.png" width={1916} height={1033} loading="lazy" alt="실행 중인 Windows 창 5개가 실시간 미리보기 카드로 캔버스에 배치된 InfiniteDesk 화면" />
+              <img src="/assets/InfiniteDesk/workspace-screenshot1.webp" width={1916} height={1033} loading="lazy" alt="실행 중인 Windows 창 5개가 실시간 미리보기 카드로 캔버스에 배치된 InfiniteDesk 화면" />
               <figcaption>실행 중인 창이 캔버스 카드로 나타난 공개 저장소 시연 화면</figcaption>
             </figure>
             <WindowCanvasDiagram />

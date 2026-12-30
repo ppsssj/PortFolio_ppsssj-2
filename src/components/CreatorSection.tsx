@@ -262,6 +262,7 @@ export function CreatorSection() {
                       <img
                         className="gallery-site__img"
                         src={image}
+                        fetchPriority="high"
                         alt="Portfolio preview"
                       />
                     </div>

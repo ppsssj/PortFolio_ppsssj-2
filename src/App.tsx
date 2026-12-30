@@ -2,13 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 
 import { PortfolioPage } from "./components/PortfolioPage";
 import { ProjectCaseStudyPage } from "./components/ProjectCaseStudyPage";
-import { allProjectCards, getProjectSlug } from "./data/portfolio";
+import { findProject, getPageMeta } from "./pageMeta";
+import { getCurrentPath } from "./utils/location";
 import { resetWindowScrollToTop } from "./utils/scrollReset";
 import { useSmoothPageScroll } from "./utils/useSmoothPageScroll";
-
-function getCurrentPath() {
-  return window.location.pathname;
-}
 
 function App() {
   const [path, setPath] = useState(getCurrentPath);
@@ -39,14 +36,10 @@ function App() {
     };
   }, []);
 
-  const selectedProject = useMemo(() => {
-    const match = path.match(/^\/projects\/([^/]+)\/?$/);
+  const selectedProject = useMemo(() => findProject(path), [path]);
 
-    if (!match) {
-      return null;
-    }
-
-    return allProjectCards.find((card) => getProjectSlug(card) === match[1]) ?? null;
+  useEffect(() => {
+    document.title = getPageMeta(path).title;
   }, [path]);
 
   if (selectedProject) {

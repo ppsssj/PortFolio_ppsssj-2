@@ -319,7 +319,7 @@ export const creatorCredits: CreditItem[] = [
   { name: "Product", role: "Visualization & Usable Flow", badge: "PX" },
 ];
 
-export const heroGallery = ["/assets/Hero/img.png"];
+export const heroGallery = ["/assets/Hero/img.webp"];
 
 export const peepholeProjectCard: HighlightCard = {
   title: "Peephole",
@@ -329,10 +329,10 @@ export const peepholeProjectCard: HighlightCard = {
     "개발 환경 구성 없이 GitHub 프로젝트를 실행하는 미리보기 서비스입니다.",
   image: "/assets/Peephole/peephole-demo.gif",
   cardVideo: { src: "/assets/Peephole/peephole-card.mp4", poster: "/assets/Peephole/peephole-card-poster.jpg" },
-  previewImage: "/assets/Peephole/peephole_demo_img.png",
+  previewImage: "/assets/Peephole/peephole_demo_img.webp",
   detailImages: [
     "/assets/Peephole/peephole-demo.gif",
-    "/assets/Peephole/peephole_demo_img.png",
+    "/assets/Peephole/peephole_demo_img.webp",
   ],
   caseStudyPdf: {
     href: "/data/docs/Peephole/peephole-case-study.pdf",
@@ -387,9 +387,9 @@ export const infiniteDeskProjectCard: HighlightCard = {
   image: "/assets/InfiniteDesk/infinitedesk_demo.gif",
   cardVideo: { src: "/assets/InfiniteDesk/infinitedesk-card.mp4", poster: "/assets/InfiniteDesk/infinitedesk-card-poster.jpg" },
   detailImages: [
-    "/assets/InfiniteDesk/workspace-screenshot1.png",
-    "/assets/InfiniteDesk/workspace-screenshot2.png",
-    "/assets/InfiniteDesk/workspace-screenshot-dark.png",
+    "/assets/InfiniteDesk/workspace-screenshot1.webp",
+    "/assets/InfiniteDesk/workspace-screenshot2.webp",
+    "/assets/InfiniteDesk/workspace-screenshot-dark.webp",
   ],
   caseStudyPdf: {
     href: "/data/docs/Infinitedesk/infinitedesk-case-study.pdf",
@@ -441,8 +441,8 @@ const highlightCardsSource: HighlightCard[] = [
     image: "/assets/git-reflow/github_home.jpg",
     detailImages: [
       "/assets/git-reflow/github_home.jpg",
-      "/assets/git-reflow/gitreflow_templates_edit.png",
-      "/assets/git-reflow/gitreflow_network_list.png",
+      "/assets/git-reflow/gitreflow_templates_edit.webp",
+      "/assets/git-reflow/gitreflow_network_list.webp",
     ],
     caseStudyPdf: {
       href: "/data/docs/git-reflow/git-reflow-case-study.pdf",
@@ -475,11 +475,11 @@ const highlightCardsSource: HighlightCard[] = [
       "복잡한 코드 구조와 관계를 시각적으로 탐색하는 개발자 도구입니다.",
     image: "/assets/Cogic/cogic-card-poster.jpg",
     cardVideo: { src: "/assets/Cogic/cogic-card.mp4", poster: "/assets/Cogic/cogic-card-poster.jpg" },
-    previewImage: "/assets/Cogic/graph-explorer-p25.png",
+    previewImage: "/assets/Cogic/graph-explorer-p25.webp",
     detailImages: [
-      "/assets/Cogic/graph-explorer-p25.png",
-      "/assets/Cogic/architecture-health-p25.png",
-      "/assets/Cogic/export-inspector-p25.png",
+      "/assets/Cogic/graph-explorer-p25.webp",
+      "/assets/Cogic/architecture-health-p25.webp",
+      "/assets/Cogic/export-inspector-p25.webp",
     ],
     caseStudyPdf: {
       href: "/data/docs/cogic/cogic-case-study.pdf",
@@ -592,11 +592,11 @@ const highlightCardsSource: HighlightCard[] = [
     typeLabel: "Web App / 2D·3D",
     description:
       "수식과 그래프를 양방향으로 연결하는 AI 기반 수학 워크스페이스입니다.",
-    image: "/assets/GraphMind/GraphMind.png",
+    image: "/assets/GraphMind/GraphMind.webp",
     detailImages: [
-      "/assets/GraphMind/GraphMind.png",
+      "/assets/GraphMind/GraphMind.webp",
       "/assets/GraphMind/GraphMind_graph.png",
-      "/assets/GraphMind/GraphMind_vault.png",
+      "/assets/GraphMind/GraphMind_vault.webp",
     ],
     caseStudyPdf: {
       href: "/data/docs/graphmind/graphmind-case-study.pdf",
@@ -642,11 +642,11 @@ const highlightCardsSource: HighlightCard[] = [
       "TOP, CHOP, SOP 오퍼레이터 노드를 연결해 실시간 미디어 파이프라인과 비주얼 결과를 구성할 수 있는 브라우저 기반 노드 비주얼 프로그래밍 스튜디오입니다.",
     image: "/assets/PrismDesign/PrismDesign.gif",
     cardVideo: { src: "/assets/PrismDesign/prismdesign-card.mp4", poster: "/assets/PrismDesign/prismdesign-card-poster.jpg" },
-    previewImage: "/assets/PrismDesign/PrismDesign-poster.png",
+    previewImage: "/assets/PrismDesign/PrismDesign-poster.webp",
     detailImages: [
       "/assets/PrismDesign/PrismDesign_assets1.webp",
       "/assets/PrismDesign/PrisimDesign_main.webp",
-      "/assets/PrismDesign/PrismDesign_list.png",
+      "/assets/PrismDesign/PrismDesign_list.webp",
     ],
     caseStudyPdf: {
       href: "/data/docs/PrismDesign/prismdesign-case-study.pdf",

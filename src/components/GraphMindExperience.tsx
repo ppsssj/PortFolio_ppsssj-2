@@ -37,7 +37,7 @@ export function GraphMindExperience() {
               <h3>Vault에서 이어서 작업</h3>
               <p>저장한 리소스는 태그로 연결된 Vault 그래프에서 탐색하고, Studio에서 다시 열어 같은 상태로 편집합니다.</p>
             </div>
-            <img className="case-video" src="/assets/GraphMind/GraphMind_vault.png" width={1896} height={901} loading="lazy" alt="태그로 연결된 리소스를 보여 주는 GraphMind Vault 그래프 화면" />
+            <img className="case-video" src="/assets/GraphMind/GraphMind_vault.webp" width={1896} height={901} loading="lazy" alt="태그로 연결된 리소스를 보여 주는 GraphMind Vault 그래프 화면" />
           </article>
         </div>
         <p className="case-media-note">시연 영상은 v0.1.0 Release(2026-01-14)의 데모 영상에서 잘라 사용했습니다. 이후 커밋(2026-03)의 변경이 화면에 반영되지 않았을 수 있습니다.</p>

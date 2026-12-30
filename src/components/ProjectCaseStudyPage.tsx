@@ -11,7 +11,7 @@ import { PeepholeExperience } from "./PeepholeExperience";
 import { PrismDesignEngineering, PrismDesignExperience } from "./PrismDesignSections";
 import { TrafficNoiseImplementation } from "./TrafficNoiseSections";
 import { ProjectVideo } from "./ProjectVideo";
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties } from "react";
 
 import { getProjectSlug, projectCaseStudies, siteMeta, type HighlightCard } from "../data/portfolio";
 import { AnimatedFavicon } from "./AnimatedFavicon";
@@ -145,6 +145,9 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
   const heroStackTargetRef = useRef(0);
   const heroStackScrollFrameRef = useRef<number | null>(null);
 
+  // Also rendered as an inline style, so prerendered pages have their full height before scripts run.
+  const heroStackExtra = `${Math.max(0, heroStackCount - 1) * (isRenewal ? 700 : 1200)}px`;
+
   useLayoutEffect(() => {
     document.body.classList.add("has-content-header");
     const hero = heroRef.current;
@@ -162,8 +165,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
     hero?.style.setProperty("--hero-result-progress", "0");
     hero?.style.setProperty("--hero-surface-blend", "0");
     hero?.style.setProperty("--hero-carousel-opacity", "0");
-    const stackDistancePerCard = isRenewal ? 700 : 1200;
-    hero?.style.setProperty("--hero-stack-extra", `${Math.max(0, heroStackCount - 1) * stackDistancePerCard}px`);
+    hero?.style.setProperty("--hero-stack-extra", heroStackExtra);
     mediaWrap?.style.removeProperty("inline-size");
 
     return () => {
@@ -223,6 +225,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           const menuBottom = menu ? Number.parseFloat(getComputedStyle(menu).bottom) || 0 : 0;
           const bottomReserve = (menuWrapper?.offsetHeight ?? 55) + menuBottom + 16;
           const heroTop = hero.getBoundingClientRect().top + window.scrollY;
+          // scripts/hero-position.js does the same before the first paint; keep the two in step.
           const topPadding = clamp((window.innerHeight - heroTop - bottomReserve - gridHeight) / 2, 36, 180);
           hero.style.setProperty("--case-hero-top-padding", `${topPadding.toFixed(2)}px`);
         }
@@ -466,7 +469,7 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
       <AnimatedFavicon />
       <SiteHeader items={caseNavigationItems} />
       <main className="wrapper project-case" id="content">
-        <section className="project-case-hero" id="overview" ref={heroRef}>
+        <section className="project-case-hero" id="overview" ref={heroRef} style={{ "--hero-stack-extra": heroStackExtra } as CSSProperties}>
           <div className="inner">
             <div className="project-case-hero__grid">
               <div className="project-case-hero__copy">
@@ -811,15 +814,15 @@ export function ProjectCaseStudyPage({ card }: ProjectCaseStudyPageProps) {
           <section className="project-case-section" id="experience" aria-labelledby="experience-title">
             <div className="inner">
               <div className="project-case-section__heading"><p>Product Experience</p><h2 id="experience-title">탐색 경험</h2><p className="case-section-description">소스 코드의 관계를 그래프로 살펴보고 원본으로 이동합니다.</p></div>
-              <ProjectVideo src="/assets/Cogic/cogic-film.mp4" poster="/assets/Cogic/graph-explorer-p25.png" label="Cogic: source code becomes a graph" />
+              <ProjectVideo src="/assets/Cogic/cogic-film.mp4" poster="/assets/Cogic/graph-explorer-p25.webp" label="Cogic: source code becomes a graph" />
               <div className="case-features">
                 <article className="case-feature">
                   <div className="case-feature__copy"><h3>Semantic Zoom</h3><p>확대 수준에 따라 Folder·File·Symbol·Detail 네 단계로 정보 밀도를 조절합니다. 폴더 관계에서 심볼과 시그니처까지 필요한 맥락을 살펴볼 수 있습니다.</p><p>수동 View 제어는 WebGL 렌더러에서 사용할 수 있습니다.</p></div>
-                  <ProjectVideo src="/assets/Cogic/semantic-zoom-p23.mp4" poster="/assets/Cogic/semantic-zoom-p23-poster.png" label="Semantic Zoom 단계별 그래프 탐색 시연" width={1440} height={774} controls />
+                  <ProjectVideo src="/assets/Cogic/semantic-zoom-p23.mp4" poster="/assets/Cogic/semantic-zoom-p23-poster.webp" label="Semantic Zoom 단계별 그래프 탐색 시연" width={1440} height={774} controls />
                 </article>
                 <article className="case-feature">
                   <div className="case-feature__copy"><h3>Graph Debugger</h3><p>시작과 끝 심볼을 선택해 정적 호출 관계의 대표 경로를 그래프에서 확인합니다. VS Code 디버거의 중단 지점 스택 샘플도 별도로 살펴볼 수 있습니다.</p><p>실행 샘플은 전체 실행 추적이 아닙니다.</p></div>
-                  <ProjectVideo src="/assets/Cogic/graph-debugger-static.mp4" poster="/assets/Cogic/graph-debugger-static-poster.png" label="Graph Debugger의 정적 호출 경로 탐색 시연" width={1400} height={1032} controls />
+                  <ProjectVideo src="/assets/Cogic/graph-debugger-static.mp4" poster="/assets/Cogic/graph-debugger-static-poster.webp" label="Graph Debugger의 정적 호출 경로 탐색 시연" width={1400} height={1032} controls />
                 </article>
               </div>
             </div>

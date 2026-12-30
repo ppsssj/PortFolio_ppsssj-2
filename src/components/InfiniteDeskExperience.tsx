@@ -23,7 +23,7 @@ export function InfiniteDeskExperience() {
               <h3>Workspace 저장과 앱 실행</h3>
               <p>만든 배치를 Workspace로 저장하고 Apply Layout으로 실제 창에 적용합니다. 아래 Dock에서 설치된 앱을 검색해 고정하고 실행합니다.</p>
             </div>
-            <img className="case-video" src="/assets/InfiniteDesk/workspace-screenshot2.png" width={1918} height={1029} loading="lazy" alt="Scan Windows, Save Workspace, Apply Layout 도구 모음과 Dock의 앱 검색 화면" />
+            <img className="case-video" src="/assets/InfiniteDesk/workspace-screenshot2.webp" width={1918} height={1029} loading="lazy" alt="Scan Windows, Save Workspace, Apply Layout 도구 모음과 Dock의 앱 검색 화면" />
           </article>
         </div>
         <div className="case-notes">
