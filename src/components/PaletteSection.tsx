@@ -30,19 +30,20 @@ export function PaletteSection() {
             <br />
             building <strong>applications &amp; tools.</strong>
           </p>
-          <div className="palette__list">
-            <ul
-              className="list-palette list-palette--h"
-              onClickCapture={toggleBackCard}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  toggleBackCard();
-                }
-              }}
-              role="button"
-              tabIndex={0}
-            >
+          <div
+            className="palette__list"
+            onClickCapture={toggleBackCard}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggleBackCard();
+              }
+            }}
+            role="button"
+            tabIndex={0}
+            aria-pressed={isBackCardPulled}
+          >
+            <ul className="list-palette list-palette--h">
               <li className={isBackCardPulled ? "is-pulled" : undefined}>
                 <div className="list-palette__item belief-card belief-card--back">
                   <div className="list-palette__box belief-card__box">

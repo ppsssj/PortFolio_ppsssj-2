@@ -228,7 +228,7 @@ export function SiteHeader({ items }: SiteHeaderProps) {
                 </svg>
               </div>
 
-              <a className="header-main__logo" href={isProjectPage ? "/" : "#creator"} aria-label="Portfolio home">
+              <a className="header-main__logo" href={isProjectPage ? "/" : "#creator"} aria-label="PPsssJ portfolio home">
                 PPsssJ
               </a>
 

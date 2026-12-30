@@ -129,6 +129,14 @@ html::-webkit-scrollbar {
   transform: translate(-50%, -8px);
 }
 
+/* Between these widths the header menu reaches the middle of the page, so the bar waits until the header scrolls away. */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .scroll-progress-shell:not(.is-scrolled, .is-dragging, :focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 .scroll-progress-shell:hover,
 .scroll-progress-shell:focus-within,
 .scroll-progress-shell.is-dragging {
@@ -1433,7 +1441,7 @@ html::-webkit-scrollbar {
 .project-case-section__heading p,
 .project-case-split article > p {
   margin: 0 0 12px;
-  color: rgba(var(--color-primary-rgb), 0.55);
+  color: rgba(var(--color-primary-rgb), 0.68);
   font-size: var(--text-size-small);
   font-weight: var(--font-bold);
   letter-spacing: 0.08em;
@@ -3323,7 +3331,7 @@ html::-webkit-scrollbar {
 }
 
 .layout-overall__project-copy span {
-  color: rgba(var(--color-primary-rgb), 0.56);
+  color: rgba(var(--color-primary-rgb), 0.68);
   font-size: var(--text-size-small);
   font-weight: var(--font-normal);
   letter-spacing: 0;
@@ -4080,7 +4088,7 @@ html::-webkit-scrollbar {
   display: inline-grid;
   place-items: center;
   margin-top: 8px;
-  color: #7a7a7a;
+  color: #6b6b6b;
   font-size: 11px;
   line-height: 1;
   transition: color 0.18s ease;
@@ -4443,7 +4451,7 @@ html::-webkit-scrollbar {
 
 .menu-float__bottom {
   min-width: 0;
-  opacity: 0.72;
+  opacity: 0.84;
   transition: opacity 0.25s ease;
 }
 
@@ -4751,7 +4759,7 @@ html::-webkit-scrollbar {
 }
 
 .footer-projects__link small {
-  color: rgba(var(--color-primary-rgb), 0.58);
+  color: rgba(var(--color-primary-rgb), 0.68);
   font-size: var(--text-size-small);
 }
 
@@ -5588,7 +5596,7 @@ html::-webkit-scrollbar {
 .case-solution-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; list-style: none; }
 .case-solution-points li { min-width: 0; padding-top: 16px; border-top: 1px solid #aaa; }
 .case-solution-points span { display: block; margin-bottom: 8px; color: #555; font-size: 12px; font-weight: var(--font-bold); }
-.case-solution-points h4 { margin: 0 0 10px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.3; word-break: keep-all; }
+.case-solution-points :is(h3, h4) { margin: 0 0 10px; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.3; word-break: keep-all; }
 .case-solution-points p { margin: 0; color: #343434; font-size: 16px; line-height: 1.75; overflow-wrap: break-word; }
 .project-case-page--renewal .project-case-hero h1.is-compact-title { font-size: clamp(36px, 4.4vw, 76px); }
 .case-idea { display: grid; gap: 14px; max-width: 70ch; }
