@@ -5314,6 +5314,12 @@ html::-webkit-scrollbar {
   #highlights .gallery-site--two-cols > li.gallery-site__secondary { grid-column: span 4; }
   #highlights .gallery-site__secondary .card-slide__row button { text-align: left; }
 }
+/* Five in a row would leave under 220px each here: three, then two. */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  #highlights .gallery-site--two-cols { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #highlights .gallery-site--two-cols > li { grid-column: span 3; }
+  #highlights .gallery-site--two-cols > li.gallery-site__secondary { grid-column: span 2; }
+}
 .project-case { word-break: keep-all; overflow-wrap: anywhere; }
 
 .case-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rounded-large); background: #111; }

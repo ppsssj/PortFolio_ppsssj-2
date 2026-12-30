@@ -553,7 +553,7 @@ const highlightCardsSource: HighlightCard[] = [
   },
   {
     title: "CarScope",
-    category: "VEHICLE APPLICATION / 3D & Mobile Web",
+    category: "VEHICLE APP / 3D & Mobile Web",
     typeLabel: "Vehicle App / Mobile Web",
     description:
       "차량 화면의 3D 모델에서 부품을 찾고 휴대폰으로 직접 점검하는 서비스, 차보담입니다.",
