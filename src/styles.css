@@ -6129,7 +6129,7 @@ html::-webkit-scrollbar {
 .case-gallery__thumbs button[aria-pressed="true"] { color: #1a1a1a; font-weight: var(--font-bold); }
 .case-gallery__thumbs button[aria-pressed="true"] img { border-color: #1a1a1a; box-shadow: 0 0 0 2px #1a1a1a; }
 .case-media-note a { text-decoration: underline; text-underline-offset: 3px; }
-.case-media-note + .case-media-note { margin-top: 10px; }
+.case-media-note--video { margin: 14px 0 clamp(40px, 5vw, 72px); }
 .case-engineering--editorial .cx-beforeafter--model img { aspect-ratio: auto; border-color: #aaa; background: #f4f5f8; }
 @media (max-width: 767px) {
   .case-gallery__tabs button { padding: 9px 13px; font-size: 15px; }
