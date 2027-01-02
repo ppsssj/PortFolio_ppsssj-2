@@ -2,6 +2,7 @@ import { EditorialBlock as Block, EngineeringDetails as Details } from "./Engine
 import { PeepholeArchitectureDiagram } from "./PeepholeArchitectureDiagram";
 
 const repo = "https://github.com/The-peephole/peephole/blob/092d9398f7f007dd3807e47bea2709b564485277/docs/";
+const latest = "https://github.com/The-peephole/peephole/blob/84cd49a/docs/";
 
 const modes = [
   ["지원 대상", "정적 HTML 또는 지원되는 Vite + React", "Vite + React + npm 프런트엔드 + Express + npm 백엔드 (서로 다른 디렉터리, 각 lockfile)"],
@@ -19,9 +20,9 @@ const guards = [
 
 const status = [
   ["GitHub Release", "v0.3.0 · 2026.10.18", "Releases 페이지에서 Latest로 확인"],
-  ["Chrome Web Store", "v0.3.1 게시 확인", "공개 스토어 페이지 기준 버전 0.3.1, 업데이트 2026.12.29 · 2026.12.30 확인"],
-  ["운영 서버", "원격 미리보기 일시 중단", "스토어 안내 기준이며 저장소 분석은 그대로 쓸 수 있습니다 (2026.12.30 확인). v0.3.0 당시 Release 본문은 배포된 운영 백엔드 대상 E2E 완료를 기록하지만, 저장소의 릴리스 준비 문서(2026.10.18)는 v0.3.0 미배포·M12 OFF로 기록해 서로 다릅니다"],
-  ["풀스택 지원 범위", "Vite + React + npm / Express + npm", "임시 PostgreSQL은 조건 충족 시, 설정은 비민감 값만. 외부 API 키·비밀과 임의 백엔드는 미지원"],
+  ["Chrome Web Store", "v0.3.1 · 저장소 분석 제공", "공개 스토어 페이지 기준 업데이트 2026.12.29 · 2027.01.02 확인"],
+  ["운영 서버", "원격 미리보기 잠정 중단", "서버 비용을 고려해 중단했고 저장소 분석은 그대로 쓸 수 있습니다 (스토어 안내, 2027.01.02 확인). v0.3.0 당시 Release 본문은 배포된 운영 백엔드 대상 E2E 완료를 기록하지만, 저장소의 릴리스 준비 문서(2026.10.18)는 v0.3.0 미배포·M12 OFF로 기록해 서로 다릅니다"],
+  ["풀스택 지원 범위", "Vite + React + npm / Express + npm (구현 범위)", "현재 공개 확장에서는 실행할 수 없습니다. 임시 PostgreSQL은 조건 충족 시, 설정은 비민감 값만. 외부 API 키·비밀과 임의 백엔드는 미지원"],
 ];
 
 function DiskPanel({ tone }: { tone: "before" | "after" }) {
@@ -211,16 +212,19 @@ export function PeepholeEngineering() {
               { label: "운영 smoke 검증", href: `${repo}PRODUCTION_SMOKE.md` },
               { label: "Canary 기록", href: `${repo}M12_PRODUCTION_CANARY_20261016.md` },
               { label: "v0.3.0 릴리스 기록", href: `${repo}RELEASE_V0.3.0.md` },
+              { label: "중복 빌드 측정", href: `${latest}P2D_SUMMARY.md` },
             ]}
           >
             <ul className="case-engineering__points">
               <li>Portable 테스트 3,165개 통과 · 150개 건너뜀: 릴리스 후보 d6bd6c3, Windows 11, Node 24.12의 환경 독립 검증이며 실제 gVisor·PostgreSQL 테스트는 포함하지 않음</li>
               <li>서버 SIGKILL, systemd 재시작, 큐 복구와 시작 시 정리를 운영 호스트에서 확인했고, 풀스택 M12 조건의 크래시 복구는 실행하지 않음</li>
               <li>12/12는 커밋 5ed0f92 기준이며 이후 수정은 portable 테스트로만 검증했습니다.</li>
-              <li>남은 과제: 운영 모니터링, 풀스택 smoke 자동화, 현재 후보의 Linux 수명주기 점검과 별도 보안 승인</li>
+              <li>중단 이후 저장소에 추가: 준비 상태 확인, 지표 수집, 같은 빌드의 중복 실행 방지. 지표와 중복 방지는 기본으로 꺼 두었고, 로컬 Linux 환경에서만 시험했습니다.</li>
+              <li>같은 저장소를 동시에 요청한 6건이 모두 끝나는 시간은 69.0초에서 15.2초로 줄었습니다. 개인 컴퓨터(WSL2)에서 작업자 1개로 3회씩 잰 값이며 운영 성능이 아닙니다.</li>
+              <li>남은 과제: 운영 환경에서의 모니터링 확인, 풀스택 smoke 자동화, 별도 보안 승인</li>
             </ul>
           </Details>
-          <p className="cx-foot">GitHub Release, 확장 프로그램 게시, 서버 배포는 서로 다른 상태입니다. 저장소 기록의 마지막 커밋은 2026.10.18이며, 이후의 서버 배포 상태는 확인하지 못했습니다.</p>
+          <p className="cx-foot">GitHub Release, 확장 프로그램 게시, 서버 배포는 서로 다른 상태입니다. 원격 미리보기 서버는 현재 운영하지 않으며, 이후의 저장소 변경은 공개 서비스에 배포하지 않았습니다.</p>
         </Block>
       </div>
     </section>

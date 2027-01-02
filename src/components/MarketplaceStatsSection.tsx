@@ -54,7 +54,7 @@ const marketplaceProjectOrder = [
   {
     key: "readmeMaker",
     displayName: "Readme Maker",
-    descriptor: "README automation",
+    descriptor: "Visual README editor",
     logo: "/assets/README%20MAKER/logo-128.png",
     marketplaceUrl: "https://marketplace.visualstudio.com/items?itemName=ppsssj.readme-maker",
   },
