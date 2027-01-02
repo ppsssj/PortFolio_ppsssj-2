@@ -326,7 +326,7 @@ export const peepholeProjectCard: HighlightCard = {
   category: "DEVELOPER TOOL / Browser Extension",
   typeLabel: "Developer Tool / Chrome",
   description:
-    "GitHub 저장소를 내려받기 전에 구조와 실행 조건을 확인하는 Chrome 확장입니다. 원격 미리보기는 잠정 중단했습니다.",
+    "GitHub를 벗어나지 않고 저장소의 구조와 실행 조건을 분석하고, 미리보기까지 구현한 Chrome 확장입니다.",
   image: "/assets/Peephole/peephole-demo.gif",
   cardVideo: { src: "/assets/Peephole/peephole-card.mp4", poster: "/assets/Peephole/peephole-card-poster.jpg" },
   previewImage: "/assets/Peephole/peephole_demo_img.webp",
@@ -353,7 +353,7 @@ export const peepholeProjectCard: HighlightCard = {
       "systemd",
       "AWS EC2",
     ],
-    period: "2026.08 - 현재 (원격 미리보기 잠정 중단)",
+    period: "2026.08 - 현재",
     overview:
       "Peephole은 공개 GitHub 저장소를 clone하지 않고 분석하는 Chrome 확장입니다. 정적 프런트엔드 프리뷰와, Vite + React와 Express 조합에 한정한 풀스택 프리뷰도 구현해 운영했습니다. 서버 비용을 고려해 원격 미리보기는 잠정 중단했고, 지금은 저장소 분석 기능을 제공합니다.",
     problem:
@@ -361,7 +361,7 @@ export const peepholeProjectCard: HighlightCard = {
     solution:
       "먼저 제한된 파일만 읽어 framework와 build plan, 지원 여부를 근거와 함께 판정합니다. 원격 미리보기를 운영할 때는 지원되는 대상만 정확한 commit으로 고정해 non-root gVisor 샌드박스에서 빌드하고, 결과를 격리된 HTTPS origin에서 Chrome Side Panel에 표시했습니다. 풀스택은 지원 조합에 한해 백엔드를 별도 샌드박스에서 실행했습니다.",
     highlights: [
-      "GitHub 저장소 화면에서 바로 열리는 Chrome Side Panel (현재 저장소 분석 제공)",
+      "GitHub 저장소 화면에서 바로 열리는 Chrome Side Panel과 저장소 분석",
       "framework·package manager·build command·blocker를 판정하는 evidence 기반 분석기",
       "정확한 commit SHA를 빌드하는 비동기 PostgreSQL job queue",
       "non-root gVisor와 자원·디스크·네트워크 제한을 적용한 untrusted build 격리",
@@ -593,7 +593,7 @@ const highlightCardsSource: HighlightCard[] = [
     category: "WEB APPLICATION / Interactive Visualization",
     typeLabel: "Web App / 2D·3D",
     description:
-      "수식과 그래프를 서로 연결해 다루는 2D·3D 수학 워크스페이스 프로토타입입니다.",
+      "수식과 2D·3D 그래프를 연결하고, 직접 조작과 자연어 명령으로 탐색하는 수학 워크스페이스 프로토타입입니다.",
     image: "/assets/GraphMind/GraphMind.webp",
     detailImages: [
       "/assets/GraphMind/GraphMind.webp",
@@ -760,10 +760,10 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       role: "Chrome 확장 UI · 저장소 분석기 · Preview API · PostgreSQL 작업 큐 · gVisor 샌드박스 · AWS 운영",
       keyResults: [
         { value: "v0.3.0", label: "GitHub Release · 2026.10.18" },
-        { value: "Full-stack", label: "Vite + React와 Express 백엔드를 하나의 HTTPS origin에서 미리보기 · 프리뷰별 임시 PostgreSQL (지원 범위 한정, 원격 실행은 잠정 중단)" },
+        { value: "Full-stack", label: "Vite + React와 Express 백엔드를 하나의 HTTPS origin에서 미리보기 · 프리뷰별 임시 PostgreSQL (지원 범위 한정)" },
         { value: "12 / 12", label: "실제 Linux·gVisor 호스트 수명주기 검증 사례 · 호스트 점검 306건 (2026.10.13)" },
       ],
-      resultsNote: "각 항목은 서로 다른 기록입니다. 12 / 12는 M12 수명주기 검증입니다. 현재 Chrome Web Store의 확장은 저장소 분석을 제공하며 원격 미리보기는 쓸 수 없습니다. 상태별 구분은 Engineering에서 설명합니다.",
+      resultsNote: "12 / 12는 M12 수명주기 검증 결과입니다. 현재는 저장소 분석 기능을 제공하며, 서버 비용을 고려해 원격 미리보기는 잠정 중단했습니다.",
       resources: [
         { label: "아키텍처 문서", href: "https://github.com/The-peephole/peephole/blob/092d9398f7f007dd3807e47bea2709b564485277/docs/ARCHITECTURE.md" },
         { label: "샌드박스 디스크 보안", href: "https://github.com/The-peephole/peephole/blob/092d9398f7f007dd3807e47bea2709b564485277/docs/SANDBOX_DISK_SECURITY.md" },
@@ -1180,7 +1180,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
         { value: "2D · 3D", label: "함수 그래프, 3D 곡선·곡면, 3차원 배열을 하나의 Studio에서 편집" },
         { value: "Spring Boot", label: "Java 17 기반 인증, Vault, Studio, History REST API" },
       ],
-      resultsNote: "MVP 단계의 프로토타입입니다. 백엔드 저장은 메모리 기반이며 성능과 사용자 효과는 측정하지 않았습니다.",
+      resultsNote: "MVP 프로토타입으로, 백엔드 저장은 메모리 기반입니다.",
       solutionPoints: [
         { title: "수식과 그래프의 연동", body: "수식을 입력하면 2D 함수, 3D 곡선·곡면이 그려지고, 수식이나 범위를 바꾸면 그래프가 다시 계산됩니다." },
         { title: "그래프 직접 조작", body: "점과 노드를 끌어 모양을 바꾸면 그 위치에 맞춰 근사한 수식으로 갱신됩니다. 한 번의 조작은 하나의 Undo 단위입니다." },
@@ -1358,7 +1358,7 @@ export const stackTabs: ProfileTableTab[] = [
         focus: "Operations",
         stack: "Linux, AWS EC2, systemd",
         level: "Applied",
-        note: "Peephole 프리뷰 서비스 배포, systemd 관리와 복구 검증 (현재 원격 실행 중단)",
+        note: "Peephole 프리뷰 서비스 배포, systemd 관리와 복구 검증",
       },
     ],
   },
@@ -1436,7 +1436,7 @@ export const records: {
       title: "이노베이스(주)",
       meta: "인턴 · Frontend Development · Product Planning · Project Management",
       description:
-        "의료 장비 관리 웹 서비스의 요구사항 정리, 화면 설계, React 프론트엔드 개발을 맡았습니다. 한 파일에 몰려 있던 화면 코드를 페이지와 기능별로 나누고, 연구자의 의견에 따라 그래프의 시간 범위를 바꿨습니다.",
+        "의료 장비 관리 웹 서비스의 요구사항 정리, 화면 설계, React 프론트엔드 개발을 맡았습니다. 장비 관리, 온도·습도·진동 모니터링, 로그인·세션 관리를 구현하고, 약 2,400줄의 화면 코드를 페이지와 기능별로 분리했습니다. 연구자의 의견을 반영해 그래프의 시간 범위도 개선했습니다.",
       keywords: ["React", "MUI"],
     },
   ],
@@ -1454,7 +1454,7 @@ export const records: {
       title: "Startup Club Lead",
       meta: "Startup Club",
       description:
-        "5인 팀의 리더로 AI 면접 연습 서비스를 기획하고 개발했습니다. 각자 만든 기능을 하나의 서비스로 합치지는 못했고, 이후에는 핵심 기능부터 작게 연결합니다.",
+        "5인 팀의 리더로 AI 면접 연습 서비스를 기획하고 개발했습니다. 팀의 아이디어를 서비스 형태로 구체화하며 프론트엔드 개발과 프로젝트 진행을 맡았습니다.",
       keywords: ["PM", "Frontend", "Ideation", "Product Planning"],
     },
     {
