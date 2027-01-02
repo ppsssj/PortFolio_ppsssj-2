@@ -133,7 +133,7 @@ export function CogicEngineering({ diagram }: { diagram?: ArchitectureSystemDiag
             <li><strong>결과 검증</strong><span>캐시 ON/OFF 결과를 정규화 해시로 비교합니다.</span></li>
           </ol>
 
-          <EngineeringDetails summary="다른 조건의 실험과 캐시 한계" sources={[{ label: "EXP-02 측정 기록", href: `${REPO}/thesis-experiments/exp02-results.md` }]}>
+          <EngineeringDetails summary="다른 조건의 실험과 캐시 한계" sources={[{ label: "EXP-02 측정 기록", href: `${REPO}/thesis-experiments/exp02-results.md` }, { label: "렌더러 비교 기록", href: "https://github.com/ppsssj/Cogic/blob/8e45a0d85d8947cc3cd20becb81a5851fa716218/P16_HANDOFF.md" }]}>
             <div className="cx-table cx-table--exp" role="table" aria-label="실험 조건별 성능 결과">
               <div className="cx-table__row cx-table__row--head" role="row">
                 <span role="columnheader">실험</span><span role="columnheader">결과</span><span role="columnheader">해석 범위</span>
@@ -142,6 +142,11 @@ export function CogicEngineering({ diagram }: { diagram?: ArchitectureSystemDiag
                 <span role="cell">Vite 깊이 2</span>
                 <span role="cell">65.6초 → 11.1초 (5.9×)</span>
                 <span role="cell">활성 편집 실험과 다른 대상·조건이라 합산·비교하지 않습니다.</span>
+              </div>
+              <div className="cx-table__row" role="row">
+                <span role="cell">확대·축소 화면</span>
+                <span role="cell">21.3 → 105 FPS</span>
+                <span role="cell">React Flow와 WebGL 시제품을 Vite 그래프로 비교한 3회 중앙값입니다. 확대한 상태의 이동은 92.4 → 82.1 FPS로 느려져, 고친 뒤 기본값으로 바꿨습니다.</span>
               </div>
               <div className="cx-table__row" role="row">
                 <span role="cell">동일 요청 반복</span>
@@ -199,10 +204,10 @@ export function CogicEngineering({ diagram }: { diagram?: ArchitectureSystemDiag
               <p className="cx-split__tag">연구 중 · 릴리스 미반영</p>
               <h4>Adaptive Semantic Zoom</h4>
               <ul>
-                <li><strong>정식 사용자 평가</strong> IRB 승인 후 진행했고, 그 피드백에서 고정 배율 대신 정보량과 실제 가독성을 기준으로 전환하는 개선 방향을 도출했습니다.</li>
+                <li><strong>정식 사용자 평가</strong> IRB 승인을 받아 진행 중이며, 지금까지의 피드백에서 고정 배율 대신 정보량과 실제 가독성을 기준으로 전환하는 개선 방향을 도출했습니다.</li>
                 <li><strong>구현상 실험</strong> 별도 개발 기록에서 9개 시나리오의 Symbol·File·Folder 접근을 확인했으나 Folder 진입 크기는 개선 과제로 남았습니다.</li>
               </ul>
-              <p className="cx-split__caveat">최종 연구 결과와 사용자 효과는 확정되지 않았으며 공개 릴리스에도 반영되지 않았습니다.</p>
+              <p className="cx-split__caveat">생성자와 전달 값(Props) 표현도 의견을 반영해 다시 설계하고 있습니다. 최종 연구 결과와 사용자 효과는 확정되지 않았으며 공개 릴리스에도 반영되지 않았습니다.</p>
             </section>
           </div>
         </Block>

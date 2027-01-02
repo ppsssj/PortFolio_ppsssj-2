@@ -326,7 +326,7 @@ export const peepholeProjectCard: HighlightCard = {
   category: "DEVELOPER TOOL / Browser Extension",
   typeLabel: "Developer Tool / Chrome",
   description:
-    "개발 환경 구성 없이 GitHub 프로젝트를 실행하는 미리보기 서비스입니다.",
+    "GitHub를 벗어나지 않고 저장소의 구조와 실행 조건을 분석하고, 미리보기까지 구현한 Chrome 확장입니다.",
   image: "/assets/Peephole/peephole-demo.gif",
   cardVideo: { src: "/assets/Peephole/peephole-card.mp4", poster: "/assets/Peephole/peephole-card-poster.jpg" },
   previewImage: "/assets/Peephole/peephole_demo_img.webp",
@@ -353,15 +353,15 @@ export const peepholeProjectCard: HighlightCard = {
       "systemd",
       "AWS EC2",
     ],
-    period: "2026.08 - 2026.11",
+    period: "2026.08 - 현재",
     overview:
-      "Peephole은 공개 GitHub 저장소를 clone하지 않고 분석하고 미리보는 Chrome 확장과 격리형 프리뷰 서비스입니다. 정적 프런트엔드 프리뷰와, Vite + React와 Express 조합에 한정한 풀스택 프리뷰를 구현했습니다.",
+      "Peephole은 공개 GitHub 저장소를 clone하지 않고 분석하는 Chrome 확장입니다. 정적 프런트엔드 프리뷰와, Vite + React와 Express 조합에 한정한 풀스택 프리뷰도 구현해 운영했습니다. 서버 비용을 고려해 원격 미리보기는 잠정 중단했고, 지금은 저장소 분석 기능을 제공합니다.",
     problem:
-      "GitHub 저장소를 이해하려면 clone하고 의존성을 설치한 뒤 실행 방법을 찾아야 합니다. 이 과정에서 신뢰할 수 없는 dependency script가 로컬에서 실행될 수 있고, backend나 secret이 필요한 프로젝트는 시간을 들인 뒤에야 실행할 수 없다는 사실을 알게 됩니다.",
+      "연구실 홈페이지를 팀으로 만들 때, 팀원의 작업 화면을 보려면 매번 브랜치를 내려받아 실행해야 했습니다. 다른 GitHub 저장소도 clone하고 의존성을 설치한 뒤 실행 방법을 찾아야 합니다. 이 과정에서 신뢰할 수 없는 dependency script가 로컬에서 실행될 수 있고, backend나 secret이 필요한 프로젝트는 시간을 들인 뒤에야 실행할 수 없다는 사실을 알게 됩니다.",
     solution:
-      "먼저 제한된 파일만 읽어 framework와 build plan, 지원 여부를 근거와 함께 판정합니다. 지원되는 대상만 정확한 commit으로 고정해 non-root gVisor 샌드박스에서 빌드하고, 결과를 격리된 HTTPS origin에서 Chrome Side Panel에 표시합니다. 풀스택은 지원 조합에 한해 백엔드를 별도 샌드박스에서 실행합니다.",
+      "먼저 제한된 파일만 읽어 framework와 build plan, 지원 여부를 근거와 함께 판정합니다. 원격 미리보기를 운영할 때는 지원되는 대상만 정확한 commit으로 고정해 non-root gVisor 샌드박스에서 빌드하고, 결과를 격리된 HTTPS origin에서 Chrome Side Panel에 표시했습니다. 풀스택은 지원 조합에 한해 백엔드를 별도 샌드박스에서 실행했습니다.",
     highlights: [
-      "GitHub 저장소 화면에서 바로 열리는 Chrome Side Panel 프리뷰",
+      "GitHub 저장소 화면에서 바로 열리는 Chrome Side Panel과 저장소 분석",
       "framework·package manager·build command·blocker를 판정하는 evidence 기반 분석기",
       "정확한 commit SHA를 빌드하는 비동기 PostgreSQL job queue",
       "non-root gVisor와 자원·디스크·네트워크 제한을 적용한 untrusted build 격리",
@@ -492,6 +492,8 @@ const highlightCardsSource: HighlightCard[] = [
         "TypeScript",
         "VS Code Extension API",
         "React",
+        "PixiJS (WebGL)",
+        "React Flow",
         "Vite",
         "AST Analysis",
         "Webview",
@@ -569,7 +571,7 @@ const highlightCardsSource: HighlightCard[] = [
     detail: {
       role: "기획 · 차량 앱 · 3D 모델 · 모바일 웹 · 서버 (개인 프로젝트)",
       stack: ["Kotlin", "Three.js", "React", "TypeScript", "Vite", "Node.js", "Playwright"],
-      period: "2026.10 - 2026.11",
+      period: "2026.10 - 2026.12",
       overview:
         "처음 차를 가진 운전자가 부품을 찾고 직접 점검하도록 돕는 서비스입니다. 현대자동차그룹 AppDev Challenge에 출품했습니다.",
       problem:
@@ -591,7 +593,7 @@ const highlightCardsSource: HighlightCard[] = [
     category: "WEB APPLICATION / Interactive Visualization",
     typeLabel: "Web App / 2D·3D",
     description:
-      "수식과 그래프를 양방향으로 연결하는 AI 기반 수학 워크스페이스입니다.",
+      "수식과 2D·3D 그래프를 연결하고, 직접 조작과 자연어 명령으로 탐색하는 수학 워크스페이스 프로토타입입니다.",
     image: "/assets/GraphMind/GraphMind.webp",
     detailImages: [
       "/assets/GraphMind/GraphMind.webp",
@@ -626,7 +628,7 @@ const highlightCardsSource: HighlightCard[] = [
         "수식 입력으로 2D 함수, 3D 곡선·곡면, 3차원 배열을 시각화하고 편집",
         "점·노드를 직접 조작하고 수식에 반영하며 Undo/Redo 지원",
         "자연어 요청을 허용 목록의 분석 동작으로 변환하는 AI Panel",
-        "Java·Spring Boot 기반 인증, Vault, Studio, History API",
+        "Java·Spring Boot 기반 인증, Vault, Studio, History API (메모리 기반 저장)",
       ],
       links: [
         { label: "GitHub", href: "https://github.com/ppsssj/GraphMind-monorepo" },
@@ -761,7 +763,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
         { value: "Full-stack", label: "Vite + React와 Express 백엔드를 하나의 HTTPS origin에서 미리보기 · 프리뷰별 임시 PostgreSQL (지원 범위 한정)" },
         { value: "12 / 12", label: "실제 Linux·gVisor 호스트 수명주기 검증 사례 · 호스트 점검 306건 (2026.10.13)" },
       ],
-      resultsNote: "각 항목은 서로 다른 기록입니다. 12 / 12는 M12 수명주기 검증이며, Release·Chrome Web Store·운영 배포 상태는 Engineering에서 구분해 설명합니다.",
+      resultsNote: "12 / 12는 M12 수명주기 검증 결과입니다. 현재는 저장소 분석 기능을 제공하며, 서버 비용을 고려해 원격 미리보기는 잠정 중단했습니다.",
       resources: [
         { label: "아키텍처 문서", href: "https://github.com/The-peephole/peephole/blob/092d9398f7f007dd3807e47bea2709b564485277/docs/ARCHITECTURE.md" },
         { label: "샌드박스 디스크 보안", href: "https://github.com/The-peephole/peephole/blob/092d9398f7f007dd3807e47bea2709b564485277/docs/SANDBOX_DISK_SECURITY.md" },
@@ -1117,7 +1119,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
       role: "기획 · 차량 앱 · 3D 모델 · 모바일 웹 · 서버 (개인 프로젝트)",
       keyResults: [
         { value: "17 tasks", label: "보닛, 타이어, 시야·조명, 충전 부품의 점검 안내" },
-        { value: "23 / 23", label: "모바일 웹 브라우저 시나리오 통과 · 로컬 서버와 모의 카메라·AI 기준 (2026.12.30, main c02860f)" },
+        { value: "24 / 24", label: "모바일 웹 브라우저 시나리오 통과 · 로컬 서버와 모의 카메라·AI 기준 (2027.01.02, main 7c86372)" },
         { value: "44 meshes", label: "공개 차량 모델을 부품 단위로 변환해 선택과 보닛 열기에 사용" },
       ],
       resultsNote: "차량 앱은 에뮬레이터로 확인했습니다. 실제 차량과 iOS Safari에서는 검증하지 않았고, 휴대폰 연동은 시연용 빌드에만 있습니다.",
@@ -1178,7 +1180,7 @@ export const projectCaseStudies: Record<string, ProjectCaseStudy> = {
         { value: "2D · 3D", label: "함수 그래프, 3D 곡선·곡면, 3차원 배열을 하나의 Studio에서 편집" },
         { value: "Spring Boot", label: "Java 17 기반 인증, Vault, Studio, History REST API" },
       ],
-      resultsNote: "MVP 단계의 프로토타입입니다. 백엔드 저장은 메모리 기반이며 성능과 사용자 효과는 측정하지 않았습니다.",
+      resultsNote: "MVP 프로토타입으로, 백엔드 저장은 메모리 기반입니다.",
       solutionPoints: [
         { title: "수식과 그래프의 연동", body: "수식을 입력하면 2D 함수, 3D 곡선·곡면이 그려지고, 수식이나 범위를 바꾸면 그래프가 다시 계산됩니다." },
         { title: "그래프 직접 조작", body: "점과 노드를 끌어 모양을 바꾸면 그 위치에 맞춰 근사한 수식으로 갱신됩니다. 한 번의 조작은 하나의 Undo 단위입니다." },
@@ -1329,7 +1331,7 @@ export const stackTabs: ProfileTableTab[] = [
         focus: "API",
         stack: "Node.js, Express",
         level: "Applied",
-        note: "Peephole Preview API, Git Reflow API, GraphMind AI 프록시 구현",
+        note: "Peephole Preview API(Node.js), Git Reflow API, GraphMind AI 프록시 구현",
       },
       {
         name: "Java / Spring Boot",
@@ -1351,7 +1353,7 @@ export const stackTabs: ProfileTableTab[] = [
       },
       {
         name: "Linux / AWS EC2",
-        role: "Running a production preview service on a Linux host",
+        role: "Deploying and verifying a preview service on a Linux host",
         source: "Infrastructure",
         focus: "Operations",
         stack: "Linux, AWS EC2, systemd",
@@ -1434,7 +1436,7 @@ export const records: {
       title: "이노베이스(주)",
       meta: "인턴 · Frontend Development · Product Planning · Project Management",
       description:
-        "병원 CT 장비 통합 관리 웹 서비스의 프론트엔드를 개발했습니다. 장비 관리와 온도·습도·진동 모니터링, 로그인·세션 관리를 구현하고 서비스 화면과 라우팅 구조를 개선했습니다.",
+        "의료 장비 관리 웹 서비스의 요구사항 정리, 화면 설계, React 프론트엔드 개발을 맡았습니다. 장비 관리, 온도·습도·진동 모니터링, 로그인·세션 관리를 구현하고, 약 2,400줄의 화면 코드를 페이지와 기능별로 분리했습니다. 연구자의 의견을 반영해 그래프의 시간 범위도 개선했습니다.",
       keywords: ["React", "MUI"],
     },
   ],
@@ -1444,15 +1446,15 @@ export const records: {
       title: "AICS Undergraduate Researcher",
       meta: "AICS",
       description:
-        "AI 및 컴퓨팅 시스템 분야의 학부 연구생으로 논문 리뷰, 기술 탐색, 세미나 발표에 참여하며 연구 기반 문제 해결 역량을 확장했습니다.",
-      keywords: ["Research", "Data", "AI Systems"],
+        "연구실 외부 홈페이지의 화면 구현과 모바일 대응, API 연동, 배포를 맡았고, 내부 시스템에는 로그인·일정·알림 API를 연동했습니다. 교통 시뮬레이션 연구의 데이터 처리와 모델 학습, 세미나 발표에도 참여했습니다.",
+      keywords: ["Research", "Data", "Frontend"],
     },
     {
       period: "2025.03 – 2025.12",
       title: "Startup Club Lead",
       meta: "Startup Club",
       description:
-        "팀 리더로 아이디어 구체화부터 MVP 기획, 역할 분배, 프로젝트 실행까지 주도하며 제품 중심 개발 경험을 쌓았습니다.",
+        "5인 팀의 리더로 AI 면접 연습 서비스를 기획하고 개발했습니다. 팀의 아이디어를 서비스 형태로 구체화하며 프론트엔드 개발과 프로젝트 진행을 맡았습니다.",
       keywords: ["PM", "Frontend", "Ideation", "Product Planning"],
     },
     {
@@ -1460,7 +1462,7 @@ export const records: {
       title: "Leadership Staff, LikeLion Club",
       meta: "멋쟁이사자처럼",
       description:
-        "동아리 운영진으로 프론트엔드 교육, 프로젝트 진행, 구성원 멘토링을 지원하며 협업 중심의 개발 문화를 경험했습니다.",
+        "프론트엔드 운영진으로 약 15명에게 프론트엔드를 가르치고 프로젝트를 멘토링했습니다.",
       keywords: ["PM", "Frontend", "Mentoring", "Collaboration"],
     },
   ],

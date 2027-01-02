@@ -8,7 +8,7 @@ Software engineering portfolio focused on web applications, developer tools, and
 
 ## Live Site
 
-https://ppsssj.vercel.app/
+https://ppsssj.is-a.dev/
 
 ## Preview
 
@@ -34,9 +34,11 @@ PPsssJ is a personal portfolio for a software engineer building applications and
 
 ## Featured Projects
 
-- InfiniteDesk
+- Peephole
 - Cogic
 - GraphMind
+- InfiniteDesk
+- CarScope
 - PrismDesign
 - Traffic Noise Prediction System
 - Git Reflow
